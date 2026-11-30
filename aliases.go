@@ -70,6 +70,9 @@ type CommunityTopic = shared.CommunityTopic
 
 type CommunityTopicSubtopic = shared.CommunityTopicSubtopic
 
+// Why X shows no Community for the post.
+type CommunityUnavailable = shared.CommunityUnavailable
+
 // Content disclosure metadata shown by X when a tweet is labeled as paid
 // partnership content or AI-generated media.
 type ContentDisclosure = shared.ContentDisclosure
@@ -2559,3 +2562,12 @@ type UserProfileIdentityVerification = shared.UserProfileIdentityVerification
 
 // Public payment and creator-support handles shown on X.
 type UserProfileTipJar = shared.UserProfileTipJar
+
+// Company logo image attached to a work experience entry.
+type UserProfileWorkExperienceCompanyImage = shared.UserProfileWorkExperienceCompanyImage
+
+// X account linked to a work experience entry.
+type UserProfileWorkExperienceCompanyUser = shared.UserProfileWorkExperienceCompanyUser
+
+// Public work experience entry shown on an X profile.
+type UserProfileWorkExperienceEntry = shared.UserProfileWorkExperienceEntry

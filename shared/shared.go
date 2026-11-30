@@ -410,7 +410,9 @@ type CommunityCreatorUnion struct {
 	UsernameChanges UserProfileUsernameChanges `json:"usernameChanges"`
 	// This field is from variant [UserProfile].
 	VerificationReason UserProfileVerificationReason `json:"verificationReason"`
-	JSON               struct {
+	// This field is from variant [UserProfile].
+	WorkExperience []UserProfileWorkExperienceEntry `json:"workExperience"`
+	JSON           struct {
 		ID                              respjson.Field
 		Name                            respjson.Field
 		Username                        respjson.Field
@@ -488,6 +490,7 @@ type CommunityCreatorUnion struct {
 		SubscribersCount                respjson.Field
 		UsernameChanges                 respjson.Field
 		VerificationReason              respjson.Field
+		WorkExperience                  respjson.Field
 		raw                             string
 	} `json:"-"`
 }
@@ -688,7 +691,9 @@ type CommunityMembersFacepileUnion struct {
 	UsernameChanges UserProfileUsernameChanges `json:"usernameChanges"`
 	// This field is from variant [UserProfile].
 	VerificationReason UserProfileVerificationReason `json:"verificationReason"`
-	JSON               struct {
+	// This field is from variant [UserProfile].
+	WorkExperience []UserProfileWorkExperienceEntry `json:"workExperience"`
+	JSON           struct {
 		ID                              respjson.Field
 		Name                            respjson.Field
 		Username                        respjson.Field
@@ -766,6 +771,7 @@ type CommunityMembersFacepileUnion struct {
 		SubscribersCount                respjson.Field
 		UsernameChanges                 respjson.Field
 		VerificationReason              respjson.Field
+		WorkExperience                  respjson.Field
 		raw                             string
 	} `json:"-"`
 }
@@ -924,6 +930,24 @@ func (r *CommunityTopicSubtopic) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
+// Why X shows no Community for the post.
+type CommunityUnavailable struct {
+	// X's reason, as X writes it.
+	Reason string `json:"reason" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Reason      respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r CommunityUnavailable) RawJSON() string { return r.JSON.raw }
+func (r *CommunityUnavailable) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
 // Content disclosure metadata shown by X when a tweet is labeled as paid
 // partnership content or AI-generated media.
 type ContentDisclosure struct {
@@ -1002,6 +1026,8 @@ type EmbeddedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -1107,6 +1133,7 @@ type EmbeddedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -2179,6 +2206,8 @@ type EmbeddedTweetQuotedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetQuotedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -2284,6 +2313,7 @@ type EmbeddedTweetQuotedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -3364,6 +3394,8 @@ type EmbeddedTweetQuotedTweetQuotedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetQuotedTweetQuotedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -3469,6 +3501,7 @@ type EmbeddedTweetQuotedTweetQuotedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -4581,6 +4614,8 @@ type EmbeddedTweetQuotedTweetQuotedTweetQuotedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetQuotedTweetQuotedTweetQuotedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -4682,6 +4717,7 @@ type EmbeddedTweetQuotedTweetQuotedTweetQuotedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -6094,6 +6130,8 @@ type EmbeddedTweetQuotedTweetQuotedTweetRetweetedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetQuotedTweetQuotedTweetRetweetedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -6195,6 +6233,7 @@ type EmbeddedTweetQuotedTweetQuotedTweetRetweetedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -7817,6 +7856,8 @@ type EmbeddedTweetQuotedTweetRetweetedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetQuotedTweetRetweetedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -7922,6 +7963,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -9052,6 +9094,8 @@ type EmbeddedTweetQuotedTweetRetweetedTweetQuotedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetQuotedTweetRetweetedTweetQuotedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -9153,6 +9197,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweetQuotedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -10571,6 +10616,8 @@ type EmbeddedTweetQuotedTweetRetweetedTweetRetweetedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetQuotedTweetRetweetedTweetRetweetedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -10672,6 +10719,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweetRetweetedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -12498,6 +12546,8 @@ type EmbeddedTweetRetweetedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetRetweetedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -12603,6 +12653,7 @@ type EmbeddedTweetRetweetedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -13687,6 +13738,8 @@ type EmbeddedTweetRetweetedTweetQuotedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetRetweetedTweetQuotedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -13792,6 +13845,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -14922,6 +14976,8 @@ type EmbeddedTweetRetweetedTweetQuotedTweetQuotedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetRetweetedTweetQuotedTweetQuotedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -15023,6 +15079,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweetQuotedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -16441,6 +16498,8 @@ type EmbeddedTweetRetweetedTweetQuotedTweetRetweetedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetRetweetedTweetQuotedTweetRetweetedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -16542,6 +16601,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweetRetweetedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -18170,6 +18230,8 @@ type EmbeddedTweetRetweetedTweetRetweetedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetRetweetedTweetRetweetedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -18275,6 +18337,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -19413,6 +19476,8 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetQuotedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetRetweetedTweetRetweetedTweetQuotedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -19514,6 +19579,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetQuotedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -20936,6 +21002,8 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetRetweetedTweet struct {
 	// Community ID.
 	CommunityID   string `json:"communityId"`
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote EmbeddedTweetRetweetedTweetRetweetedTweetRetweetedTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -21037,6 +21105,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetRetweetedTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -23299,6 +23368,8 @@ type SearchTweet struct {
 	CommunityID string `json:"communityId"`
 	// Community name. Present when X sends it with the post.
 	CommunityName string `json:"communityName"`
+	// Why X shows no Community for the post. Omitted when X names no reason.
+	CommunityUnavailable CommunityUnavailable `json:"communityUnavailable"`
 	// Community Note presentation metadata returned by X.
 	CommunityNote SearchTweetCommunityNote `json:"communityNote"`
 	// Content disclosure metadata shown by X when a tweet is labeled as paid
@@ -23430,6 +23501,7 @@ type SearchTweet struct {
 		CashtagAttachments     respjson.Field
 		CommunityID            respjson.Field
 		CommunityName          respjson.Field
+		CommunityUnavailable   respjson.Field
 		CommunityNote          respjson.Field
 		ContentDisclosure      respjson.Field
 		ConversationControl    respjson.Field
@@ -25684,6 +25756,8 @@ type UserProfile struct {
 	WithheldInCountries []string                      `json:"withheldInCountries"`
 	// Whether X withholds a post or user
 	WithheldScope string `json:"withheldScope"`
+	// Public work history entries shown on the profile.
+	WorkExperience []UserProfileWorkExperienceEntry `json:"workExperience"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID                              respjson.Field
@@ -25763,6 +25837,7 @@ type UserProfile struct {
 		VerifiedType                    respjson.Field
 		WithheldInCountries             respjson.Field
 		WithheldScope                   respjson.Field
+		WorkExperience                  respjson.Field
 		ExtraFields                     map[string]respjson.Field
 		raw                             string
 	} `json:"-"`
@@ -26122,5 +26197,108 @@ type UserProfileTipJar struct {
 // Returns the unmodified JSON received from the API
 func (r UserProfileTipJar) RawJSON() string { return r.JSON.raw }
 func (r *UserProfileTipJar) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// Company logo image attached to a work experience entry.
+type UserProfileWorkExperienceCompanyImage struct {
+	// X media ID of the company image.
+	MediaID string `json:"mediaId"`
+	// Full-size company image URL.
+	URL string `json:"url"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		MediaID     respjson.Field
+		URL         respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r UserProfileWorkExperienceCompanyImage) RawJSON() string { return r.JSON.raw }
+func (r *UserProfileWorkExperienceCompanyImage) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// X account linked to a work experience entry.
+type UserProfileWorkExperienceCompanyUser struct {
+	ID string `json:"id"`
+	// Display name of the linked company account.
+	Name string `json:"name"`
+	// Profile picture URL at 48 px.
+	ProfilePicture string `json:"profilePicture"`
+	// Full-size profile picture URL.
+	ProfilePictureOriginal string `json:"profilePictureOriginal"`
+	Username               string `json:"username"`
+	// Verification category, such as Business.
+	VerifiedType string `json:"verifiedType"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		ID                     respjson.Field
+		Name                   respjson.Field
+		ProfilePicture         respjson.Field
+		ProfilePictureOriginal respjson.Field
+		Username               respjson.Field
+		VerifiedType           respjson.Field
+		ExtraFields            map[string]respjson.Field
+		raw                    string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r UserProfileWorkExperienceCompanyUser) RawJSON() string { return r.JSON.raw }
+func (r *UserProfileWorkExperienceCompanyUser) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// Public work experience entry shown on an X profile.
+type UserProfileWorkExperienceEntry struct {
+	// Company logo image attached to a work experience entry.
+	CompanyImage UserProfileWorkExperienceCompanyImage `json:"companyImage"`
+	// Employer or organization name.
+	CompanyName string `json:"companyName"`
+	// X account linked to a work experience entry.
+	CompanyUser UserProfileWorkExperienceCompanyUser `json:"companyUser"`
+	// Role summary text.
+	Description string `json:"description"`
+	// Employment type reported by X.
+	EmploymentType string `json:"employmentType"`
+	// End month from 1 to 12. Omitted for current roles.
+	EndMonth int64 `json:"endMonth"`
+	// End year. Omitted for current roles.
+	EndYear int64 `json:"endYear"`
+	// Entry ID assigned by X.
+	ID string `json:"id"`
+	// Job location text.
+	Location string `json:"location"`
+	// Start month from 1 to 12.
+	StartMonth int64 `json:"startMonth"`
+	// Start year.
+	StartYear int64 `json:"startYear"`
+	// Job title or role.
+	Title string `json:"title"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		CompanyImage   respjson.Field
+		CompanyName    respjson.Field
+		CompanyUser    respjson.Field
+		Description    respjson.Field
+		EmploymentType respjson.Field
+		EndMonth       respjson.Field
+		EndYear        respjson.Field
+		ID             respjson.Field
+		Location       respjson.Field
+		StartMonth     respjson.Field
+		StartYear      respjson.Field
+		Title          respjson.Field
+		ExtraFields    map[string]respjson.Field
+		raw            string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r UserProfileWorkExperienceEntry) RawJSON() string { return r.JSON.raw }
+func (r *UserProfileWorkExperienceEntry) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
