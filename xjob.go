@@ -293,11 +293,15 @@ type XJobSearchResponse struct {
 	HasNextPage bool                    `json:"has_next_page" api:"required"`
 	Jobs        []XJobSearchResponseJob `json:"jobs" api:"required"`
 	NextCursor  string                  `json:"next_cursor" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage respjson.Field
 		Jobs        respjson.Field
 		NextCursor  respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`

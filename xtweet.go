@@ -3063,7 +3063,11 @@ type XTweetSearchResponseUnion struct {
 	// This field is from variant [shared.PaginatedTweets],
 	// [XTweetSearchResponseTweetSearchCoverageResponse].
 	WindowComplete bool `json:"windowComplete"`
-	JSON           struct {
+	// This field is from variant [shared.PaginatedTweets],
+	// [XTweetSearchResponseTweetSearchCoverageResponse]. What to do next. Only
+	// a page with more pages has it, and a final page leaves it out.
+	NextStep string `json:"next_step"`
+	JSON     struct {
 		HasNextPage    respjson.Field
 		NextCursor     respjson.Field
 		Tweets         respjson.Field
@@ -3077,6 +3081,7 @@ type XTweetSearchResponseUnion struct {
 		SearchedQuery  respjson.Field
 		TopicFilter    respjson.Field
 		WindowComplete respjson.Field
+		NextStep       respjson.Field
 		raw            string
 	} `json:"-"`
 }
@@ -3428,11 +3433,15 @@ type XTweetGetRetweeterIDsResponse struct {
 	// X user IDs, newest relationship first.
 	IDs        []string `json:"ids" api:"required"`
 	NextCursor string   `json:"next_cursor" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage respjson.Field
 		IDs         respjson.Field
 		NextCursor  respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
