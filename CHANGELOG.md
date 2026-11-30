@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The docs of the extraction results call say a page holds up to 10,000 results, as the API serves. They said 1,000.
 - `UserProfile` adds `WorkExperience`, listing public work history entries shown on an X profile with role details, dates, `CompanyImage`, and `CompanyUser`.
 
 ## 0.25.0 (2026-11-24)
