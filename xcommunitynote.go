@@ -257,11 +257,15 @@ type XCommunityNoteListContributorDeletedNotesResponse struct {
 	HasNextPage bool                                                    `json:"has_next_page" api:"required"`
 	NextCursor  string                                                  `json:"next_cursor" api:"required"`
 	Notes       []XCommunityNoteListContributorDeletedNotesResponseNote `json:"notes" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage respjson.Field
 		NextCursor  respjson.Field
 		Notes       respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
@@ -611,11 +615,15 @@ type XCommunityNoteListContributorNotesResponse struct {
 	HasNextPage bool                                             `json:"has_next_page" api:"required"`
 	NextCursor  string                                           `json:"next_cursor" api:"required"`
 	Notes       []XCommunityNoteListContributorNotesResponseNote `json:"notes" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage respjson.Field
 		NextCursor  respjson.Field
 		Notes       respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
