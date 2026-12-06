@@ -18,7 +18,6 @@ import (
 	"github.com/Xquik-dev/x-twitter-scraper-go/option"
 	"github.com/Xquik-dev/x-twitter-scraper-go/packages/param"
 	"github.com/Xquik-dev/x-twitter-scraper-go/packages/respjson"
-	"github.com/Xquik-dev/x-twitter-scraper-go/shared"
 	"github.com/Xquik-dev/x-twitter-scraper-go/shared/constant"
 )
 
@@ -97,12 +96,28 @@ func (r *MonitorKeywordService) Deactivate(ctx context.Context, id string, opts 
 	return res, err
 }
 
+// Type of post event a keyword monitor fires.
+type KeywordEventType string
+
+const (
+	KeywordEventTypeTweetNew      KeywordEventType = "tweet.new"
+	KeywordEventTypeTweetQuote    KeywordEventType = "tweet.quote"
+	KeywordEventTypeTweetReply    KeywordEventType = "tweet.reply"
+	KeywordEventTypeTweetRetweet  KeywordEventType = "tweet.retweet"
+	KeywordEventTypeTweetMedia    KeywordEventType = "tweet.media"
+	KeywordEventTypeTweetLink     KeywordEventType = "tweet.link"
+	KeywordEventTypeTweetPoll     KeywordEventType = "tweet.poll"
+	KeywordEventTypeTweetMention  KeywordEventType = "tweet.mention"
+	KeywordEventTypeTweetHashtag  KeywordEventType = "tweet.hashtag"
+	KeywordEventTypeTweetLongform KeywordEventType = "tweet.longform"
+)
+
 // Keyword monitor that tracks matching public X activity.
 type MonitorKeywordNewResponse struct {
 	ID        string    `json:"id" api:"required"`
 	CreatedAt time.Time `json:"createdAt" api:"required" format:"date-time"`
 	// Array of event types to subscribe to.
-	EventTypes []shared.EventType `json:"eventTypes" api:"required"`
+	EventTypes []KeywordEventType `json:"eventTypes" api:"required"`
 	IsActive   bool               `json:"isActive" api:"required"`
 	// Next hourly credit charge time for this keyword query monitor.
 	NextBillingAt time.Time `json:"nextBillingAt" api:"required" format:"date-time"`
@@ -141,7 +156,7 @@ type MonitorKeywordGetResponse struct {
 	ID        string    `json:"id" api:"required"`
 	CreatedAt time.Time `json:"createdAt" api:"required" format:"date-time"`
 	// Array of event types to subscribe to.
-	EventTypes []shared.EventType `json:"eventTypes" api:"required"`
+	EventTypes []KeywordEventType `json:"eventTypes" api:"required"`
 	IsActive   bool               `json:"isActive" api:"required"`
 	// Next hourly credit charge time for this keyword query monitor.
 	NextBillingAt time.Time `json:"nextBillingAt" api:"required" format:"date-time"`
@@ -180,7 +195,7 @@ type MonitorKeywordUpdateResponse struct {
 	ID        string    `json:"id" api:"required"`
 	CreatedAt time.Time `json:"createdAt" api:"required" format:"date-time"`
 	// Array of event types to subscribe to.
-	EventTypes []shared.EventType `json:"eventTypes" api:"required"`
+	EventTypes []KeywordEventType `json:"eventTypes" api:"required"`
 	IsActive   bool               `json:"isActive" api:"required"`
 	// Next hourly credit charge time for this keyword query monitor.
 	NextBillingAt time.Time `json:"nextBillingAt" api:"required" format:"date-time"`
@@ -241,7 +256,7 @@ type MonitorKeywordListResponseMonitor struct {
 	ID        string    `json:"id" api:"required"`
 	CreatedAt time.Time `json:"createdAt" api:"required" format:"date-time"`
 	// Array of event types to subscribe to.
-	EventTypes []shared.EventType `json:"eventTypes" api:"required"`
+	EventTypes []KeywordEventType `json:"eventTypes" api:"required"`
 	IsActive   bool               `json:"isActive" api:"required"`
 	// Next hourly credit charge time for this keyword query monitor.
 	NextBillingAt time.Time `json:"nextBillingAt" api:"required" format:"date-time"`
@@ -298,7 +313,7 @@ func (r *MonitorKeywordDeactivateResponse) UnmarshalJSON(data []byte) error {
 
 type MonitorKeywordNewParams struct {
 	// Array of event types to subscribe to.
-	EventTypes []shared.EventType `json:"eventTypes,omitzero" api:"required"`
+	EventTypes []KeywordEventType `json:"eventTypes,omitzero" api:"required"`
 	// X search query to monitor. Whitespace is normalized.
 	Query string `json:"query" api:"required"`
 	// Your own label for the keyword monitor. Its events carry it as monitorName.
@@ -319,7 +334,7 @@ type MonitorKeywordUpdateParams struct {
 	// New label for the keyword monitor. Send null to remove it.
 	Name param.Opt[string] `json:"name,omitzero"`
 	// Array of event types to subscribe to.
-	EventTypes []shared.EventType `json:"eventTypes,omitzero"`
+	EventTypes []KeywordEventType `json:"eventTypes,omitzero"`
 	paramObj
 }
 
