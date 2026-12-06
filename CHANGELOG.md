@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `DraftListResponse.Drafts` reads `UpdatedAt` on each draft, as `Drafts.Get` does. Each listed draft is now a `DraftDetail`, which embeds `Draft`, so its other fields read as before. Code that builds a `DraftListResponse` by hand must switch its `Drafts` to `[]DraftDetail`.
 - The docs of the extraction results call say a page holds up to 10,000 results, as the API serves. They said 1,000.
 - `UserProfile` adds `WorkExperience`, listing public work history entries shown on an X profile with role details, dates, `CompanyImage`, and `CompanyUser`.
 - Every page with a next page adds `NextStep`, which says how to get that page. A last page leaves it out. This covers the 59 page reads, such as `shared.PaginatedTweets`, `shared.PaginatedUsers`, `shared.CommunityPage` and the 6 analysis answers.
