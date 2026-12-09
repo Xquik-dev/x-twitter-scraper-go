@@ -140,6 +140,7 @@ Methods
 
 Response Types
 
+- <a href="https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go">xtwitterscraper</a>.<a href="https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go#KeywordEventType">KeywordEventType</a>
 - <a href="https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go">xtwitterscraper</a>.<a href="https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go#MonitorKeywordNewResponse">MonitorKeywordNewResponse</a>
 - <a href="https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go">xtwitterscraper</a>.<a href="https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go#MonitorKeywordGetResponse">MonitorKeywordGetResponse</a>
 - <a href="https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go">xtwitterscraper</a>.<a href="https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go#MonitorKeywordUpdateResponse">MonitorKeywordUpdateResponse</a>

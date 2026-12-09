@@ -13,7 +13,6 @@ import (
 	"github.com/Xquik-dev/x-twitter-scraper-go"
 	"github.com/Xquik-dev/x-twitter-scraper-go/internal/testutil"
 	"github.com/Xquik-dev/x-twitter-scraper-go/option"
-	"github.com/Xquik-dev/x-twitter-scraper-go/shared"
 )
 
 func TestMonitorKeywordNew(t *testing.T) {
@@ -30,7 +29,7 @@ func TestMonitorKeywordNew(t *testing.T) {
 		option.WithBearerToken("My Bearer Token"),
 	)
 	_, err := client.Monitors.Keywords.New(context.TODO(), xtwitterscraper.MonitorKeywordNewParams{
-		EventTypes: []shared.EventType{shared.EventTypeTweetNew},
+		EventTypes: []xtwitterscraper.KeywordEventType{xtwitterscraper.KeywordEventTypeTweetNew},
 		Query:      `xquik OR "x api"`,
 	})
 	if err != nil {
@@ -82,7 +81,7 @@ func TestMonitorKeywordUpdateWithOptionalParams(t *testing.T) {
 		context.TODO(),
 		"id",
 		xtwitterscraper.MonitorKeywordUpdateParams{
-			EventTypes: []shared.EventType{shared.EventTypeTweetNew},
+			EventTypes: []xtwitterscraper.KeywordEventType{xtwitterscraper.KeywordEventTypeTweetNew},
 			IsActive:   xtwitterscraper.Bool(true),
 		},
 	)
