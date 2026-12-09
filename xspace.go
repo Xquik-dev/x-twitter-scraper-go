@@ -537,11 +537,15 @@ type XSpaceSearchResponse struct {
 	NextCursor  string `json:"next_cursor" api:"required"`
 	// Public Spaces, in the order the posts share them
 	Spaces []XSpaceSearchResponseSpace `json:"spaces" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage respjson.Field
 		NextCursor  respjson.Field
 		Spaces      respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`

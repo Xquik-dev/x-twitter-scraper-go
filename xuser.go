@@ -803,7 +803,11 @@ type XUserGetFollowersResponseUnion struct {
 	// This field is from variant [shared.PaginatedUsers],
 	// [XUserGetFollowersResponseUserListCoverageResponse].
 	EndReason string `json:"endReason"`
-	JSON      struct {
+	// This field is from variant [shared.PaginatedUsers],
+	// [XUserGetFollowersResponseUserListCoverageResponse]. What to do next.
+	// Only a page with more pages has it, and a final page leaves it out.
+	NextStep string `json:"next_step"`
+	JSON     struct {
 		HasNextPage    respjson.Field
 		NextCursor     respjson.Field
 		ScanLimit      respjson.Field
@@ -812,6 +816,7 @@ type XUserGetFollowersResponseUnion struct {
 		FilteredCount  respjson.Field
 		Diagnostic     respjson.Field
 		EndReason      respjson.Field
+		NextStep       respjson.Field
 		raw            string
 	} `json:"-"`
 }
@@ -992,7 +997,11 @@ type XUserGetFollowingResponseUnion struct {
 	// This field is from variant [shared.PaginatedUsers],
 	// [XUserGetFollowingResponseUserListCoverageResponse].
 	EndReason string `json:"endReason"`
-	JSON      struct {
+	// This field is from variant [shared.PaginatedUsers],
+	// [XUserGetFollowingResponseUserListCoverageResponse]. What to do next.
+	// Only a page with more pages has it, and a final page leaves it out.
+	NextStep string `json:"next_step"`
+	JSON     struct {
 		HasNextPage    respjson.Field
 		NextCursor     respjson.Field
 		ScanLimit      respjson.Field
@@ -1001,6 +1010,7 @@ type XUserGetFollowingResponseUnion struct {
 		FilteredCount  respjson.Field
 		Diagnostic     respjson.Field
 		EndReason      respjson.Field
+		NextStep       respjson.Field
 		raw            string
 	} `json:"-"`
 }
@@ -1183,7 +1193,11 @@ type XUserGetVerifiedFollowersResponseUnion struct {
 	// This field is from variant [shared.PaginatedUsers],
 	// [XUserGetVerifiedFollowersResponseUserListCoverageResponse].
 	EndReason string `json:"endReason"`
-	JSON      struct {
+	// This field is from variant [shared.PaginatedUsers],
+	// [XUserGetVerifiedFollowersResponseUserListCoverageResponse]. What to do
+	// next. Only a page with more pages has it, and a final page leaves it out.
+	NextStep string `json:"next_step"`
+	JSON     struct {
 		HasNextPage    respjson.Field
 		NextCursor     respjson.Field
 		ScanLimit      respjson.Field
@@ -1192,6 +1206,7 @@ type XUserGetVerifiedFollowersResponseUnion struct {
 		FilteredCount  respjson.Field
 		Diagnostic     respjson.Field
 		EndReason      respjson.Field
+		NextStep       respjson.Field
 		raw            string
 	} `json:"-"`
 }
@@ -1718,11 +1733,15 @@ type XUserGetFollowerIDsResponse struct {
 	// X user IDs, newest relationship first.
 	IDs        []string `json:"ids" api:"required"`
 	NextCursor string   `json:"next_cursor" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage respjson.Field
 		IDs         respjson.Field
 		NextCursor  respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
@@ -1741,11 +1760,15 @@ type XUserGetFollowingIDsResponse struct {
 	// X user IDs, newest relationship first.
 	IDs        []string `json:"ids" api:"required"`
 	NextCursor string   `json:"next_cursor" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage respjson.Field
 		IDs         respjson.Field
 		NextCursor  respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
@@ -2633,11 +2656,15 @@ type XUserGetListMembershipsResponse struct {
 	HasNextPage bool                                  `json:"has_next_page" api:"required"`
 	Lists       []XUserGetListMembershipsResponseList `json:"lists" api:"required"`
 	NextCursor  string                                `json:"next_cursor" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage respjson.Field
 		Lists       respjson.Field
 		NextCursor  respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
@@ -2928,11 +2955,15 @@ type XUserGetListsResponse struct {
 	HasNextPage bool                        `json:"has_next_page" api:"required"`
 	Lists       []XUserGetListsResponseList `json:"lists" api:"required"`
 	NextCursor  string                      `json:"next_cursor" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage respjson.Field
 		Lists       respjson.Field
 		NextCursor  respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`

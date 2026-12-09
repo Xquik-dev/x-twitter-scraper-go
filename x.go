@@ -453,11 +453,15 @@ type XGetNotificationsResponse struct {
 	HasNextPage   bool                                    `json:"has_next_page" api:"required"`
 	NextCursor    string                                  `json:"next_cursor" api:"required"`
 	Notifications []XGetNotificationsResponseNotification `json:"notifications" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage   respjson.Field
 		NextCursor    respjson.Field
 		Notifications respjson.Field
+		NextStep      respjson.Field
 		ExtraFields   map[string]respjson.Field
 		raw           string
 	} `json:"-"`
@@ -1030,6 +1034,9 @@ type XGetTrendsHistoryResponse struct {
 	// The place the request named by country or location. Absent when it sent a woeid
 	// or named no place.
 	Location XGetTrendsHistoryResponseLocation `json:"location"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Count       respjson.Field
@@ -1040,6 +1047,7 @@ type XGetTrendsHistoryResponse struct {
 		ToTime      respjson.Field
 		Woeid       respjson.Field
 		Location    respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`

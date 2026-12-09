@@ -870,11 +870,15 @@ type CommunityPage struct {
 	HasNextPage bool `json:"has_next_page" api:"required"`
 	// Cursor for the next page of communities. Empty at the end.
 	NextCursor string `json:"next_cursor" api:"required"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Communities respjson.Field
 		HasNextPage respjson.Field
 		NextCursor  respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
@@ -23226,6 +23230,9 @@ type PaginatedTweets struct {
 	// What the image filter asked & how many posts it kept. Present when the read
 	// sent imageShows.
 	ImageFilter ImageFilterSummary `json:"imageFilter"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// How far back a filtered Latest search has read, in UTC. Xquik checked every
 	// newer post, so an empty page still moves this time back.
 	ReadBackTo time.Time `json:"readBackTo" format:"date-time"`
@@ -23250,6 +23257,7 @@ type PaginatedTweets struct {
 		FilteredCount  respjson.Field
 		HiddenTimeline respjson.Field
 		ImageFilter    respjson.Field
+		NextStep       respjson.Field
 		ReadBackTo     respjson.Field
 		SearchContext  respjson.Field
 		SearchedQuery  respjson.Field
@@ -23322,6 +23330,9 @@ type PaginatedUsers struct {
 	// Any of "stalled".
 	EndReason     string `json:"endReason"`
 	FilteredCount int64  `json:"filtered_count"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage   respjson.Field
@@ -23329,6 +23340,7 @@ type PaginatedUsers struct {
 		Users         respjson.Field
 		EndReason     respjson.Field
 		FilteredCount respjson.Field
+		NextStep      respjson.Field
 		ExtraFields   map[string]respjson.Field
 		raw           string
 	} `json:"-"`

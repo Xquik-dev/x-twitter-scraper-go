@@ -121,6 +121,9 @@ type XAnalysisBrandResponse struct {
 	// What the photo filter asked & how many posts it kept. Present when the call
 	// sent imageShows.
 	ImageFilter shared.ImageFilterSummary `json:"imageFilter"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// What the topic filter asked & how many posts it kept. Present when the call
 	// sent topic.
 	TopicFilter shared.TopicFilterSummary `json:"topicFilter"`
@@ -133,6 +136,7 @@ type XAnalysisBrandResponse struct {
 		Unanalyzed      respjson.Field
 		UnprocessedIDs  respjson.Field
 		ImageFilter     respjson.Field
+		NextStep        respjson.Field
 		TopicFilter     respjson.Field
 		ExtraFields     map[string]respjson.Field
 		raw             string
@@ -807,6 +811,9 @@ type XAnalysisClassifyResponse struct {
 	// What the photo filter asked & how many posts it kept. Present when the call
 	// sent imageShows.
 	ImageFilter shared.ImageFilterSummary `json:"imageFilter"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// What the topic filter asked & how many posts it kept. Present when the call
 	// sent topic.
 	TopicFilter shared.TopicFilterSummary `json:"topicFilter"`
@@ -819,6 +826,7 @@ type XAnalysisClassifyResponse struct {
 		Unanalyzed      respjson.Field
 		UnprocessedIDs  respjson.Field
 		ImageFilter     respjson.Field
+		NextStep        respjson.Field
 		TopicFilter     respjson.Field
 		ExtraFields     map[string]respjson.Field
 		raw             string
@@ -1497,6 +1505,9 @@ type XAnalysisMarketSignalsResponse struct {
 	// What the photo filter asked & how many posts it kept. Present when the call
 	// sent imageShows.
 	ImageFilter shared.ImageFilterSummary `json:"imageFilter"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// What the topic filter asked & how many posts it kept. Present when the call
 	// sent topic.
 	TopicFilter shared.TopicFilterSummary `json:"topicFilter"`
@@ -1509,6 +1520,7 @@ type XAnalysisMarketSignalsResponse struct {
 		Unanalyzed      respjson.Field
 		UnprocessedIDs  respjson.Field
 		ImageFilter     respjson.Field
+		NextStep        respjson.Field
 		TopicFilter     respjson.Field
 		ExtraFields     map[string]respjson.Field
 		raw             string
@@ -2193,6 +2205,9 @@ type XAnalysisNewsResponse struct {
 	// What the photo filter asked & how many posts it kept. Present when the call
 	// sent imageShows.
 	ImageFilter shared.ImageFilterSummary `json:"imageFilter"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// What the topic filter asked & how many posts it kept. Present when the call
 	// sent topic.
 	TopicFilter shared.TopicFilterSummary `json:"topicFilter"`
@@ -2205,6 +2220,7 @@ type XAnalysisNewsResponse struct {
 		Unanalyzed      respjson.Field
 		UnprocessedIDs  respjson.Field
 		ImageFilter     respjson.Field
+		NextStep        respjson.Field
 		TopicFilter     respjson.Field
 		ExtraFields     map[string]respjson.Field
 		raw             string
@@ -2879,6 +2895,9 @@ type XAnalysisSentimentResponse struct {
 	// What the photo filter asked & how many posts it kept. Present when the call
 	// sent imageShows.
 	ImageFilter shared.ImageFilterSummary `json:"imageFilter"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// What the topic filter asked & how many posts it kept. Present when the call
 	// sent topic.
 	TopicFilter shared.TopicFilterSummary `json:"topicFilter"`
@@ -2891,6 +2910,7 @@ type XAnalysisSentimentResponse struct {
 		Unanalyzed      respjson.Field
 		UnprocessedIDs  respjson.Field
 		ImageFilter     respjson.Field
+		NextStep        respjson.Field
 		TopicFilter     respjson.Field
 		ExtraFields     map[string]respjson.Field
 		raw             string
@@ -3569,6 +3589,9 @@ type XAnalysisViralScoreResponse struct {
 	// What the photo filter asked & how many posts it kept. Present when the call
 	// sent imageShows.
 	ImageFilter shared.ImageFilterSummary `json:"imageFilter"`
+	// What to do next. Only a page with more pages has it, and a final page leaves
+	// it out.
+	NextStep string `json:"next_step"`
 	// What the topic filter asked & how many posts it kept. Present when the call
 	// sent topic.
 	TopicFilter shared.TopicFilterSummary `json:"topicFilter"`
@@ -3581,6 +3604,7 @@ type XAnalysisViralScoreResponse struct {
 		Unanalyzed      respjson.Field
 		UnprocessedIDs  respjson.Field
 		ImageFilter     respjson.Field
+		NextStep        respjson.Field
 		TopicFilter     respjson.Field
 		ExtraFields     map[string]respjson.Field
 		raw             string
