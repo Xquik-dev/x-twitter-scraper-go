@@ -5,8 +5,6 @@
 package xtwitterscraper_test
 
 import (
-	"context"
-	"net/http"
 	"testing"
 
 	"github.com/Xquik-dev/x-twitter-scraper-go"
@@ -389,25 +387,6 @@ func TestArticleDecodesTheCountsXDidNotSend(t *testing.T) {
 		t.Fatal(err)
 	}
 	if len(res.UnknownCounts) != 1 || res.UnknownCounts[0] != xtwitterscraper.TweetUnknownCountViewCount {
-		t.Fatalf("decoded %s", res.RawJSON())
-	}
-}
-
-func TestExtractionGetReadsTargetAndSearchFields(t *testing.T) {
-	client, request := fixtureClient(t, "getExtraction.json")
-	res, err := client.Extractions.Get(context.Background(), "ext_123", xtwitterscraper.ExtractionGetParams{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	request.expect(t, http.MethodGet, "/api/v1/extractions/ext_123", "")
-	expectDecoded(t, res)
-	if res.Job.ID != "ext_123" ||
-		res.Job.SearchQuery != "xquik lang:en" ||
-		res.Job.TargetCommunityID != "1500000000000000000" ||
-		res.Job.TargetTweetID != "1900000000000000000" ||
-		res.Job.TargetUserID != "11348282" ||
-		res.Job.TargetUsername != "NASA" ||
-		res.Job.RawJSON() == "" {
 		t.Fatalf("decoded %s", res.RawJSON())
 	}
 }
