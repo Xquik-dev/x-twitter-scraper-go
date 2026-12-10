@@ -5,7 +5,12 @@
     "status": "completed",
     "totalResults": 1,
     "createdAt": "2026-08-23T10:00:00Z",
-    "completedAt": "2026-08-23T10:00:05Z"
+    "completedAt": "2026-08-23T10:00:05Z",
+    "searchQuery": "xquik lang:en",
+    "targetCommunityId": "1500000000000000000",
+    "targetTweetId": "1900000000000000000",
+    "targetUserId": "11348282",
+    "targetUsername": "NASA"
   },
   "results": [
     {

@@ -75,6 +75,11 @@ func TestResponsesDecodeTheNewFields(t *testing.T) {
 				return v, err
 			},
 			[]fieldValue{
+				{"Job.SearchQuery", "xquik lang:en"},
+				{"Job.TargetCommunityID", "1500000000000000000"},
+				{"Job.TargetTweetID", "1900000000000000000"},
+				{"Job.TargetUserID", "11348282"},
+				{"Job.TargetUsername", "NASA"},
 				{"Results[0].VerifiedType", "Business"},
 				{"Results[0].IsDeleted", true},
 				{"Results[0].PossiblySensitive", true},

@@ -228,10 +228,41 @@ const (
 	ExtractionJobCompletionReasonSourceExhausted       ExtractionJobCompletionReason = "source_exhausted"
 )
 
+// 1 extraction job with the target & search it reads.
+type ExtractionJobDetail struct {
+	// The search the job runs, with its structured fields.
+	SearchQuery string `json:"searchQuery"`
+	// The Community the job reads.
+	TargetCommunityID string `json:"targetCommunityId"`
+	// The post the job reads.
+	TargetTweetID string `json:"targetTweetId"`
+	// The X user ID of the account the job reads.
+	TargetUserID string `json:"targetUserId"`
+	// The username of the account the job reads.
+	TargetUsername string `json:"targetUsername"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		SearchQuery       respjson.Field
+		TargetCommunityID respjson.Field
+		TargetTweetID     respjson.Field
+		TargetUserID      respjson.Field
+		TargetUsername    respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
+	} `json:"-"`
+	ExtractionJob
+}
+
+// Returns the unmodified JSON received from the API
+func (r ExtractionJobDetail) RawJSON() string { return r.JSON.raw }
+func (r *ExtractionJobDetail) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
 type ExtractionGetResponse struct {
 	HasMore bool `json:"hasMore" api:"required"`
-	// Extraction job tracking status, tool type, and result count.
-	Job         ExtractionJob                 `json:"job" api:"required"`
+	// 1 extraction job with the target & search it reads.
+	Job         ExtractionJobDetail           `json:"job" api:"required"`
 	PollAfterMs int64                         `json:"pollAfterMs" api:"required"`
 	Results     []ExtractionGetResponseResult `json:"results" api:"required"`
 	WaitURL     string                        `json:"waitUrl" api:"required"`
