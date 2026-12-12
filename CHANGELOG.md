@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- The SDK requires Go 1.27.5 or later for the standard library fixes.
+- Keyword monitor requests and responses now use `[]KeywordEventType` for `EventTypes`. Switch from `[]shared.EventType` to `[]KeywordEventType` when you set or read this field.
+- The SDK requires Go 1.27.5 or later. Go 1.27.5 fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052 in the standard library.
 - `DraftListResponse.Drafts` reads `UpdatedAt` on each draft, as `Drafts.Get` does. Each listed draft is now a `DraftDetail`, which embeds `Draft`, so its other fields read as before. Code that builds a `DraftListResponse` by hand must switch its `Drafts` to `[]DraftDetail`.
 - The docs of the extraction results call say a page holds up to 10,000 results, as the API serves. They said 1,000.
 - `UserProfile` adds `WorkExperience`, listing public work history entries shown on an X profile with role details, dates, `CompanyImage`, and `CompanyUser`.
