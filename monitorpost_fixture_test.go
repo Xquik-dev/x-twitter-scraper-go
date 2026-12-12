@@ -177,3 +177,20 @@ func TestEventListFiltersByPostMonitorFixture(t *testing.T) {
 		t.Fatalf("decoded %s", res.RawJSON())
 	}
 }
+
+func TestEventGetReadsThePostFixture(t *testing.T) {
+	client, request := fixtureClient(t, "getPostEvent.json")
+	res, err := client.Events.Get(context.Background(), "9001")
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.expect(t, http.MethodGet, "/api/v1/events/9001", "")
+	expectDecoded(t, res)
+	if res.MonitorType != xtwitterscraper.EventDetailMonitorTypePost ||
+		res.PostID != "1900000000000000000" ||
+		res.PostURL != "https://x.com/NASA/status/1900000000000000000" ||
+		res.AuthorID != "11348282" ||
+		res.AuthorUsername != "NASA" {
+		t.Fatalf("decoded %s", res.RawJSON())
+	}
+}
