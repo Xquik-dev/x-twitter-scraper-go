@@ -6,6 +6,7 @@ package xtwitterscraper_test
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"testing"
 	"time"
@@ -164,8 +165,17 @@ func TestAccountReauthReturnsAPendingAttempt(t *testing.T) {
 	}
 }
 
-func TestAccountReauthReturnsAnEmailCodeChallenge(t *testing.T) {
+func TestAccountEmailChallengeID(t *testing.T) {
 	client, _ := fixtureClient(t, "reauthXAccountChallenge.json")
+	const id = "xch_8vGd8Y9JvH6dV0xA"
+	created, err := client.X.Accounts.New(context.Background(), xtwitterscraper.XAccountNewParams{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := created.AsXAccountNewResponseXAccountConnectionChallenge()
+	if created.ChallengeID != id || !created.JSON.ChallengeID.Valid() || first.ChallengeID != id || !first.JSON.ChallengeID.Valid() {
+		t.Fatalf("decoded %s", created.RawJSON())
+	}
 	res, err := client.X.Accounts.Reauth(context.Background(), "42", xtwitterscraper.XAccountReauthParams{Password: "<ACCOUNT_PASSWORD>"})
 	if err != nil {
 		t.Fatal(err)
@@ -173,6 +183,44 @@ func TestAccountReauthReturnsAnEmailCodeChallenge(t *testing.T) {
 	challenge := res.AsXAccountReauthResponseXAccountConnectionChallenge()
 	if res.Status != "requires_email_code" || challenge.Username != "your_x_username" || challenge.Message == "" || challenge.ExpiresAt.IsZero() {
 		t.Fatalf("decoded %s", res.RawJSON())
+	}
+	if res.ChallengeID != id || !res.JSON.ChallengeID.Valid() || challenge.ChallengeID != id || !challenge.JSON.ChallengeID.Valid() {
+		t.Fatalf("decoded %s", res.RawJSON())
+	}
+	attempt, err := client.X.AccountConnectionAttempts.Get(context.Background(), "xatt_0123456789abcdef0123456789abcdef")
+	if err != nil {
+		t.Fatal(err)
+	}
+	email := attempt.AsRequiresEmailCode()
+	if attempt.ChallengeID != id || !attempt.JSON.ChallengeID.Valid() || email.ChallengeID != id || !email.JSON.ChallengeID.Valid() {
+		t.Fatalf("decoded %s", attempt.RawJSON())
+	}
+	submitted, err := client.X.AccountConnectionChallenges.Submit(context.Background(), id, xtwitterscraper.XAccountConnectionChallengeSubmitParams{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if submitted.ChallengeID != id || submitted.ID != id || !submitted.JSON.ChallengeID.Valid() {
+		t.Fatalf("decoded %s", submitted.RawJSON())
+	}
+}
+
+func TestConnectionAttemptFailedRetryDelay(t *testing.T) {
+	client, _ := fixtureClient(t, "getXAccountConnectionAttemptFailed.json")
+	res, err := client.X.AccountConnectionAttempts.Get(context.Background(), "xatt_0123456789abcdef0123456789abcdef")
+	if err != nil {
+		t.Fatal(err)
+	}
+	failed := res.AsFailed()
+	if res.RetryAfterMs != 300000 || !res.JSON.RetryAfterMs.Valid() || failed.RetryAfterMs != 300000 || !failed.JSON.RetryAfterMs.Valid() {
+		t.Fatalf("decoded %s", res.RawJSON())
+	}
+
+	var omitted xtwitterscraper.XAccountConnectionAttemptGetResponseUnion
+	if err := json.Unmarshal([]byte(`{"id":"xatt_0123456789abcdef0123456789abcdef","object":"x_account_connection_attempt","status":"failed","error":"service_unavailable","retryable":true}`), &omitted); err != nil {
+		t.Fatal(err)
+	}
+	if omitted.JSON.RetryAfterMs.Valid() || omitted.AsFailed().JSON.RetryAfterMs.Valid() {
+		t.Fatalf("unexpected retry delay in %s", omitted.RawJSON())
 	}
 }
 
