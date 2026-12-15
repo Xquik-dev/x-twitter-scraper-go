@@ -1176,7 +1176,7 @@ func (u *ExtractionEstimateCostParamsUntilTimeUnion) UnmarshalJSON(data []byte) 
 type ExtractionExportResultsParams struct {
 	// Export file format
 	//
-	// Any of "csv", "json", "md", "md-document", "pdf", "txt", "xlsx".
+	// Any of "csv", "html", "json", "md", "md-document", "pdf", "txt", "xlsx".
 	Format ExtractionExportResultsParamsFormat `query:"format,omitzero" api:"required" json:"-"`
 	// Require an email outside free webmail, such as Gmail, in the row's Email column.
 	BusinessEmailOnly param.Opt[bool] `query:"businessEmailOnly,omitzero" json:"-"`
@@ -1272,6 +1272,7 @@ type ExtractionExportResultsParamsFormat string
 
 const (
 	ExtractionExportResultsParamsFormatCsv        ExtractionExportResultsParamsFormat = "csv"
+	ExtractionExportResultsParamsFormatHtml       ExtractionExportResultsParamsFormat = "html"
 	ExtractionExportResultsParamsFormatJson       ExtractionExportResultsParamsFormat = "json"
 	ExtractionExportResultsParamsFormatMd         ExtractionExportResultsParamsFormat = "md"
 	ExtractionExportResultsParamsFormatMdDocument ExtractionExportResultsParamsFormat = "md-document"
