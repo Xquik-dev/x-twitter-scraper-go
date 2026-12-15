@@ -130,9 +130,9 @@ func (r *DraftDetail) UnmarshalJSON(data []byte) error {
 }
 
 type DraftListResponse struct {
-	Drafts     []Draft `json:"drafts" api:"required"`
-	HasMore    bool    `json:"hasMore" api:"required"`
-	NextCursor string  `json:"nextCursor"`
+	Drafts     []DraftDetail `json:"drafts" api:"required"`
+	HasMore    bool          `json:"hasMore" api:"required"`
+	NextCursor string        `json:"nextCursor"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Drafts      respjson.Field

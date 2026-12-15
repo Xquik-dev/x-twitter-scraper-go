@@ -59,6 +59,18 @@ func TestResponsesDecodeTheNewFields(t *testing.T) {
 			nil,
 		},
 		{
+			"listDrafts.json",
+			func(data []byte) (any, error) {
+				var v xtwitterscraper.DraftListResponse
+				err := v.UnmarshalJSON(data)
+				return v, err
+			},
+			[]fieldValue{
+				{"Drafts[0].ID", "42"},
+				{"Drafts[0].UpdatedAt", "2025-01-16T09:30:00Z"},
+			},
+		},
+		{
 			"getEvent.json",
 			func(data []byte) (any, error) {
 				var v xtwitterscraper.EventDetail

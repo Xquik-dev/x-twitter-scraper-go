@@ -173,7 +173,7 @@ type EventDetail struct {
 	MonitorID string `json:"monitorId" api:"required"`
 	// Source monitor type for this detailed event.
 	//
-	// Any of "account", "keyword".
+	// Any of "account", "keyword", "post".
 	MonitorType EventDetailMonitorType `json:"monitorType" api:"required"`
 	OccurredAt  time.Time              `json:"occurredAt" api:"required" format:"date-time"`
 	// Type of monitor event fired when account activity occurs.
@@ -188,11 +188,20 @@ type EventDetail struct {
 	// "space.started", "following.added", "following.removed", "follower.added",
 	// "follower.removed", "profile.followers.changed", "profile.following.changed".
 	Type shared.EventType `json:"type" api:"required"`
+	// Permanent X user ID of the monitored post's author on detailed post events.
+	// It stays the same after a username change.
+	AuthorID string `json:"authorId"`
+	// Current username of the monitored post's author on detailed post events.
+	AuthorUsername string `json:"authorUsername"`
 	// Keyword monitor ID included on detailed keyword events.
 	KeywordMonitorID string `json:"keywordMonitorId"`
 	// Your monitor label when Xquik created this event, present when set. A rename
 	// leaves the event's label unchanged.
 	MonitorName string `json:"monitorName"`
+	// Monitored post ID included on detailed post events.
+	PostID string `json:"postId"`
+	// Monitored post link included on detailed post events.
+	PostURL string `json:"postUrl" format:"uri"`
 	// Keyword query for this detailed monitor event.
 	Query string `json:"query"`
 	// Account username for this detailed monitor event.
@@ -209,8 +218,12 @@ type EventDetail struct {
 		MonitorType      respjson.Field
 		OccurredAt       respjson.Field
 		Type             respjson.Field
+		AuthorID         respjson.Field
+		AuthorUsername   respjson.Field
 		KeywordMonitorID respjson.Field
 		MonitorName      respjson.Field
+		PostID           respjson.Field
+		PostURL          respjson.Field
 		Query            respjson.Field
 		Username         respjson.Field
 		XEventID         respjson.Field

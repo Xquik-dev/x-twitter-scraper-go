@@ -105,8 +105,9 @@
     ]
   },
   {
-    "reason": "The SDK shares 1 model between creating and reading a draft, and only the create answer carries ignoredFields.",
+    "reason": "The SDK shares 1 model between creating, reading and listing drafts, and only the create answer carries ignoredFields.",
     "differences": [
+      "GET /api/v1/drafts response extra drafts[].ignoredFields",
       "GET /api/v1/drafts/{id} response extra ignoredFields"
     ]
   },

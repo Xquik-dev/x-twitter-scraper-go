@@ -1,0 +1,14 @@
+{
+  "id": "9001",
+  "type": "post.reply.new",
+  "monitorId": "31",
+  "monitorType": "post",
+  "occurredAt": "2026-10-22T11:05:00.000Z",
+  "postId": "1900000000000000000",
+  "postUrl": "https://x.com/NASA/status/1900000000000000000",
+  "authorId": "11348282",
+  "authorUsername": "NASA",
+  "data": {
+    "replyId": "1900000000000000001"
+  }
+}
