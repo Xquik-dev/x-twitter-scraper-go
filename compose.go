@@ -7,6 +7,7 @@ package xtwitterscraper
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"slices"
 
@@ -38,8 +39,8 @@ func NewComposeService(opts ...option.RequestOption) (r ComposeService) {
 	return
 }
 
-// Uses xai-org/x-algorithm facts to compose and refine text. Score checks text. It
-// never predicts reach or engagement.
+// New plans, checks or generates drafts. A complete generation costs one credit.
+// Planning, scoring and failed generations cost nothing.
 func (r *ComposeService) New(ctx context.Context, body ComposeNewParams, opts ...option.RequestOption) (res *ComposeNewResponseUnion, err error) {
 	opts = slices.Concat(r.options, opts)
 	path := "compose"
@@ -49,7 +50,8 @@ func (r *ComposeService) New(ctx context.Context, body ComposeNewParams, opts ..
 
 // ComposeNewResponseUnion contains all possible properties and values from
 // [ComposeNewResponseComposePrepareResult],
-// [ComposeNewResponseComposeRefineResult], [ComposeNewResponseComposeScoreResult].
+// [ComposeNewResponseComposeRefineResult], [ComposeNewResponseComposeScoreResult],
+// [ComposeNewResponseComposeWritingResult] and [ComposeNewResponseComposeGenerationResult].
 //
 // Use the methods beginning with 'As' to cast the union to one of its variants.
 type ComposeNewResponseUnion struct {
@@ -90,8 +92,20 @@ type ComposeNewResponseUnion struct {
 	// This field is from variant [ComposeNewResponseComposeScoreResult].
 	TopSuggestion string `json:"topSuggestion"`
 	// This field is from variant [ComposeNewResponseComposeScoreResult].
-	TotalChecks int64 `json:"totalChecks"`
-	JSON        struct {
+	TotalChecks    int64                  `json:"totalChecks"`
+	Step           ComposeWritingStep     `json:"step"`
+	Generated      bool                   `json:"generated"`
+	CreditsCharged int64                  `json:"creditsCharged"`
+	Before         ComposeOriginalScores  `json:"before"`
+	Drafts         []ComposeVerifiedDraft `json:"drafts"`
+	FallbackReason ComposeFallbackReason  `json:"fallbackReason"`
+	JSON           struct {
+		Step                  respjson.Field
+		Generated             respjson.Field
+		CreditsCharged        respjson.Field
+		Before                respjson.Field
+		Drafts                respjson.Field
+		FallbackReason        respjson.Field
 		ContentRules          respjson.Field
 		EngagementMultipliers respjson.Field
 		EngagementVelocity    respjson.Field
@@ -127,6 +141,16 @@ func (u ComposeNewResponseUnion) AsComposeNewResponseComposeRefineResult() (v Co
 }
 
 func (u ComposeNewResponseUnion) AsComposeNewResponseComposeScoreResult() (v ComposeNewResponseComposeScoreResult) {
+	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+	return
+}
+
+func (u ComposeNewResponseUnion) AsComposeNewResponseComposeWritingResult() (v ComposeNewResponseComposeWritingResult) {
+	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+	return
+}
+
+func (u ComposeNewResponseUnion) AsComposeNewResponseComposeGenerationResult() (v ComposeNewResponseComposeGenerationResult) {
 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
 	return
 }
@@ -406,32 +430,77 @@ func (r *ComposeNewResponseComposeScoreResultChecklist) UnmarshalJSON(data []byt
 	return apijson.UnmarshalRoot(data, r)
 }
 
+// Set one request variant per call.
 type ComposeNewParams struct {
-
-	// This field is a request body variant, only one variant field can be set. Inputs
-	// for preparing source-backed post guidance.
-	OfComposePrepareRequest *ComposeNewParamsBodyComposePrepareRequest `json:",inline"`
-	// This field is a request body variant, only one variant field can be set. Inputs
-	// for refining a post plan.
-	OfComposeRefineRequest *ComposeNewParamsBodyComposeRefineRequest `json:",inline"`
-	// This field is a request body variant, only one variant field can be set. Inputs
-	// for checking a post draft.
-	OfComposeScoreRequest *ComposeNewParamsBodyComposeScoreRequest `json:",inline"`
+	OfComposePrepareRequest    *ComposeNewParamsBodyComposePrepareRequest    `json:",inline"`
+	OfComposeRefineRequest     *ComposeNewParamsBodyComposeRefineRequest     `json:",inline"`
+	OfComposeScoreRequest      *ComposeNewParamsBodyComposeScoreRequest      `json:",inline"`
+	OfComposeTargetTextRequest *ComposeNewParamsBodyComposeTargetTextRequest `json:",inline"`
+	OfComposeTargetIDRequest   *ComposeNewParamsBodyComposeTargetIDRequest   `json:",inline"`
+	OfComposeHumanizeRequest   *ComposeNewParamsBodyComposeHumanizeRequest   `json:",inline"`
+	OfComposeThreadRequest     *ComposeNewParamsBodyComposeThreadRequest     `json:",inline"`
+	OfComposeHooksRequest      *ComposeNewParamsBodyComposeHooksRequest      `json:",inline"`
 
 	paramObj
 }
 
 func (u ComposeNewParams) MarshalJSON() ([]byte, error) {
-	return param.MarshalUnion(u, u.OfComposePrepareRequest, u.OfComposeRefineRequest, u.OfComposeScoreRequest)
+	return param.MarshalUnion(u, u.OfComposePrepareRequest, u.OfComposeRefineRequest, u.OfComposeScoreRequest,
+		u.OfComposeTargetTextRequest, u.OfComposeTargetIDRequest, u.OfComposeHumanizeRequest,
+		u.OfComposeThreadRequest, u.OfComposeHooksRequest)
 }
+
 func (r *ComposeNewParams) UnmarshalJSON(data []byte) error {
-	return apijson.UnmarshalRoot(data, r)
+	var key struct {
+		Step       string  `json:"step"`
+		TargetText *string `json:"targetText"`
+		TweetID    *string `json:"tweetId"`
+	}
+	if err := json.Unmarshal(data, &key); err != nil {
+		return err
+	}
+	var params ComposeNewParams
+	var err error
+	switch key.Step {
+	case "compose", "generate":
+		err = json.Unmarshal(data, &params.OfComposePrepareRequest)
+	case "refine":
+		err = json.Unmarshal(data, &params.OfComposeRefineRequest)
+	case "score":
+		err = json.Unmarshal(data, &params.OfComposeScoreRequest)
+	case "reply", "quote":
+		if (key.TargetText == nil) == (key.TweetID == nil) {
+			return errors.New("expected exactly one of targetText or tweetId")
+		}
+		if key.TargetText != nil {
+			err = json.Unmarshal(data, &params.OfComposeTargetTextRequest)
+		} else {
+			err = json.Unmarshal(data, &params.OfComposeTargetIDRequest)
+		}
+	case "humanize":
+		err = json.Unmarshal(data, &params.OfComposeHumanizeRequest)
+	case "thread":
+		err = json.Unmarshal(data, &params.OfComposeThreadRequest)
+	case "hooks":
+		err = json.Unmarshal(data, &params.OfComposeHooksRequest)
+	default:
+		return errors.New("unknown compose step")
+	}
+	if err != nil {
+		return err
+	}
+	*r = params
+	return nil
 }
 
 // Inputs for preparing source-backed post guidance.
 //
 // The properties Step, Topic are required.
 type ComposeNewParamsBodyComposePrepareRequest struct {
+	// Request drafts instead of guidance.
+	Generate param.Opt[bool] `json:"generate,omitzero"`
+	// Try 1 to 8 drafts. The default is 4.
+	CandidateCount param.Opt[int64] `json:"candidateCount,omitzero"`
 	// Subject for the post.
 	Topic string `json:"topic" api:"required"`
 	// Username from a style analysis saved to this account.
@@ -440,7 +509,7 @@ type ComposeNewParamsBodyComposePrepareRequest struct {
 	//
 	// Any of "engagement", "followers", "authority", "conversation".
 	Goal string `json:"goal,omitzero"`
-	// This field can be elided, and will marshal its zero value as "compose".
+	// The default is "compose". Use ComposeStepGenerate to always request drafts.
 	Step        constant.Compose `json:"step" default:"compose"`
 	ExtraFields map[string]any   `json:"-"`
 	paramObj
@@ -464,6 +533,10 @@ func init() {
 //
 // The properties Goal, Step, Tone, Topic are required.
 type ComposeNewParamsBodyComposeRefineRequest struct {
+	// Request drafts instead of guidance.
+	Generate param.Opt[bool] `json:"generate,omitzero"`
+	// Try 1 to 8 drafts. The default is 4.
+	CandidateCount param.Opt[int64] `json:"candidateCount,omitzero"`
 	// User goal interpreted against published ranking signals.
 	//
 	// Any of "engagement", "followers", "authority", "conversation".
@@ -528,5 +601,247 @@ func (r ComposeNewParamsBodyComposeScoreRequest) MarshalJSON() (data []byte, err
 	return param.MarshalWithExtras(r, (*shadow)(&r), r.ExtraFields)
 }
 func (r *ComposeNewParamsBodyComposeScoreRequest) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+const (
+	ComposeStepCompose  = constant.ComposePlan
+	ComposeStepGenerate = constant.ComposeGenerate
+)
+
+type ComposeTargetStep string
+
+const (
+	ComposeTargetStepReply ComposeTargetStep = "reply"
+	ComposeTargetStepQuote ComposeTargetStep = "quote"
+)
+
+type ComposeNewParamsBodyComposeTargetTextRequest struct {
+	Step              ComposeTargetStep `json:"step" api:"required"`
+	TargetText        string            `json:"targetText" api:"required"`
+	AdditionalContext param.Opt[string] `json:"additionalContext,omitzero"`
+	StyleUsername     param.Opt[string] `json:"styleUsername,omitzero"`
+	Tone              param.Opt[string] `json:"tone,omitzero"`
+	paramObj
+}
+
+func (r ComposeNewParamsBodyComposeTargetTextRequest) MarshalJSON() ([]byte, error) {
+	type shadow ComposeNewParamsBodyComposeTargetTextRequest
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+
+func (r *ComposeNewParamsBodyComposeTargetTextRequest) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ComposeNewParamsBodyComposeTargetIDRequest struct {
+	Step              ComposeTargetStep `json:"step" api:"required"`
+	TweetID           string            `json:"tweetId" api:"required"`
+	AdditionalContext param.Opt[string] `json:"additionalContext,omitzero"`
+	StyleUsername     param.Opt[string] `json:"styleUsername,omitzero"`
+	Tone              param.Opt[string] `json:"tone,omitzero"`
+	paramObj
+}
+
+func (r ComposeNewParamsBodyComposeTargetIDRequest) MarshalJSON() ([]byte, error) {
+	type shadow ComposeNewParamsBodyComposeTargetIDRequest
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+
+func (r *ComposeNewParamsBodyComposeTargetIDRequest) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ComposeNewParamsBodyComposeHumanizeRequest struct {
+	Step              constant.Humanize `json:"step" default:"humanize"`
+	Draft             string            `json:"draft" api:"required"`
+	AdditionalContext param.Opt[string] `json:"additionalContext,omitzero"`
+	StyleUsername     param.Opt[string] `json:"styleUsername,omitzero"`
+	Tone              param.Opt[string] `json:"tone,omitzero"`
+	paramObj
+}
+
+func (r ComposeNewParamsBodyComposeHumanizeRequest) MarshalJSON() ([]byte, error) {
+	type shadow ComposeNewParamsBodyComposeHumanizeRequest
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+
+func (r *ComposeNewParamsBodyComposeHumanizeRequest) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ComposeNewParamsBodyComposeThreadRequest struct {
+	Step  constant.Thread `json:"step" default:"thread"`
+	Topic string          `json:"topic" api:"required"`
+	// Request 2 to 7 posts. The default is 3.
+	Count             param.Opt[int64]  `json:"count,omitzero"`
+	AdditionalContext param.Opt[string] `json:"additionalContext,omitzero"`
+	StyleUsername     param.Opt[string] `json:"styleUsername,omitzero"`
+	Tone              param.Opt[string] `json:"tone,omitzero"`
+	paramObj
+}
+
+func (r ComposeNewParamsBodyComposeThreadRequest) MarshalJSON() ([]byte, error) {
+	type shadow ComposeNewParamsBodyComposeThreadRequest
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+
+func (r *ComposeNewParamsBodyComposeThreadRequest) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ComposeNewParamsBodyComposeHooksRequest struct {
+	Step  constant.Hooks `json:"step" default:"hooks"`
+	Topic string         `json:"topic" api:"required"`
+	// Request 3 to 5 openings. The default is 3.
+	Count             param.Opt[int64]  `json:"count,omitzero"`
+	AdditionalContext param.Opt[string] `json:"additionalContext,omitzero"`
+	StyleUsername     param.Opt[string] `json:"styleUsername,omitzero"`
+	Tone              param.Opt[string] `json:"tone,omitzero"`
+	paramObj
+}
+
+func (r ComposeNewParamsBodyComposeHooksRequest) MarshalJSON() ([]byte, error) {
+	type shadow ComposeNewParamsBodyComposeHooksRequest
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+
+func (r *ComposeNewParamsBodyComposeHooksRequest) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ComposeWritingStep string
+
+const (
+	ComposeWritingStepReply    ComposeWritingStep = "reply"
+	ComposeWritingStepQuote    ComposeWritingStep = "quote"
+	ComposeWritingStepHumanize ComposeWritingStep = "humanize"
+	ComposeWritingStepThread   ComposeWritingStep = "thread"
+	ComposeWritingStepHooks    ComposeWritingStep = "hooks"
+)
+
+type ComposeFallbackReason string
+
+const (
+	ComposeFallbackUnconfigured          ComposeFallbackReason = "unconfigured"
+	ComposeFallbackInferenceUnavailable  ComposeFallbackReason = "inference_unavailable"
+	ComposeFallbackDetectorUnavailable   ComposeFallbackReason = "detector_unavailable"
+	ComposeFallbackVoiceGateUnavailable  ComposeFallbackReason = "voice_gate_unavailable"
+	ComposeFallbackAllCandidatesRejected ComposeFallbackReason = "all_candidates_rejected"
+)
+
+type ComposeNewResponseComposeWritingResult struct {
+	Step           ComposeWritingStep     `json:"step" api:"required"`
+	Generated      bool                   `json:"generated" api:"required"`
+	CreditsCharged int64                  `json:"creditsCharged" api:"required"`
+	Drafts         []ComposeVerifiedDraft `json:"drafts" api:"required"`
+	Before         ComposeOriginalScores  `json:"before"`
+	FallbackReason ComposeFallbackReason  `json:"fallbackReason"`
+	JSON           struct {
+		Step           respjson.Field
+		Generated      respjson.Field
+		CreditsCharged respjson.Field
+		Drafts         respjson.Field
+		Before         respjson.Field
+		FallbackReason respjson.Field
+		ExtraFields    map[string]respjson.Field
+		raw            string
+	} `json:"-"`
+}
+
+func (r ComposeNewResponseComposeWritingResult) RawJSON() string { return r.JSON.raw }
+func (r *ComposeNewResponseComposeWritingResult) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ComposeNewResponseComposeGenerationResult struct {
+	Generated      bool                   `json:"generated" api:"required"`
+	CreditsCharged int64                  `json:"creditsCharged" api:"required"`
+	Drafts         []ComposeVerifiedDraft `json:"drafts" api:"required"`
+	NextStep       string                 `json:"nextStep" api:"required"`
+	FallbackReason string                 `json:"fallbackReason"`
+	JSON           struct {
+		Generated      respjson.Field
+		CreditsCharged respjson.Field
+		Drafts         respjson.Field
+		NextStep       respjson.Field
+		FallbackReason respjson.Field
+		ExtraFields    map[string]respjson.Field
+		raw            string
+	} `json:"-"`
+}
+
+func (r ComposeNewResponseComposeGenerationResult) RawJSON() string { return r.JSON.raw }
+func (r *ComposeNewResponseComposeGenerationResult) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ComposeVerifiedDraft struct {
+	Text           string                `json:"text" api:"required"`
+	HumanScore     float64               `json:"humanScore" api:"required"`
+	DetectorScores ComposeDetectorScores `json:"detectorScores" api:"required"`
+	VoiceGate      ComposeVoiceGate      `json:"voiceGate" api:"required"`
+	JSON           struct {
+		Text           respjson.Field
+		HumanScore     respjson.Field
+		DetectorScores respjson.Field
+		VoiceGate      respjson.Field
+		ExtraFields    map[string]respjson.Field
+		raw            string
+	} `json:"-"`
+}
+
+func (r ComposeVerifiedDraft) RawJSON() string { return r.JSON.raw }
+func (r *ComposeVerifiedDraft) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ComposeVoiceGate struct {
+	Passed bool    `json:"passed" api:"required"`
+	Score  float64 `json:"score" api:"required"`
+	JSON   struct {
+		Passed      respjson.Field
+		Score       respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+func (r ComposeVoiceGate) RawJSON() string { return r.JSON.raw }
+func (r *ComposeVoiceGate) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ComposeOriginalScores struct {
+	HumanScore     float64               `json:"humanScore" api:"required"`
+	DetectorScores ComposeDetectorScores `json:"detectorScores" api:"required"`
+	JSON           struct {
+		HumanScore     respjson.Field
+		DetectorScores respjson.Field
+		ExtraFields    map[string]respjson.Field
+		raw            string
+	} `json:"-"`
+}
+
+func (r ComposeOriginalScores) RawJSON() string { return r.JSON.raw }
+func (r *ComposeOriginalScores) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type ComposeDetectorScores struct {
+	Deberta    float64 `json:"deberta" api:"required"`
+	Modernbert float64 `json:"modernbert" api:"required"`
+	Roberta    float64 `json:"roberta" api:"required"`
+	JSON       struct {
+		Deberta     respjson.Field
+		Modernbert  respjson.Field
+		Roberta     respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+func (r ComposeDetectorScores) RawJSON() string { return r.JSON.raw }
+func (r *ComposeDetectorScores) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
