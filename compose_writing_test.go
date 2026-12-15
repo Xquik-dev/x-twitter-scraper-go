@@ -79,6 +79,17 @@ func TestComposeRequestRoundTrip(t *testing.T) {
 	}
 }
 
+func TestComposeNullClearsRequest(t *testing.T) {
+	params := sdk.ComposeNewParams{OfComposeThreadRequest: &sdk.ComposeNewParamsBodyComposeThreadRequest{Topic: "Plans"}}
+	if err := json.Unmarshal([]byte("null"), &params); err != nil {
+		t.Fatal(err)
+	}
+	body, err := json.Marshal(params)
+	if err != nil || string(body) != "null" {
+		t.Fatalf("empty request encoded as %s, error %v", body, err)
+	}
+}
+
 func TestComposeAmbiguousRequest(t *testing.T) {
 	_, err := json.Marshal(sdk.ComposeNewParams{
 		OfComposeTargetTextRequest: &sdk.ComposeNewParamsBodyComposeTargetTextRequest{Step: sdk.ComposeTargetStepReply, TargetText: "Read the plan."},
@@ -88,6 +99,7 @@ func TestComposeAmbiguousRequest(t *testing.T) {
 		t.Fatal("sent both target variants")
 	}
 	for _, body := range []string{
+		`{}`,
 		`{"step":"reply","tweetId":"42","targetText":"Read the plan."}`,
 		`{"step":"quote"}`,
 		`{"step":"reply","tweetId":42}`,

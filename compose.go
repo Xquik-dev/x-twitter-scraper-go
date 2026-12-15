@@ -451,13 +451,17 @@ func (u ComposeNewParams) MarshalJSON() ([]byte, error) {
 }
 
 func (r *ComposeNewParams) UnmarshalJSON(data []byte) error {
-	var key struct {
+	var key *struct {
 		Step       string  `json:"step"`
 		TargetText *string `json:"targetText"`
 		TweetID    *string `json:"tweetId"`
 	}
 	if err := json.Unmarshal(data, &key); err != nil {
 		return err
+	}
+	if key == nil {
+		*r = ComposeNewParams{}
+		return nil
 	}
 	var params ComposeNewParams
 	var err error
