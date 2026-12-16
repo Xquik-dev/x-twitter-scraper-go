@@ -163,6 +163,21 @@ fmt.Println(param.IsNull(params.Limit)) // true
 Use `option.WithQuery()` or `option.WithJSONSet()` to send a field the struct lacks.
 To send a custom value instead of a struct, use `param.Override[T](value)`.
 
+In the next release, reads without a params struct can select fields or resume a list with request options.
+
+```go
+post, err := client.X.Tweets.Get(ctx, id,
+	option.WithFields("id", "text", "author.username"),
+	option.WithOmit("entities", "media"),
+)
+if err != nil {
+	return err
+}
+fmt.Println(post.Tweet.Text)
+```
+
+For the next page of account monitors, pass `option.WithCursor(cursor)` and `option.WithLimit(25)` to `client.Monitors.List`.
+
 ### Response objects
 
 Response fields use value types. Each struct's `JSON` field records decoding metadata.

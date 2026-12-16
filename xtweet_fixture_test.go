@@ -296,15 +296,24 @@ func TestXTweetSearchSendsNoQWhenAnotherFieldFormsTheSearch(t *testing.T) {
 		t.Fatal(err)
 	}
 	request.expect(t, http.MethodGet, "/api/v1/x/tweets/search", "fromUser=nasa")
-	if skipped, err := res.Skipped(); err != nil || skipped != nil {
-		t.Fatalf("unexpected skipped entries on search, got %v, %v", skipped, err)
-	}
 	if len(res.Tweets) == 0 {
 		t.Fatalf("decoded %s", res.RawJSON())
 	}
 }
 
 func TestTweetBatchSkippedEntries(t *testing.T) {
+	client, request := fixtureClient(t, "PaginatedTweets.json")
+	res, err := client.X.Tweets.List(context.Background(), xtwitterscraper.XTweetListParams{
+		IDs: "2102761519985332442,2102882545427714266",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.expect(t, http.MethodGet, "/api/v1/x/tweets", "ids=2102761519985332442%2C2102882545427714266")
+	if skipped, err := res.Skipped(); err != nil || skipped != nil {
+		t.Fatalf("unexpected skipped entries for valid IDs, got %v, %v", skipped, err)
+	}
+
 	var page xtwitterscraper.PaginatedTweets
 	if err := page.UnmarshalJSON([]byte(`{"tweets":[{"id":"20"}],"skipped":[{"entry":"x.com/nasa","reason":"Profile URL"}]}`)); err != nil {
 		t.Fatal(err)
