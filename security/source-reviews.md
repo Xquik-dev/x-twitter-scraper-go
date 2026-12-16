@@ -37,6 +37,7 @@ On 2026-11-17, the analysis sources, `UnprocessedIDs` and `EndReason` fields and
 On 2026-11-17, the release fixture's file overrides moved 8 findings in `internal/scripttest/release_local_test.go` and `internal/scripttest/temp_cleanup_test.go` the same way, and keeping the cleanup cases' check-local runs local moved 6 in `internal/scripttest/temp_cleanup_test.go` to its new file hash. Their code & reasons are unchanged.
 On 2026-11-24, the `communityUnavailable` and `rankings` fields moved 40 findings the same way, 36 in `shared/shared.go` and 4 in `xtweet.go`. Their code & reasons are unchanged.
 On 2026-11-30, the `workExperience` field moved 36 findings in `shared/shared.go` the same way. Their code & reasons are unchanged.
+On 2026-12-16, the account, page budget and error fields moved 17 findings in 5 files. The reviewed code, surrounding lines and reasons stayed the same.
 The temp cleanup tests have 6 reviewed findings for test-controlled script runners, executable fixtures, retained coverage files and restoring owner access to isolated module caches. Their records match the current source hashes and line numbers.
 The checker retains every report and rejects new or changed findings.
 The index contains SHA-256 digests of Go `%q` formatting for 8 strings.
@@ -547,60 +548,60 @@ Finding: Errors unhandled
 826: 	return
 ```
 
-## G104 in xtweet.go:3095
+## G104 in xtweet.go:3098
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `13ba3150f1f7d4af758f94cf19380537318aa0ee125ba67b94fc20bbf4df7443`
+Source SHA-256: `566e3ea53a57955e02d7f42c18fdc473ad523e191ae4f57fb8370f1164ba6a0f`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-3094: func (u XTweetSearchResponseUnion) AsXTweetSearchResponseTweetSearchCoverageResponse() (v XTweetSearchResponseTweetSearchCoverageResponse) {
-3095: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-3096: 	return
+3097: func (u XTweetSearchResponseUnion) AsXTweetSearchResponseTweetSearchCoverageResponse() (v XTweetSearchResponseTweetSearchCoverageResponse) {
+3098: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+3099: 	return
 ```
 
-## G104 in xtweet.go:3090
+## G104 in xtweet.go:3093
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `13ba3150f1f7d4af758f94cf19380537318aa0ee125ba67b94fc20bbf4df7443`
+Source SHA-256: `566e3ea53a57955e02d7f42c18fdc473ad523e191ae4f57fb8370f1164ba6a0f`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-3089: func (u XTweetSearchResponseUnion) AsPaginatedTweets() (v shared.PaginatedTweets) {
-3090: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-3091: 	return
+3092: func (u XTweetSearchResponseUnion) AsPaginatedTweets() (v shared.PaginatedTweets) {
+3093: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+3094: 	return
 ```
 
-## G104 in xtweet.go:2081
+## G104 in xtweet.go:2084
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `13ba3150f1f7d4af758f94cf19380537318aa0ee125ba67b94fc20bbf4df7443`
+Source SHA-256: `566e3ea53a57955e02d7f42c18fdc473ad523e191ae4f57fb8370f1164ba6a0f`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-2080: func (u TweetDetailSportsContextScheduledAtMsUnion) AsString() (v string) {
-2081: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-2082: 	return
+2083: func (u TweetDetailSportsContextScheduledAtMsUnion) AsString() (v string) {
+2084: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+2085: 	return
 ```
 
-## G104 in xtweet.go:2076
+## G104 in xtweet.go:2079
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `13ba3150f1f7d4af758f94cf19380537318aa0ee125ba67b94fc20bbf4df7443`
+Source SHA-256: `566e3ea53a57955e02d7f42c18fdc473ad523e191ae4f57fb8370f1164ba6a0f`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-2075: func (u TweetDetailSportsContextScheduledAtMsUnion) AsFloat() (v float64) {
-2076: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-2077: 	return
+2078: func (u TweetDetailSportsContextScheduledAtMsUnion) AsFloat() (v float64) {
+2079: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+2080: 	return
 ```
 
 ## G104 in xlist.go:352
@@ -659,144 +660,144 @@ Finding: Errors unhandled
 154: 	return
 ```
 
-## G104 in xaccountconnectionattempt.go:152
+## G104 in xaccountconnectionattempt.go:158
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `f033ef2a3d7e7f4381a11f30b624c1f273e89792fe8c688b37b8667f49e342b3`
+Source SHA-256: `1aee8d8f5119ccf3bcae96b95eec4fc1abcd5c5f82dbfc7a745d52277c98e693`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-151: func (u XAccountConnectionAttemptGetResponseUnion) AsRequiresEmailCode() (v XAccountConnectionAttemptGetResponseRequiresEmailCode) {
-152: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-153: 	return
+157: func (u XAccountConnectionAttemptGetResponseUnion) AsRequiresEmailCode() (v XAccountConnectionAttemptGetResponseRequiresEmailCode) {
+158: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+159: 	return
 ```
 
-## G104 in xaccountconnectionattempt.go:147
+## G104 in xaccountconnectionattempt.go:153
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `f033ef2a3d7e7f4381a11f30b624c1f273e89792fe8c688b37b8667f49e342b3`
+Source SHA-256: `1aee8d8f5119ccf3bcae96b95eec4fc1abcd5c5f82dbfc7a745d52277c98e693`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-146: func (u XAccountConnectionAttemptGetResponseUnion) AsFailed() (v XAccountConnectionAttemptGetResponseFailed) {
-147: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-148: 	return
+152: func (u XAccountConnectionAttemptGetResponseUnion) AsFailed() (v XAccountConnectionAttemptGetResponseFailed) {
+153: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+154: 	return
 ```
 
-## G104 in xaccountconnectionattempt.go:142
+## G104 in xaccountconnectionattempt.go:148
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `f033ef2a3d7e7f4381a11f30b624c1f273e89792fe8c688b37b8667f49e342b3`
+Source SHA-256: `1aee8d8f5119ccf3bcae96b95eec4fc1abcd5c5f82dbfc7a745d52277c98e693`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-141: func (u XAccountConnectionAttemptGetResponseUnion) AsSuccess() (v XAccountConnectionAttemptGetResponseSuccess) {
-142: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-143: 	return
+147: func (u XAccountConnectionAttemptGetResponseUnion) AsSuccess() (v XAccountConnectionAttemptGetResponseSuccess) {
+148: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+149: 	return
 ```
 
-## G104 in xaccountconnectionattempt.go:137
+## G104 in xaccountconnectionattempt.go:143
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `f033ef2a3d7e7f4381a11f30b624c1f273e89792fe8c688b37b8667f49e342b3`
+Source SHA-256: `1aee8d8f5119ccf3bcae96b95eec4fc1abcd5c5f82dbfc7a745d52277c98e693`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-136: func (u XAccountConnectionAttemptGetResponseUnion) AsPending() (v XAccountConnectionAttemptGetResponsePending) {
-137: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-138: 	return
+142: func (u XAccountConnectionAttemptGetResponseUnion) AsPending() (v XAccountConnectionAttemptGetResponsePending) {
+143: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+144: 	return
 ```
 
-## G104 in xaccount.go:461
+## G104 in xaccount.go:469
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `ff5eca87f765b5e33c517c66ceb8abd42ac884011e415d57baab5337ba8317dc`
+Source SHA-256: `b130071ce41cf630d16acf3b16d8c714342d0001646438b6656ab3369fa4c1df`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-460: func (u XAccountReauthResponseUnion) AsXAccountReauthResponseXAccountConnectionChallenge() (v XAccountReauthResponseXAccountConnectionChallenge) {
-461: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-462: 	return
+468: func (u XAccountReauthResponseUnion) AsXAccountReauthResponseXAccountConnectionChallenge() (v XAccountReauthResponseXAccountConnectionChallenge) {
+469: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+470: 	return
 ```
 
-## G104 in xaccount.go:456
+## G104 in xaccount.go:464
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `ff5eca87f765b5e33c517c66ceb8abd42ac884011e415d57baab5337ba8317dc`
+Source SHA-256: `b130071ce41cf630d16acf3b16d8c714342d0001646438b6656ab3369fa4c1df`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-455: func (u XAccountReauthResponseUnion) AsXAccountReauthResponseXAccountConnectionAttemptPending() (v XAccountReauthResponseXAccountConnectionAttemptPending) {
-456: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-457: 	return
+463: func (u XAccountReauthResponseUnion) AsXAccountReauthResponseXAccountConnectionAttemptPending() (v XAccountReauthResponseXAccountConnectionAttemptPending) {
+464: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+465: 	return
 ```
 
-## G104 in xaccount.go:451
+## G104 in xaccount.go:459
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `ff5eca87f765b5e33c517c66ceb8abd42ac884011e415d57baab5337ba8317dc`
+Source SHA-256: `b130071ce41cf630d16acf3b16d8c714342d0001646438b6656ab3369fa4c1df`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-450: func (u XAccountReauthResponseUnion) AsXAccountReauthResponseSanitizedXAccount() (v XAccountReauthResponseSanitizedXAccount) {
-451: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-452: 	return
+458: func (u XAccountReauthResponseUnion) AsXAccountReauthResponseSanitizedXAccount() (v XAccountReauthResponseSanitizedXAccount) {
+459: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+460: 	return
 ```
 
-## G104 in xaccount.go:261
+## G104 in xaccount.go:264
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `ff5eca87f765b5e33c517c66ceb8abd42ac884011e415d57baab5337ba8317dc`
+Source SHA-256: `b130071ce41cf630d16acf3b16d8c714342d0001646438b6656ab3369fa4c1df`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-260: func (u XAccountNewResponseUnion) AsXAccountNewResponseXAccountConnectionChallenge() (v XAccountNewResponseXAccountConnectionChallenge) {
-261: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-262: 	return
+263: func (u XAccountNewResponseUnion) AsXAccountNewResponseXAccountConnectionChallenge() (v XAccountNewResponseXAccountConnectionChallenge) {
+264: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+265: 	return
 ```
 
-## G104 in xaccount.go:256
+## G104 in xaccount.go:259
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `ff5eca87f765b5e33c517c66ceb8abd42ac884011e415d57baab5337ba8317dc`
+Source SHA-256: `b130071ce41cf630d16acf3b16d8c714342d0001646438b6656ab3369fa4c1df`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-255: func (u XAccountNewResponseUnion) AsXAccountNewResponseXAccountConnectionAttemptPending() (v XAccountNewResponseXAccountConnectionAttemptPending) {
-256: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-257: 	return
+258: func (u XAccountNewResponseUnion) AsXAccountNewResponseXAccountConnectionAttemptPending() (v XAccountNewResponseXAccountConnectionAttemptPending) {
+259: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+260: 	return
 ```
 
-## G104 in xaccount.go:251
+## G104 in xaccount.go:254
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `ff5eca87f765b5e33c517c66ceb8abd42ac884011e415d57baab5337ba8317dc`
+Source SHA-256: `b130071ce41cf630d16acf3b16d8c714342d0001646438b6656ab3369fa4c1df`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-250: func (u XAccountNewResponseUnion) AsXAccountNewResponseSanitizedXAccount() (v XAccountNewResponseSanitizedXAccount) {
-251: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-252: 	return
+253: func (u XAccountNewResponseUnion) AsXAccountNewResponseSanitizedXAccount() (v XAccountNewResponseSanitizedXAccount) {
+254: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+255: 	return
 ```
 
 ## G104 in supportattachment_test.go:19
@@ -1684,32 +1685,32 @@ Finding: Errors unhandled
 355: 		}
 ```
 
-## G104 in internal/apierror/apierror.go:63
+## G104 in internal/apierror/apierror.go:136
 
 Best-effort byte-only diagnostic API. Dump errors produce no dump; no request is sent as an operation. Credentials are redacted on copies before dump. Request/response redaction regression suite covers original immutability.
 
-Source SHA-256: `008a3c61e9827c66198203f6763349baf3f60b4d25c1dc244607941a03e206b6`
+Source SHA-256: `7412400a053d0a1a5b654897cfe49af8e4503484d7c58b52be0e52324fd48bc3`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-62: 	}
-63: 	out, _ := httputil.DumpResponse(&responseCopy, body)
-64: 	return out
+135: 	}
+136: 	out, _ := httputil.DumpResponse(&responseCopy, body)
+137: 	return out
 ```
 
-## G104 in internal/apierror/apierror.go:50
+## G104 in internal/apierror/apierror.go:123
 
 Best-effort byte-only diagnostic API. Dump errors produce no dump; no request is sent as an operation. Credentials are redacted on copies before dump. Request/response redaction regression suite covers original immutability.
 
-Source SHA-256: `008a3c61e9827c66198203f6763349baf3f60b4d25c1dc244607941a03e206b6`
+Source SHA-256: `7412400a053d0a1a5b654897cfe49af8e4503484d7c58b52be0e52324fd48bc3`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-49: 	}
-50: 	out, _ := httputil.DumpRequestOut(&requestCopy, body)
-51: 	return out
+122: 	}
+123: 	out, _ := httputil.DumpRequestOut(&requestCopy, body)
+124: 	return out
 ```
 
 ## G104 in extraction_test.go:242
@@ -1782,18 +1783,18 @@ Finding: Errors unhandled
 121: 	return
 ```
 
-## G104 in client_test.go:45
+## G104 in client_test.go:48
 
 This test asserts the observed User-Agent header. Endpoint-result correctness is covered separately; transport error is not the subject of this metadata assertion.
 
-Source SHA-256: `5c479c9498e43c1cb8e0472a8aa19797eec6e414acc41fab2fcc7bd1c769261b`
+Source SHA-256: `e4026f258d8ec5d5e98f4b21028367c2da0bc31ebc97da9aa185d3fae8ffc445`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-44: 	)
-45: 	_, _ = client.Account.Get(context.Background())
-46: 	if userAgent != fmt.Sprintf("XTwitterScraper/Go %s", internal.PackageVersion) {
+47: 	)
+48: 	_, _ = client.Account.Get(context.Background())
+49: 	if userAgent != fmt.Sprintf("XTwitterScraper/Go %s", internal.PackageVersion) {
 ```
 
 ## G104 in client_convenience_test.go:23

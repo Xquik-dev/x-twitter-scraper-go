@@ -163,6 +163,21 @@ fmt.Println(param.IsNull(params.Limit)) // true
 Use `option.WithQuery()` or `option.WithJSONSet()` to send a field the struct lacks.
 To send a custom value instead of a struct, use `param.Override[T](value)`.
 
+In the next release, reads without a params struct can select fields or resume a list with request options.
+
+```go
+post, err := client.X.Tweets.Get(ctx, id,
+	option.WithFields("id", "text", "author.username"),
+	option.WithOmit("entities", "media"),
+)
+if err != nil {
+	return err
+}
+fmt.Println(post.Tweet.Text)
+```
+
+For the next page of account monitors, pass `option.WithCursor(cursor)` and `option.WithLimit(25)` to `client.Monitors.List`.
+
 ### Response objects
 
 Response fields use value types. Each struct's `JSON` field records decoding metadata.
@@ -312,7 +327,8 @@ Pass `option.WithRequestTimeout(0)` to the stream call to lift it.
 
 Non-2xx responses return `*xtwitterscraper.Error`.
 It contains the status, request, response & decoded error body.
-Use `errors.As` to inspect those details.
+Use `errors.As` to inspect those details. In the next release, `Code()` reads either error format. For a structured error, read `Detail.Reason` and `Detail.NextStep`. For a legacy error, read `Reason` and `NextStep`.
+If the API rejects a field, check `FieldErrors` for a suggested name and `AllowedFields` for valid names.
 
 ```go
 _, err := client.X.Tweets.Search(context.TODO(), xtwitterscraper.XTweetSearchParams{
@@ -329,6 +345,27 @@ if err != nil {
 ```
 
 Other errors remain unwrapped. Transport failures may return `*url.Error` wrapping `*net.OpError`.
+
+### Check batch inputs and reply visibility
+
+In the next release, call `page.Skipped()` after `client.X.Tweets.List` to see which inputs the API skipped and why. If every input fails, read `apiErr.Skipped` on the 400 response. Each entry contains the original input in `Entry` and an explanation in `Reason`.
+
+For replies and nested replies, `hidden, present := reply.HiddenByAuthor()` distinguishes a visible reply from one where the API omitted the flag.
+
+### Limit the wait for top posts
+
+In the next release, set `PageBudgetMs` to tell the API how long you can wait for one page. Pass `xtwitterscraper.Int(0)` for an immediate answer. The API can return a partial page. Pass `NextCursor` as `Cursor` to continue.
+
+```go
+page, err := client.X.Tweets.ListTop(ctx, xtwitterscraper.XTweetListTopParams{
+	Country:      xtwitterscraper.String("US"),
+	PageBudgetMs: xtwitterscraper.Int(9000),
+})
+if err != nil {
+	return err
+}
+fmt.Println(page.Tweets)
+```
 
 ### Timeouts
 
