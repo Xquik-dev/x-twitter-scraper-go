@@ -16,8 +16,10 @@ type paramObj = param.APIObject
 
 type Error = apierror.Error
 
+// ErrorDetail holds a legacy error code in OfString or the structured error fields.
 type ErrorDetail = apierror.ErrorDetail
 
+// FieldError identifies an invalid selection in fields or omit.
 type FieldError = apierror.FieldError
 
 type SkippedTweetEntry = shared.SkippedTweetEntry

@@ -17,7 +17,6 @@ import (
 	"github.com/Xquik-dev/x-twitter-scraper-go/shared"
 )
 
-// ErrorDetail holds a legacy error code in OfString or the structured error fields.
 type ErrorDetail struct {
 	OfString string `json:",inline"`
 	Message  string `json:"message"`
@@ -37,7 +36,6 @@ type ErrorDetail struct {
 	} `json:"-"`
 }
 
-// FieldError identifies an invalid selection in fields or omit.
 type FieldError struct {
 	Code       string `json:"code"`
 	Field      string `json:"field"`
@@ -91,7 +89,6 @@ type Error struct {
 	Response   *http.Response
 }
 
-// Code returns the error code for either response format.
 func (r *Error) Code() string {
 	if r.Detail.JSON.OfString.Valid() {
 		return r.Detail.OfString
