@@ -1685,32 +1685,32 @@ Finding: Errors unhandled
 355: 		}
 ```
 
-## G104 in internal/apierror/apierror.go:133
+## G104 in internal/apierror/apierror.go:136
 
 Best-effort byte-only diagnostic API. Dump errors produce no dump; no request is sent as an operation. Credentials are redacted on copies before dump. Request/response redaction regression suite covers original immutability.
 
-Source SHA-256: `b132024f1af64701ca3dc008103889caa71876ca687ca8a78e57b75672c8805b`
+Source SHA-256: `7412400a053d0a1a5b654897cfe49af8e4503484d7c58b52be0e52324fd48bc3`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-132: 	}
-133: 	out, _ := httputil.DumpResponse(&responseCopy, body)
-134: 	return out
+135: 	}
+136: 	out, _ := httputil.DumpResponse(&responseCopy, body)
+137: 	return out
 ```
 
-## G104 in internal/apierror/apierror.go:120
+## G104 in internal/apierror/apierror.go:123
 
 Best-effort byte-only diagnostic API. Dump errors produce no dump; no request is sent as an operation. Credentials are redacted on copies before dump. Request/response redaction regression suite covers original immutability.
 
-Source SHA-256: `b132024f1af64701ca3dc008103889caa71876ca687ca8a78e57b75672c8805b`
+Source SHA-256: `7412400a053d0a1a5b654897cfe49af8e4503484d7c58b52be0e52324fd48bc3`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-119: 	}
-120: 	out, _ := httputil.DumpRequestOut(&requestCopy, body)
-121: 	return out
+122: 	}
+123: 	out, _ := httputil.DumpRequestOut(&requestCopy, body)
+124: 	return out
 ```
 
 ## G104 in extraction_test.go:242
@@ -1787,7 +1787,7 @@ Finding: Errors unhandled
 
 This test asserts the observed User-Agent header. Endpoint-result correctness is covered separately; transport error is not the subject of this metadata assertion.
 
-Source SHA-256: `6c4d7fe29d98d0739a0bc229781ff1c0dfc89bf6149c5541a4816fc3bfd22261`
+Source SHA-256: `e4026f258d8ec5d5e98f4b21028367c2da0bc31ebc97da9aa185d3fae8ffc445`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 

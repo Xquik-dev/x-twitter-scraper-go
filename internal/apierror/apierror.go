@@ -14,6 +14,7 @@ import (
 	"github.com/Xquik-dev/x-twitter-scraper-go/internal/apijson"
 	"github.com/Xquik-dev/x-twitter-scraper-go/internal/httpdebug"
 	"github.com/Xquik-dev/x-twitter-scraper-go/packages/respjson"
+	"github.com/Xquik-dev/x-twitter-scraper-go/shared"
 )
 
 // ErrorDetail holds a legacy error code in OfString or the structured error fields.
@@ -55,18 +56,19 @@ type FieldError struct {
 }
 
 type Error struct {
-	Detail             ErrorDetail  `json:"error"`
-	Message            string       `json:"message"`
-	NextStep           string       `json:"next_step"`
-	Parameter          string       `json:"parameter"`
-	Required           []string     `json:"required"`
-	RequiredPermission string       `json:"requiredPermission"`
-	Reason             string       `json:"reason"`
-	RequiredScope      string       `json:"requiredScope"`
-	RetryAfter         int64        `json:"retryAfter"`
-	RetryAfterMs       int64        `json:"retryAfterMs"`
-	AllowedFields      []string     `json:"allowedFields"`
-	FieldErrors        []FieldError `json:"fieldErrors"`
+	Detail             ErrorDetail                `json:"error"`
+	Message            string                     `json:"message"`
+	NextStep           string                     `json:"next_step"`
+	Parameter          string                     `json:"parameter"`
+	Required           []string                   `json:"required"`
+	RequiredPermission string                     `json:"requiredPermission"`
+	Reason             string                     `json:"reason"`
+	RequiredScope      string                     `json:"requiredScope"`
+	RetryAfter         int64                      `json:"retryAfter"`
+	RetryAfterMs       int64                      `json:"retryAfterMs"`
+	AllowedFields      []string                   `json:"allowedFields"`
+	FieldErrors        []FieldError               `json:"fieldErrors"`
+	Skipped            []shared.SkippedTweetEntry `json:"skipped"`
 	JSON               struct {
 		Detail             respjson.Field
 		Message            respjson.Field
@@ -80,6 +82,7 @@ type Error struct {
 		RetryAfterMs       respjson.Field
 		AllowedFields      respjson.Field
 		FieldErrors        respjson.Field
+		Skipped            respjson.Field
 		ExtraFields        map[string]respjson.Field
 		raw                string
 	} `json:"-"`

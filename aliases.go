@@ -20,6 +20,8 @@ type ErrorDetail = apierror.ErrorDetail
 
 type FieldError = apierror.FieldError
 
+type SkippedTweetEntry = shared.SkippedTweetEntry
+
 // Public X Community, as every Community read returns it.
 type Community = shared.Community
 

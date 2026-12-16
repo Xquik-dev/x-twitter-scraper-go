@@ -296,7 +296,47 @@ func TestXTweetSearchSendsNoQWhenAnotherFieldFormsTheSearch(t *testing.T) {
 		t.Fatal(err)
 	}
 	request.expect(t, http.MethodGet, "/api/v1/x/tweets/search", "fromUser=nasa")
+	if skipped, err := res.Skipped(); err != nil || skipped != nil {
+		t.Fatalf("unexpected skipped entries on search, got %v, %v", skipped, err)
+	}
 	if len(res.Tweets) == 0 {
 		t.Fatalf("decoded %s", res.RawJSON())
+	}
+}
+
+func TestTweetBatchSkippedEntries(t *testing.T) {
+	var page xtwitterscraper.PaginatedTweets
+	if err := page.UnmarshalJSON([]byte(`{"tweets":[{"id":"20"}],"skipped":[{"entry":"x.com/nasa","reason":"Profile URL"}]}`)); err != nil {
+		t.Fatal(err)
+	}
+	skipped, err := page.Skipped()
+	if err != nil || len(skipped) != 1 || skipped[0].Entry != "x.com/nasa" || skipped[0].Reason != "Profile URL" || len(page.Tweets) != 1 || page.Tweets[0].ID != "20" {
+		t.Fatalf("batch = %s, skipped = %v, error = %v", page.RawJSON(), skipped, err)
+	}
+	var invalid xtwitterscraper.PaginatedTweets
+	if err := invalid.UnmarshalJSON([]byte(`{"skipped":[{"entry":42}]}`)); err != nil {
+		t.Fatal(err)
+	}
+	if skipped, err := invalid.Skipped(); err == nil || skipped != nil {
+		t.Fatalf("expected a decode error without partial results, got %v, %v", skipped, err)
+	}
+}
+
+func TestTweetReplyVisibility(t *testing.T) {
+	var page xtwitterscraper.XTweetGetRepliesResponse
+	if err := page.UnmarshalJSON([]byte(`{"tweets":[{"hiddenByAuthor":true},{}],"nested_replies":[{"hiddenByAuthor":false}]}`)); err != nil {
+		t.Fatal(err)
+	}
+	if len(page.Tweets) != 2 || len(page.NestedReplies) != 1 {
+		t.Fatalf("decoded %s", page.RawJSON())
+	}
+	if hidden, present := page.Tweets[0].HiddenByAuthor(); !present || !hidden {
+		t.Fatal("lost the hidden reply flag")
+	}
+	if _, present := page.Tweets[1].HiddenByAuthor(); present {
+		t.Fatal("a missing flag should leave visibility unknown")
+	}
+	if hidden, present := page.NestedReplies[0].HiddenByAuthor(); !present || hidden {
+		t.Fatal("lost the visible nested reply flag")
 	}
 }

@@ -331,6 +331,12 @@ if err != nil {
 
 Other errors remain unwrapped. Transport failures may return `*url.Error` wrapping `*net.OpError`.
 
+### Check batch inputs and reply visibility
+
+In the next release, call `page.Skipped()` after `client.X.Tweets.List` to see which inputs the API skipped and why. If every input fails, read `apiErr.Skipped` on the 400 response. Each entry contains the original input in `Entry` and an explanation in `Reason`.
+
+For replies and nested replies, `hidden, present := reply.HiddenByAuthor()` distinguishes a visible reply from one where the API omitted the flag.
+
 ### Limit the wait for top posts
 
 In the next release, set `PageBudgetMs` to tell the API how long you can wait for one page. Pass `xtwitterscraper.Int(0)` for an immediate answer. The API can return a partial page. Pass `NextCursor` as `Cursor` to continue.

@@ -304,6 +304,11 @@ func TestAPIErrorGuidance(t *testing.T) {
 		t.Fatalf("missing query guidance in %+v", *legacy)
 	}
 
+	batch := failure(`{"error":"invalid_tweet_id","skipped":[{"entry":"x.com/nasa","reason":"Profile URL"}]}`)
+	if batch.Code() != "invalid_tweet_id" || len(batch.Skipped) != 1 || batch.Skipped[0].Entry != "x.com/nasa" || batch.Skipped[0].Reason != "Profile URL" {
+		t.Fatalf("missing rejected inputs in %s", batch.RawJSON())
+	}
+
 	structured := failure(`{"error":{"code":"unknown_field","type":"invalid_request_error","message":"Unknown field","reason":"invalid_field","next_step":"Use author.username."},"allowedFields":["author.username"],"fieldErrors":[{"code":"unknown_field","field":"author.usrname","message":"Unknown field","path":"query.fields","suggestion":"author.username"}]}`)
 	if structured.Code() != "unknown_field" || structured.Detail.Type != "invalid_request_error" ||
 		structured.Detail.Reason != "invalid_field" || structured.Detail.NextStep != "Use author.username." ||
