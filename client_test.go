@@ -6,10 +6,13 @@ package xtwitterscraper_test
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"reflect"
 	"runtime"
+	"strings"
 	"testing"
 	"time"
 
@@ -273,5 +276,39 @@ func TestSDKHeaders(t *testing.T) {
 		if request.header.Get(name) == "" {
 			t.Errorf("Expected the %s header", name)
 		}
+	}
+}
+
+func TestAPIErrorGuidance(t *testing.T) {
+	failure := func(body string) *xtwitterscraper.Error {
+		t.Helper()
+		transport := &closureTransport{fn: func(req *http.Request) (*http.Response, error) {
+			return &http.Response{
+				StatusCode: http.StatusBadRequest,
+				Header:     http.Header{"Content-Type": {"application/json"}},
+				Body:       io.NopCloser(strings.NewReader(body)),
+			}, nil
+		}}
+		client := xtwitterscraper.NewClient(option.WithAPIKey("example"), option.WithHTTPClient(&http.Client{Transport: transport}))
+		_, err := client.X.Tweets.ListTop(context.Background(), xtwitterscraper.XTweetListTopParams{})
+		var apiErr *xtwitterscraper.Error
+		if !errors.As(err, &apiErr) || apiErr.StatusCode != http.StatusBadRequest || apiErr.RawJSON() != body {
+			t.Fatalf("expected the original API error, got %v", err)
+		}
+		return apiErr
+	}
+
+	legacy := failure(`{"error":"unsupported_cursor_parameter","parameter":"max_id","required":["cursor"],"next_step":"Use cursor."}`)
+	if legacy.Code() != "unsupported_cursor_parameter" || legacy.Parameter != "max_id" ||
+		!reflect.DeepEqual(legacy.Required, []string{"cursor"}) || legacy.NextStep != "Use cursor." {
+		t.Fatalf("missing query guidance in %+v", *legacy)
+	}
+
+	structured := failure(`{"error":{"code":"unknown_field","type":"invalid_request_error","message":"Unknown field","reason":"invalid_field","next_step":"Use author.username."},"allowedFields":["author.username"],"fieldErrors":[{"code":"unknown_field","field":"author.usrname","message":"Unknown field","path":"query.fields","suggestion":"author.username"}]}`)
+	if structured.Code() != "unknown_field" || structured.Detail.Type != "invalid_request_error" ||
+		structured.Detail.Reason != "invalid_field" || structured.Detail.NextStep != "Use author.username." ||
+		!reflect.DeepEqual(structured.AllowedFields, []string{"author.username"}) || len(structured.FieldErrors) != 1 ||
+		structured.FieldErrors[0].Path != "query.fields" || structured.FieldErrors[0].Suggestion != "author.username" {
+		t.Fatalf("missing field guidance in %+v", *structured)
 	}
 }

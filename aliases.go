@@ -16,6 +16,10 @@ type paramObj = param.APIObject
 
 type Error = apierror.Error
 
+type ErrorDetail = apierror.ErrorDetail
+
+type FieldError = apierror.FieldError
+
 // Public X Community, as every Community read returns it.
 type Community = shared.Community
 

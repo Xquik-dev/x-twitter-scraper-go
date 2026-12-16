@@ -16,14 +16,84 @@ import (
 	"github.com/Xquik-dev/x-twitter-scraper-go/packages/respjson"
 )
 
-type Error struct {
-	JSON struct {
+// ErrorDetail holds a legacy error code in OfString or the structured error fields.
+type ErrorDetail struct {
+	OfString string `json:",inline"`
+	Message  string `json:"message"`
+	Type     string `json:"type"`
+	Code     string `json:"code"`
+	Reason   string `json:"reason"`
+	NextStep string `json:"next_step"`
+	JSON     struct {
+		OfString    respjson.Field
+		Message     respjson.Field
+		Type        respjson.Field
+		Code        respjson.Field
+		Reason      respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
+	} `json:"-"`
+}
+
+// FieldError identifies an invalid selection in fields or omit.
+type FieldError struct {
+	Code       string `json:"code"`
+	Field      string `json:"field"`
+	Message    string `json:"message"`
+	Path       string `json:"path"`
+	Suggestion string `json:"suggestion"`
+	JSON       struct {
+		Code        respjson.Field
+		Field       respjson.Field
+		Message     respjson.Field
+		Path        respjson.Field
+		Suggestion  respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+type Error struct {
+	Detail             ErrorDetail  `json:"error"`
+	Message            string       `json:"message"`
+	NextStep           string       `json:"next_step"`
+	Parameter          string       `json:"parameter"`
+	Required           []string     `json:"required"`
+	RequiredPermission string       `json:"requiredPermission"`
+	Reason             string       `json:"reason"`
+	RequiredScope      string       `json:"requiredScope"`
+	RetryAfter         int64        `json:"retryAfter"`
+	RetryAfterMs       int64        `json:"retryAfterMs"`
+	AllowedFields      []string     `json:"allowedFields"`
+	FieldErrors        []FieldError `json:"fieldErrors"`
+	JSON               struct {
+		Detail             respjson.Field
+		Message            respjson.Field
+		NextStep           respjson.Field
+		Parameter          respjson.Field
+		Required           respjson.Field
+		RequiredPermission respjson.Field
+		Reason             respjson.Field
+		RequiredScope      respjson.Field
+		RetryAfter         respjson.Field
+		RetryAfterMs       respjson.Field
+		AllowedFields      respjson.Field
+		FieldErrors        respjson.Field
+		ExtraFields        map[string]respjson.Field
+		raw                string
 	} `json:"-"`
 	StatusCode int
 	Request    *http.Request
 	Response   *http.Response
+}
+
+// Code returns the error code for either response format.
+func (r *Error) Code() string {
+	if r.Detail.JSON.OfString.Valid() {
+		return r.Detail.OfString
+	}
+	return r.Detail.Code
 }
 
 func (r Error) RawJSON() string { return r.JSON.raw }

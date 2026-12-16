@@ -7,6 +7,7 @@ package xtwitterscraper_test
 import (
 	"context"
 	"net/http"
+	"slices"
 	"testing"
 	"time"
 
@@ -190,6 +191,26 @@ func TestXTweetGetSubtitlesFixture(t *testing.T) {
 		res.Subtitles.Tracks[0].Text != "This asteroid 2024 YR4 might get interesting." ||
 		res.Subtitles.Tracks[0].Truncated {
 		t.Fatalf("decoded %s", res.RawJSON())
+	}
+}
+
+func TestXTweetListTopPageBudget(t *testing.T) {
+	client, request := fixtureClient(t, "PaginatedTweets.json")
+	for _, test := range []struct {
+		params xtwitterscraper.XTweetListTopParams
+		want   []string
+	}{
+		{xtwitterscraper.XTweetListTopParams{PageBudgetMs: xtwitterscraper.Int(9000)}, []string{"9000"}},
+		{xtwitterscraper.XTweetListTopParams{PageBudgetMs: xtwitterscraper.Int(0)}, []string{"0"}},
+		{xtwitterscraper.XTweetListTopParams{}, nil},
+	} {
+		if _, err := client.X.Tweets.ListTop(context.Background(), test.params); err != nil {
+			t.Fatal(err)
+		}
+		request.expect(t, http.MethodGet, "/api/v1/x/tweets/top", "")
+		if got := request.header.Values("X-Xquik-Page-Budget-Ms"); !slices.Equal(got, test.want) {
+			t.Fatalf("page budget header = %q, want %q", got, test.want)
+		}
 	}
 }
 

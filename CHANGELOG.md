@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Set `XTweetListTopParams.PageBudgetMs` to limit the wait for a page of top posts. Zero asks for an immediate answer.
+- `Error.Code()` reads both error formats. `Error` exposes retry delays, missing permissions, rejected query parameters and field suggestions. `Error.Detail` holds the structured error.
+
 - Email challenges now expose `ChallengeID` alongside `ID`. Failed connection attempts include `RetryAfterMs` when the API specifies a wait.
 - Keyword monitor requests and responses now use `[]KeywordEventType` for `EventTypes`. Switch from `[]shared.EventType` to `[]KeywordEventType` when you set or read this field.
 - The SDK requires Go 1.27.5 or later. Go 1.27.5 fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052 in the standard library.
