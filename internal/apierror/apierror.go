@@ -14,16 +14,86 @@ import (
 	"github.com/Xquik-dev/x-twitter-scraper-go/internal/apijson"
 	"github.com/Xquik-dev/x-twitter-scraper-go/internal/httpdebug"
 	"github.com/Xquik-dev/x-twitter-scraper-go/packages/respjson"
+	"github.com/Xquik-dev/x-twitter-scraper-go/shared"
 )
 
-type Error struct {
-	JSON struct {
+type ErrorDetail struct {
+	OfString string `json:",inline"`
+	Message  string `json:"message"`
+	Type     string `json:"type"`
+	Code     string `json:"code"`
+	Reason   string `json:"reason"`
+	NextStep string `json:"next_step"`
+	JSON     struct {
+		OfString    respjson.Field
+		Message     respjson.Field
+		Type        respjson.Field
+		Code        respjson.Field
+		Reason      respjson.Field
+		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
+	} `json:"-"`
+}
+
+type FieldError struct {
+	Code       string `json:"code"`
+	Field      string `json:"field"`
+	Message    string `json:"message"`
+	Path       string `json:"path"`
+	Suggestion string `json:"suggestion"`
+	JSON       struct {
+		Code        respjson.Field
+		Field       respjson.Field
+		Message     respjson.Field
+		Path        respjson.Field
+		Suggestion  respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+type Error struct {
+	Detail             ErrorDetail                `json:"error"`
+	Message            string                     `json:"message"`
+	NextStep           string                     `json:"next_step"`
+	Parameter          string                     `json:"parameter"`
+	Required           []string                   `json:"required"`
+	RequiredPermission string                     `json:"requiredPermission"`
+	Reason             string                     `json:"reason"`
+	RequiredScope      string                     `json:"requiredScope"`
+	RetryAfter         int64                      `json:"retryAfter"`
+	RetryAfterMs       int64                      `json:"retryAfterMs"`
+	AllowedFields      []string                   `json:"allowedFields"`
+	FieldErrors        []FieldError               `json:"fieldErrors"`
+	Skipped            []shared.SkippedTweetEntry `json:"skipped"`
+	JSON               struct {
+		Detail             respjson.Field
+		Message            respjson.Field
+		NextStep           respjson.Field
+		Parameter          respjson.Field
+		Required           respjson.Field
+		RequiredPermission respjson.Field
+		Reason             respjson.Field
+		RequiredScope      respjson.Field
+		RetryAfter         respjson.Field
+		RetryAfterMs       respjson.Field
+		AllowedFields      respjson.Field
+		FieldErrors        respjson.Field
+		Skipped            respjson.Field
+		ExtraFields        map[string]respjson.Field
+		raw                string
 	} `json:"-"`
 	StatusCode int
 	Request    *http.Request
 	Response   *http.Response
+}
+
+func (r *Error) Code() string {
+	if r.Detail.JSON.OfString.Valid() {
+		return r.Detail.OfString
+	}
+	return r.Detail.Code
 }
 
 func (r Error) RawJSON() string { return r.JSON.raw }
