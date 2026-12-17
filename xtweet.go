@@ -254,6 +254,9 @@ func (r *XTweetService) GetThread(ctx context.Context, id string, query XTweetGe
 // country or a language. Pages hold up to 20 tweets, and the list ends at 100.
 // Each tweet costs 1 credit.
 func (r *XTweetService) ListTop(ctx context.Context, query XTweetListTopParams, opts ...option.RequestOption) (res *shared.PaginatedTweets, err error) {
+	if query.PageBudgetMs.Valid() {
+		opts = append(opts, option.WithHeader("X-Xquik-Page-Budget-Ms", query.PageBudgetMs.String()))
+	}
 	opts = slices.Concat(r.options, opts)
 	path := "x/tweets/top"
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
@@ -5383,6 +5386,8 @@ func (r XTweetGetSubtitlesParams) URLQuery() (v url.Values, err error) {
 }
 
 type XTweetListTopParams struct {
+	// Milliseconds to wait for this page. Zero asks for an immediate answer.
+	PageBudgetMs param.Opt[int64] `header:"X-Xquik-Page-Budget-Ms,omitzero" json:"-"`
 	// Only tweets from 1 country, as a 2- or 3-letter ISO 3166 code, such as US or
 	// USA. Send country or language, not both.
 	Country param.Opt[string] `query:"country,omitzero" json:"-"`
