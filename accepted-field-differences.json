@@ -105,6 +105,12 @@
     ]
   },
   {
+    "reason": "The API adds this field to the shared PaginatedTweets model on this route only, so PaginatedTweets.UnprocessedIDs reads it from JSON.ExtraFields.",
+    "differences": [
+      "GET /api/v1/x/tweets response missing unprocessed_ids"
+    ]
+  },
+  {
     "reason": "The SDK shares 1 model between creating, reading and listing drafts, and only the create answer carries ignoredFields.",
     "differences": [
       "GET /api/v1/drafts response extra drafts[].ignoredFields",

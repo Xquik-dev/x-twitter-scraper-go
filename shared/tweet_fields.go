@@ -31,3 +31,18 @@ func (r *SearchTweet) HiddenByAuthor() (hidden, present bool) {
 	raw := r.JSON.ExtraFields["hiddenByAuthor"].Raw()
 	return raw == "true", raw == "true" || raw == "false"
 }
+
+// UnprocessedIDs returns the requested post IDs Tweets.List skipped because your
+// credits ran out, in request order, or nil if your credits covered every post.
+// They cost nothing. Retry them after you add credits.
+func (r *PaginatedTweets) UnprocessedIDs() ([]string, error) {
+	raw := r.JSON.ExtraFields["unprocessed_ids"].Raw()
+	if raw == "" {
+		return nil, nil
+	}
+	var ids []string
+	if err := json.Unmarshal([]byte(raw), &ids); err != nil {
+		return nil, err
+	}
+	return ids, nil
+}
