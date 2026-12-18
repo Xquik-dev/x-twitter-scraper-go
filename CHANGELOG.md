@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `X.AutocompleteSearch` no longer returns `Inline`, `Score` or `Tokens` on a suggested user, topic or hashtag, or `IsPersonaMediaGenable`, `IsVerified` or `Location` on a suggested user. X stopped sending them. The structs keep each field, so existing code still compiles and reads the zero value.
 - Use `option.WithFields`, `option.WithOmit`, `option.WithCursor` and `option.WithLimit` for reads without a params struct.
 - Set `XTweetListTopParams.PageBudgetMs` to limit the wait for a page of top posts. Zero asks for an immediate answer.
 - `Error.Code()` reads both error formats. `Error` exposes retry delays, missing permissions, rejected query parameters and field suggestions. `Error.Detail` holds the structured error.
