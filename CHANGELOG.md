@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Read the posts a batch lookup failed to read with `PaginatedTweets.FailedIDs()`. They cost nothing, so retry them. It returns nil when every post was read.
 - Use `option.WithFields`, `option.WithOmit`, `option.WithCursor` and `option.WithLimit` for reads without a params struct.
 - Set `XTweetListTopParams.PageBudgetMs` to limit the wait for a page of top posts. Zero asks for an immediate answer.
 - `Error.Code()` reads both error formats. `Error` exposes retry delays, missing permissions, rejected query parameters and field suggestions. `Error.Detail` holds the structured error.
