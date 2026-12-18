@@ -349,3 +349,29 @@ func TestTweetReplyVisibility(t *testing.T) {
 		t.Fatal("lost the visible nested reply flag")
 	}
 }
+
+func TestTweetBatchUnprocessedIDs(t *testing.T) {
+	for _, test := range []struct {
+		body string
+		want []string
+	}{
+		{`{"tweets":[{"id":"20"}]}`, nil},
+		{`{"tweets":[{"id":"20"}],"unprocessed_ids":["21","22"]}`, []string{"21", "22"}},
+	} {
+		var page xtwitterscraper.PaginatedTweets
+		if err := page.UnmarshalJSON([]byte(test.body)); err != nil {
+			t.Fatal(err)
+		}
+		unprocessed, err := page.UnprocessedIDs()
+		if err != nil || !slices.Equal(unprocessed, test.want) || len(page.Tweets) != 1 || page.Tweets[0].ID != "20" {
+			t.Fatalf("batch = %s, unprocessed = %v, error = %v", page.RawJSON(), unprocessed, err)
+		}
+	}
+	var invalid xtwitterscraper.PaginatedTweets
+	if err := invalid.UnmarshalJSON([]byte(`{"unprocessed_ids":[21]}`)); err != nil {
+		t.Fatal(err)
+	}
+	if unprocessed, err := invalid.UnprocessedIDs(); err == nil || unprocessed != nil {
+		t.Fatalf("expected a decode error without partial results, got %v, %v", unprocessed, err)
+	}
+}
