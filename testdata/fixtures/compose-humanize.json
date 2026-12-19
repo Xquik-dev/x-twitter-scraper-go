@@ -1,0 +1,15 @@
+{
+  "step": "humanize",
+  "generated": true,
+  "creditsCharged": 1,
+  "before": {
+    "humanScore": 34.5,
+    "detectorScores": {"deberta": 22.25, "modernbert": 31, "roberta": 50.25}
+  },
+  "drafts": [{
+    "text": "The sort took most of the query time.",
+    "humanScore": 79.5,
+    "detectorScores": {"deberta": 82.25, "modernbert": 86, "roberta": 70.25},
+    "voiceGate": {"passed": true, "score": 0.875}
+  }]
+}
