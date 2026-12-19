@@ -3,6 +3,11 @@
 ## Unreleased
 
 - To download HTML, set `Format` to `DrawExportParamsFormatHtml` for draws or `ExtractionExportResultsParamsFormatHtml` for extraction results.
+- Use `option.WithFields`, `option.WithOmit`, `option.WithCursor` and `option.WithLimit` for reads without a params struct.
+- Set `XTweetListTopParams.PageBudgetMs` to limit the wait for a page of top posts. Zero asks for an immediate answer.
+- `Error.Code()` reads both error formats. `Error` exposes retry delays, missing permissions, rejected query parameters and field suggestions. `Error.Detail` holds the structured error.
+- Read skipped batch inputs with `PaginatedTweets.Skipped()` or `Error.Skipped`. Call `SearchTweet.HiddenByAuthor()` to check reply visibility.
+- Email challenges now expose `ChallengeID` alongside `ID`. Failed connection attempts include `RetryAfterMs` when the API specifies a wait.
 - Keyword monitor requests and responses now use `[]KeywordEventType` for `EventTypes`. Switch from `[]shared.EventType` to `[]KeywordEventType` when you set or read this field.
 - The SDK requires Go 1.27.5 or later. Go 1.27.5 fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052 in the standard library.
 - `DraftListResponse.Drafts` reads `UpdatedAt` on each draft, as `Drafts.Get` does. Each listed draft is now a `DraftDetail`, which embeds `Draft`, so its other fields read as before. Code that builds a `DraftListResponse` by hand must switch its `Drafts` to `[]DraftDetail`.
