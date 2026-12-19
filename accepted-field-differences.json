@@ -97,8 +97,9 @@
     ]
   },
   {
-    "reason": "The API adds this field to a shared model on this route only. The SDK returns the shared model, so PaginatedTweets.Skipped and SearchTweet.HiddenByAuthor read these values from JSON.ExtraFields.",
+    "reason": "The API adds this field to a shared model on this route only. The SDK returns the shared model, so PaginatedTweets.FailedIDs, PaginatedTweets.Skipped and SearchTweet.HiddenByAuthor read these values from JSON.ExtraFields.",
     "differences": [
+      "GET /api/v1/x/tweets response missing failed_ids",
       "GET /api/v1/x/tweets response missing skipped",
       "GET /api/v1/x/tweets/{id}/replies response missing nested_replies[].hiddenByAuthor",
       "GET /api/v1/x/tweets/{id}/replies response missing tweets[].hiddenByAuthor"

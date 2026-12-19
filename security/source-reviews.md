@@ -39,6 +39,7 @@ On 2026-11-24, the `communityUnavailable` and `rankings` fields moved 40 finding
 On 2026-11-30, the `workExperience` field moved 36 findings in `shared/shared.go` the same way. Their code & reasons are unchanged.
 On 2026-12-16, the account, page budget and error fields moved 17 findings in 5 files. The reviewed code, surrounding lines and reasons stayed the same.
 On 2026-12-18, the `HasGap` field moved 10 findings, 4 in `xlist.go` and 6 in `xuser.go`, to their new file hashes, through the same script. Their code, lines & reasons are unchanged.
+On 2026-12-19, the compose writing modes moved 3 findings in `compose.go`, and 2 findings in `compose.go` were reviewed and added. They are the As variant conversions of `ComposeNewResponseComposeWritingResult` and `ComposeNewResponseComposeGenerationResult`, with the reason the other generated As methods carry.
 The temp cleanup tests have 6 reviewed findings for test-controlled script runners, executable fixtures, retained coverage files and restoring owner access to isolated module caches. Their records match the current source hashes and line numbers.
 The checker retains every report and rejects new or changed findings.
 The index contains SHA-256 digests of Go `%q` formatting for 8 strings.
@@ -1742,46 +1743,74 @@ Finding: Errors unhandled
 75: 	}))
 ```
 
-## G104 in compose.go:130
+## G104 in compose.go:154
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `48bd826bf6a5668993019cb18122fad40d8d76bdd7dbe2918e8320d68e977903`
+Source SHA-256: `dce80969fdf0db1947472d7e4b644c67d46b73c09bf6c63333ccb652bd64ab89`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-129: func (u ComposeNewResponseUnion) AsComposeNewResponseComposeScoreResult() (v ComposeNewResponseComposeScoreResult) {
-130: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-131: 	return
+153: func (u ComposeNewResponseUnion) AsComposeNewResponseComposeGenerationResult() (v ComposeNewResponseComposeGenerationResult) {
+154: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+155: 	return
 ```
 
-## G104 in compose.go:125
+## G104 in compose.go:149
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `48bd826bf6a5668993019cb18122fad40d8d76bdd7dbe2918e8320d68e977903`
+Source SHA-256: `dce80969fdf0db1947472d7e4b644c67d46b73c09bf6c63333ccb652bd64ab89`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-124: func (u ComposeNewResponseUnion) AsComposeNewResponseComposeRefineResult() (v ComposeNewResponseComposeRefineResult) {
-125: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-126: 	return
+148: func (u ComposeNewResponseUnion) AsComposeNewResponseComposeWritingResult() (v ComposeNewResponseComposeWritingResult) {
+149: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+150: 	return
 ```
 
-## G104 in compose.go:120
+## G104 in compose.go:144
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `48bd826bf6a5668993019cb18122fad40d8d76bdd7dbe2918e8320d68e977903`
+Source SHA-256: `dce80969fdf0db1947472d7e4b644c67d46b73c09bf6c63333ccb652bd64ab89`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-119: func (u ComposeNewResponseUnion) AsComposeNewResponseComposePrepareResult() (v ComposeNewResponseComposePrepareResult) {
-120: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-121: 	return
+143: func (u ComposeNewResponseUnion) AsComposeNewResponseComposeScoreResult() (v ComposeNewResponseComposeScoreResult) {
+144: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+145: 	return
+```
+
+## G104 in compose.go:139
+
+Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
+
+Source SHA-256: `dce80969fdf0db1947472d7e4b644c67d46b73c09bf6c63333ccb652bd64ab89`
+Severity: LOW. Confidence: HIGH.
+Finding: Errors unhandled
+
+```go
+138: func (u ComposeNewResponseUnion) AsComposeNewResponseComposeRefineResult() (v ComposeNewResponseComposeRefineResult) {
+139: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+140: 	return
+```
+
+## G104 in compose.go:134
+
+Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
+
+Source SHA-256: `dce80969fdf0db1947472d7e4b644c67d46b73c09bf6c63333ccb652bd64ab89`
+Severity: LOW. Confidence: HIGH.
+Finding: Errors unhandled
+
+```go
+133: func (u ComposeNewResponseUnion) AsComposeNewResponseComposePrepareResult() (v ComposeNewResponseComposePrepareResult) {
+134: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+135: 	return
 ```
 
 ## G104 in client_test.go:48
