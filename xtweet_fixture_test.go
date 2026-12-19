@@ -331,6 +331,32 @@ func TestTweetBatchSkippedEntries(t *testing.T) {
 	}
 }
 
+func TestTweetBatchFailedIDs(t *testing.T) {
+	for _, test := range []struct {
+		body string
+		want []string
+	}{
+		{`{"tweets":[{"id":"20"}]}`, nil},
+		{`{"tweets":[{"id":"20"}],"failed_ids":["21","22"]}`, []string{"21", "22"}},
+	} {
+		var page xtwitterscraper.PaginatedTweets
+		if err := page.UnmarshalJSON([]byte(test.body)); err != nil {
+			t.Fatal(err)
+		}
+		failed, err := page.FailedIDs()
+		if err != nil || !slices.Equal(failed, test.want) || len(page.Tweets) != 1 || page.Tweets[0].ID != "20" {
+			t.Fatalf("batch = %s, failed = %v, error = %v", page.RawJSON(), failed, err)
+		}
+	}
+	var invalid xtwitterscraper.PaginatedTweets
+	if err := invalid.UnmarshalJSON([]byte(`{"failed_ids":[21]}`)); err != nil {
+		t.Fatal(err)
+	}
+	if failed, err := invalid.FailedIDs(); err == nil || failed != nil {
+		t.Fatalf("expected a decode error without partial results, got %v, %v", failed, err)
+	}
+}
+
 func TestTweetReplyVisibility(t *testing.T) {
 	var page xtwitterscraper.XTweetGetRepliesResponse
 	if err := page.UnmarshalJSON([]byte(`{"tweets":[{"hiddenByAuthor":true},{}],"nested_replies":[{"hiddenByAuthor":false}]}`)); err != nil {
