@@ -35,7 +35,7 @@ client := xtwitterscraper.NewClient(
 )
 ```
 
-Never commit or log API keys, webhook signing values, or user credentials.
+Keep API keys, bearer tokens, webhook secrets, user credentials, and local runtime secrets private. Never put them in source files or examples. Never commit, log, or post them in issues.
 
 ## First request
 

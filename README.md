@@ -6,7 +6,7 @@
 This Go SDK calls the Xquik X (Twitter) API.
 
 Use this Twitter scraper Go SDK by Xquik to search & read tweets.
-Every method returns typed Go structs and accepts a `context.Context`.
+Most methods return typed Go structs. Every call takes a `context.Context`.
 Public reads need no X (Twitter) developer account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.

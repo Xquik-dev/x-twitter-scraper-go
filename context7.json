@@ -32,7 +32,7 @@
     "Use xuser.go for user lookups, search, timelines, followers, following, likes, media, and mentions.",
     "Use xmedia.go, monitor.go, and webhook.go for media, monitoring, and webhooks. Use extraction.go and draw.go for extractions and draws.",
     "Use api.md for method coverage and pkg.go.dev for Go type signatures.",
-    "Never commit or log API keys, bearer tokens, webhook secrets, or user credentials."
+    "Keep API keys, bearer tokens, webhook secrets, user credentials, and local runtime secrets private. Never put them in source files or examples. Never commit, log, or post them in issues."
   ],
   "url": "https://context7.com/xquik-dev/x-twitter-scraper-go",
   "public_key": "pk_oCPeRRqZFJsY4cCUSotDD"
