@@ -1,4 +1,4 @@
-# Context7 Guide
+# Context7 guide
 
 Install, authenticate, and send your first Xquik request from Go.
 
@@ -35,10 +35,9 @@ client := xtwitterscraper.NewClient(
 )
 ```
 
-Never place API keys, webhook signing values, or user credentials in source
-files, logs, examples, issues, or commits.
+Never commit or log API keys, webhook signing values, or user credentials.
 
-## First Request
+## First request
 
 Search recent tweets with X query operators.
 
@@ -56,7 +55,7 @@ for _, tweet := range paginatedTweets.Tweets {
 }
 ```
 
-## Common Workflows
+## Common workflows
 
 | Workflow | SDK entry point |
 | --- | --- |
@@ -77,7 +76,7 @@ for _, tweet := range paginatedTweets.Tweets {
 
 Use `api.md` for methods and [pkg.go.dev](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go) for type signatures.
 
-## Public Sources
+## Public sources
 
 [GitHub](https://github.com/Xquik-dev/x-twitter-scraper-go) | [Go Reference](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go) | [SDK Guide](https://docs.xquik.com/sdks/go) | [REST API](https://docs.xquik.com/api-reference/overview) | [OpenAPI](https://xquik.com/openapi.json) | [Context7](https://context7.com/xquik-dev/x-twitter-scraper-go) | [DeepWiki](https://deepwiki.com/Xquik-dev/x-twitter-scraper-go)
 
