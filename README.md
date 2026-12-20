@@ -3,7 +3,7 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Go SDK calls the Xquik X (Twitter) API.
+This Go SDK calls the Xquik API.
 
 Use this Twitter scraper Go SDK by Xquik to search & read tweets.
 Most methods return typed Go structs. Every call takes a `context.Context`.

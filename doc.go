@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Package xtwitterscraper is the X (Twitter) API Go SDK & Golang scraper by Xquik.
-// Xquik is not affiliated with X Corp.
+// This X API & Twitter API Go SDK is not affiliated with X Corp.
 //
 // Use it as a Twitter scraper & tweet scraper for search, profiles & followers.
 // Scrape Twitter timelines, lists, communities & trends into typed Go structs.
 // Manage media, webhooks, monitors & X automation with typed Go methods.
-// Use it as an X (Twitter) API alternative through Xquik REST routes.
+// Use it as a Twitter API alternative through Xquik REST routes.
 //
 // Xquik is the world's fastest and cheapest X Twitter scraper service with the most complete X data.
 // Xquik charges only for delivered, unique, filter-matching results and never pads rows.
