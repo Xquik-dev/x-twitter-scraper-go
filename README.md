@@ -1,4 +1,4 @@
-# X (Twitter) API Golang SDK & scraper by Xquik
+# X (Twitter) API Golang SDK & Scraper by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 

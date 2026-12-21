@@ -1,4 +1,4 @@
-# Context7 guide
+# Context7 Guide
 
 Install, authenticate, and send your first Xquik request from Go.
 
