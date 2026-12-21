@@ -1,7 +1,7 @@
 # Context7 Guide
 
 Install, authenticate, and send your first Xquik request from Go.
-Use this Go X (Twitter) data API and Golang Twitter scraper SDK to scrape tweets.
+Use this Go Twitter API, Go X (Twitter) data API, and Golang Twitter scraper SDK to scrape tweets.
 
 ## Install
 

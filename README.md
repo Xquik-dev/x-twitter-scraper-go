@@ -93,7 +93,7 @@ This package does not call or emulate the official X API.
 Use this Go REST SDK in application code, and connect AI agents to the remote X (Twitter) MCP server at `https://xquik.com/mcp` over Streamable HTTP.
 Code Mode loads 4 tools (`docs`, `search`, `execute`, and `whoami`) to keep agent context small.
 
-Add this configuration to `.mcp.json` for Claude Code, Cursor, Windsurf, or Codex.
+For Claude Code, add this configuration to `.mcp.json`.
 
 ```json
 {
@@ -106,8 +106,16 @@ Add this configuration to `.mcp.json` for Claude Code, Cursor, Windsurf, or Code
 }
 ```
 
-Use `https://xquik.com/mcp?app=claude` for Claude OAuth 2.1, `https://xquik.com/mcp?app=chatgpt` for ChatGPT OAuth 2.1, or authenticate with `XQUIK_API_KEY`.
-Build on the [OpenAPI spec](https://xquik.com/openapi.json), [webhooks](https://docs.xquik.com/api-reference/webhooks/create), [MCP guide](https://docs.xquik.com/mcp/overview), and read-only docs search at `https://docs.xquik.com/mcp`.
+For Codex CLI, export `XQUIK_API_KEY` and register the remote server.
+
+```sh
+export XQUIK_API_KEY="xq_your_api_key_here"
+codex mcp add xquik --url https://xquik.com/mcp --bearer-token-env-var XQUIK_API_KEY
+```
+
+Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for Cursor and Windsurf setup.
+Use `https://xquik.com/mcp?app=claude` for Claude OAuth 2.1, `https://xquik.com/mcp?app=chatgpt` for ChatGPT OAuth 2.1, and `https://docs.xquik.com/mcp` for public docs search.
+Build on the [OpenAPI spec](https://xquik.com/openapi.json) and [webhooks](https://docs.xquik.com/api-reference/webhooks/create).
 AI coding tools can read this SDK through [Context7](https://context7.com/xquik-dev/x-twitter-scraper-go), [Xquik llms.txt](https://xquik.com/llms.txt), and [docs llms.txt](https://docs.xquik.com/llms.txt).
 AI agents can file bugs or feature requests through MCP or `client.Support.Tickets.New()` (`POST /api/v1/support/tickets`).
 
@@ -127,6 +135,10 @@ Empty searches, retries, failed calls, and filtered-out rows cost 0 credits.
 | `GET /twitter/user/last_tweets` | `client.X.Users.GetTweets(ctx, username, xtwitterscraper.XUserGetTweetsParams{PageSize: xtwitterscraper.Int(20)})` | `GET /x/users/{id}/tweets` |
 | `GET /twitter/user/followers` | `client.X.Users.GetFollowers(ctx, username, xtwitterscraper.XUserGetFollowersParams{PageSize: xtwitterscraper.Int(50)})` | `GET /x/users/{id}/followers` |
 | `POST /twitter/create_tweet_v2` | `client.X.Tweets.New(ctx, xtwitterscraper.XTweetNewParams{Account: account, Text: xtwitterscraper.String(text), IdempotencyKey: idempotencyKey})` | `POST /x/tweets` |
+
+```sh
+export X_WRITE_IDEMPOTENCY_KEY=$(uuidgen | tr '[:upper:]' '[:lower:]')
+```
 
 ```go
 ctx := context.Background()
@@ -189,6 +201,11 @@ curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
 
 Or create, poll, search, and top up through the Go SDK.
 Store both the returned `APIKey` and the creation `Idempotency-Key` in a secret manager, and share only `CheckoutURL` with the user.
+
+```sh
+export X_GUEST_WALLET_IDEMPOTENCY_KEY=$(uuidgen | tr '[:upper:]' '[:lower:]')
+export X_GUEST_TOPUP_IDEMPOTENCY_KEY=$(uuidgen | tr '[:upper:]' '[:lower:]')
+```
 
 ```go
 anonClient := xtwitterscraper.NewClient(option.WithAPIKey(""))
