@@ -31,8 +31,8 @@ go get 'github.com/Xquik-dev/x-twitter-scraper-go@v0.25.0'
 
 ## Scrape tweets with the Golang X (Twitter) API
 
-Create an Xquik X (Twitter) API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
-Set `X_TWITTER_SCRAPER_API_KEY`, then run this tweet search.
+Create an API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
+Set `X_TWITTER_SCRAPER_API_KEY` to that Xquik X (Twitter) API key, then run this tweet search.
 Search takes X (Twitter) search operators & returns typed tweets.
 
 ```go
