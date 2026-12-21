@@ -2656,11 +2656,6 @@ type XUserGetListMembershipsResponse struct {
 	HasNextPage bool                                  `json:"has_next_page" api:"required"`
 	Lists       []XUserGetListMembershipsResponseList `json:"lists" api:"required"`
 	NextCursor  string                                `json:"next_cursor" api:"required"`
-	// Present and true when a temporary failure kept the details of at least one
-	// returned List from loading, so some of its optional fields may be missing.
-	//
-	// Any of true.
-	HasGap bool `json:"hasGap"`
 	// What to do next. Only a page with more pages has it, and a final page leaves
 	// it out.
 	NextStep string `json:"next_step"`
@@ -2669,7 +2664,6 @@ type XUserGetListMembershipsResponse struct {
 		HasNextPage respjson.Field
 		Lists       respjson.Field
 		NextCursor  respjson.Field
-		HasGap      respjson.Field
 		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
@@ -2961,11 +2955,6 @@ type XUserGetListsResponse struct {
 	HasNextPage bool                        `json:"has_next_page" api:"required"`
 	Lists       []XUserGetListsResponseList `json:"lists" api:"required"`
 	NextCursor  string                      `json:"next_cursor" api:"required"`
-	// Present and true when a temporary failure kept the details of at least one
-	// returned List from loading, so some of its optional fields may be missing.
-	//
-	// Any of true.
-	HasGap bool `json:"hasGap"`
 	// What to do next. Only a page with more pages has it, and a final page leaves
 	// it out.
 	NextStep string `json:"next_step"`
@@ -2974,7 +2963,6 @@ type XUserGetListsResponse struct {
 		HasNextPage respjson.Field
 		Lists       respjson.Field
 		NextCursor  respjson.Field
-		HasGap      respjson.Field
 		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
