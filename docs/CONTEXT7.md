@@ -40,12 +40,13 @@ client := xtwitterscraper.NewClient(
 
 Keep API keys, bearer tokens, webhook secrets, user credentials, and local runtime secrets private. Never put them in source files or examples. Never commit, log, or post them in issues.
 
-Public reads need only an Xquik API key and no connected X account.
-For prepaid accountless access from $10 with no signup, pass `option.WithBearerToken` per the [Guest Wallets guide](https://docs.xquik.com/guides/guest-wallets).
-For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
-Writes and private reads require a connected X account.
-Private reads include bookmarks, notifications, home timeline, and DM history.
+Public reads and search run on Xquik's own infrastructure with an Xquik API key or prepaid guest wallet and no connected X account.
+For prepaid accountless access from USD 10 to USD 250 with no signup, generate a UUID v4 `Idempotency-Key` with `uuidgen` and pass the returned guest key through `option.WithAPIKey` per the [Guest Wallets guide](https://docs.xquik.com/guides/guest-wallets).
+For per-call HTTP 402 reads with Tempo USDC on the 21 fixed-price `x-payment-info` GET routes only (excluding search and timelines), follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, media uploads, and direct messages.
 Manage connected accounts at [dashboard.xquik.com/en/x-accounts](https://dashboard.xquik.com/en/x-accounts).
+For AI agent workflows, connect to the remote MCP server at `https://xquik.com/mcp` per the [MCP guide](https://docs.xquik.com/mcp/overview).
+Migrating from TwitterAPI.io (discontinued 2026-12-19)? Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
 
 ## First request
 
@@ -88,19 +89,20 @@ Use `api.md` for methods and [pkg.go.dev](https://pkg.go.dev/github.com/Xquik-de
 
 ## Pricing and rate limits
 
-Xquik charges only for delivered, unique, filter-matching results.
-Monthly plans start from $20, with up to 20% volume discounts.
-Pay-as-you-go X (Twitter) API top-ups start from a $10 minimum.
-Most reads cost 1 credit, or $0.00015 on top-ups.
-Articles cost 5 credits, and analyzed posts cost 2 credits.
-Active monitors cost 30 credits per active monitor-hour, events and webhooks included.
-X sign-in costs 10 credits.
+Xquik is the cheapest X (Twitter) API and charges only for delivered, unique, filter-matching results.
+Pay-as-you-go X (Twitter) API top-ups start from USD 10 (66,666 credits) at USD 0.00015 per result (USD 0.15 per 1,000), and top-up credits never expire.
+Monthly plans are Starter at USD 20 (140,000 credits), Pro at USD 99 (770,000 credits), and Business at USD 199 (1,670,000 credits, up to 20% off PAYG), and unused monthly credits carry over.
+Most reads cost 1 credit, analyzed posts cost 2 credits, and X Articles cost 5 credits.
+Posts and replies cost 30 credits (plus 2 credits per started media MB), DMs and standard writes cost 10 credits, and X sign-in for writes costs 10 credits when needed.
+Active monitors cost 30 credits per active monitor-hour, checking every 1 second with events and webhooks included.
+Empty searches, failed calls, retries, and filtered-out rows cost 0 credits.
+Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Compare X (Twitter) API pricing in the [billing guide](https://docs.xquik.com/guides/billing) or [billing dashboard](https://dashboard.xquik.com/en/billing).
 
 Xquik enforces 3 standard X (Twitter) API rate limit windows per user.
 Reads allow 500 requests per second.
 Xquik changes allow 6,000 requests per 60 seconds.
-Connected X (Twitter) actions allow 120 requests per 60 seconds.
+Connected X (Twitter) write actions allow 120 requests per 60 seconds.
 Responses return `RateLimit-Policy`, `RateLimit`, and `Retry-After` on HTTP 429.
 Read the [rate limit guide](https://docs.xquik.com/guides/rate-limits) for recovery details.
 

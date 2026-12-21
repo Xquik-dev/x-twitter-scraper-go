@@ -3,9 +3,10 @@ message: If you use Xquik Go SDK for the X (Twitter) data API, cite it using thi
 title: Xquik X (Twitter) API Go SDK for Twitter Search & Automation
 type: software
 abstract: >-
-  X (Twitter) API Go SDK, X (Twitter) data API client & Golang Twitter scraper
-  for Xquik. Scrape tweets, read profiles, export followers, manage media &
-  webhooks from Go with typed requests & responses.
+  Cheapest X (Twitter) API Go SDK, X (Twitter) data API client & Golang Twitter
+  scraper for Xquik from USD 0.00015 per result. Replace TwitterAPI.io to scrape
+  tweets, read profiles, export followers, manage media & receive webhooks from
+  Go with typed requests & responses.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -18,8 +19,12 @@ keywords:
   - X (Twitter) data API
   - Twitter API Go
   - Twitter API Golang
+  - Golang Twitter scraper
+  - TwitterAPI.io alternative
   - Twitter scraper
   - scrape tweets
   - Go SDK
+  - Twitter MCP
+  - Guest Wallets
   - Twitter automation
   - webhooks
