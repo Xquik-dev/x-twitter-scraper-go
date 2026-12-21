@@ -1,4 +1,4 @@
-# OpenSSF Best Practices Evidence
+# OpenSSF badge evidence
 
 This register tracks the Gold assessment for this repository.
 
@@ -11,7 +11,7 @@ The assessment is dated 2026-07-23.
 This active, released public SDK qualifies for the OpenSSF Best Practices badge.
 No OpenSSF-defined ineligibility applies.
 
-## Verified Technical Controls
+## Verified technical controls
 
 | Area | Evidence |
 | --- | --- |
@@ -33,7 +33,7 @@ The current Go 1.26.6 statement result is 92.53%.
 
 The current Go 1.26.6 branch result is 81.15%.
 
-## Branch Measurement
+## Branch measurement
 
 Go's standard coverage tool does not report branches.
 The gate pins the MIT-licensed `gocove` beta at commit `a0dceb9dadca`.
@@ -45,7 +45,7 @@ The verifier requires strict overlap with positive profile ranges.
 It rejects boundary-only parents and rebuilds packages without cached catalogs.
 The gate includes all 1,236 reported production branches.
 
-## Release Provenance
+## Release provenance
 
 Release v0.18.0 includes a reproducible source archive and Sigstore bundle.
 GitHub verification confirms the digest, workflow, tag & hosted runner.
@@ -54,13 +54,13 @@ The archive digest matches its attached SLSA provenance subject.
 Releases after v0.18.1 come from `bin/release-local` on a maintainer's machine.
 They carry no GitHub workflow attestation.
 
-## Outstanding Gold Blockers
+## Gold badge blockers
 
 Human and organizational evidence remains incomplete.
 
 Do not claim Gold while any mandatory criterion remains unmet.
 
-| Gold Requirement | Current Evidence | Required Action |
+| Gold requirement | Current evidence | Required action |
 | --- | --- | --- |
 | Access continuity | Public evidence does not prove 2 release-capable maintainers | Grant and verify another maintainer's access |
 | Bus factor | Git history shows one significant contributor | Add another significant contributor |
