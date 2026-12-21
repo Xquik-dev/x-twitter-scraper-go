@@ -1,7 +1,7 @@
-# Context7 guide
+# Context7 Guide
 
 Install, authenticate, and send your first Xquik request from Go.
-Use this Go Twitter API and Golang Twitter scraper SDK to scrape tweets.
+Use this Go X (Twitter) data API and Golang Twitter scraper SDK to scrape tweets.
 
 ## Install
 
@@ -22,6 +22,7 @@ import (
 
 ## Authenticate
 
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an X (Twitter) API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
 Set that API key in the process environment.
 
@@ -40,6 +41,8 @@ client := xtwitterscraper.NewClient(
 Keep API keys, bearer tokens, webhook secrets, user credentials, and local runtime secrets private. Never put them in source files or examples. Never commit, log, or post them in issues.
 
 Public reads need only an Xquik API key and no connected X account.
+For prepaid accountless access from $10 with no signup, pass `option.WithBearerToken` per the [Guest Wallets guide](https://docs.xquik.com/guides/guest-wallets).
+For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
 Writes and private reads require a connected X account.
 Private reads include bookmarks, notifications, home timeline, and DM history.
 Manage connected accounts at [dashboard.xquik.com/en/x-accounts](https://dashboard.xquik.com/en/x-accounts).
@@ -103,6 +106,6 @@ Read the [rate limit guide](https://docs.xquik.com/guides/rate-limits) for recov
 
 ## Public sources
 
-[GitHub](https://github.com/Xquik-dev/x-twitter-scraper-go) | [Go Reference](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go) | [SDK Guide](https://docs.xquik.com/sdks/go) | [REST API](https://docs.xquik.com/api-reference/overview) | [Billing](https://docs.xquik.com/guides/billing) | [Rate limits](https://docs.xquik.com/guides/rate-limits) | [OpenAPI](https://xquik.com/openapi.json) | [Context7](https://context7.com/xquik-dev/x-twitter-scraper-go) | [DeepWiki](https://deepwiki.com/Xquik-dev/x-twitter-scraper-go)
+[GitHub](https://github.com/Xquik-dev/x-twitter-scraper-go) | [Go Reference](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go) | [SDK Guide](https://docs.xquik.com/sdks/go) | [REST API](https://docs.xquik.com/api-reference/overview) | [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) | [MPP](https://docs.xquik.com/mpp/quickstart) | [MCP](https://docs.xquik.com/mcp/overview) | [Billing](https://docs.xquik.com/guides/billing) | [Rate limits](https://docs.xquik.com/guides/rate-limits) | [OpenAPI](https://xquik.com/openapi.json) | [Xquik llms.txt](https://xquik.com/llms.txt) | [Docs llms.txt](https://docs.xquik.com/llms.txt) | [Context7](https://context7.com/xquik-dev/x-twitter-scraper-go) | [DeepWiki](https://deepwiki.com/Xquik-dev/x-twitter-scraper-go)
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.

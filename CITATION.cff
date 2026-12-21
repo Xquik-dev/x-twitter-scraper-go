@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: If you use Xquik Go SDK for the Twitter API & X data, cite it using this metadata.
-title: Xquik Go SDK for the Twitter API & X data
+message: If you use Xquik Go SDK for the X (Twitter) data API, cite it using this metadata.
+title: Xquik X (Twitter) API Go SDK for Twitter Search & Automation
 type: software
 abstract: >-
-  Twitter API Go SDK & Golang Twitter scraper for Xquik. Scrape tweets, read
-  profiles, export followers, manage media & webhooks from Go with typed
-  requests & responses.
+  X (Twitter) API Go SDK, X (Twitter) data API client & Golang Twitter scraper
+  for Xquik. Scrape tweets, read profiles, export followers, manage media &
+  webhooks from Go with typed requests & responses.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -14,10 +14,12 @@ repository-code: https://github.com/Xquik-dev/x-twitter-scraper-go
 license: Apache-2.0
 keywords:
   - Xquik
+  - X API
+  - X (Twitter) data API
   - Twitter API Go
   - Twitter API Golang
   - Twitter scraper
   - scrape tweets
-  - X API
   - Go SDK
+  - Twitter automation
   - webhooks
