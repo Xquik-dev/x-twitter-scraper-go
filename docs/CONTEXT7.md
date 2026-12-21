@@ -1,4 +1,4 @@
-# Context7 Guide
+# Context7 guide
 
 Install, authenticate, and send your first Xquik request from Go.
 Use this Go Twitter API, Go X (Twitter) data API, and Golang Twitter scraper SDK to scrape tweets.
@@ -84,6 +84,7 @@ for _, tweet := range paginatedTweets.Tweets {
 | Giveaway draws | `client.Draws.Run` |
 | Bulk extractions | `client.Extractions.Run` |
 | Regional trends | `client.Trends.List` |
+| Support tickets | `client.Support.Tickets.New` |
 
 Use `api.md` for methods and [pkg.go.dev](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go) for type signatures.
 
@@ -91,13 +92,15 @@ Use `api.md` for methods and [pkg.go.dev](https://pkg.go.dev/github.com/Xquik-de
 
 Xquik is the cheapest X (Twitter) API and charges only for delivered, unique, filter-matching results.
 Pay-as-you-go X (Twitter) API top-ups start from USD 10 (66,666 credits) at USD 0.00015 per result (USD 0.15 per 1,000), and top-up credits never expire.
-Monthly plans are Starter at USD 20 (140,000 credits), Pro at USD 99 (770,000 credits), and Business at USD 199 (1,670,000 credits, up to 20% off PAYG), and unused monthly credits carry over.
+Monthly plans are Starter at USD 20 (140,000 credits, USD 0.000143 per result), Pro at USD 99 (770,000 credits, USD 0.000129 per result), and Business at USD 199 (1,670,000 credits, USD 0.000119 per result, up to 20% off PAYG), and unused monthly credits carry over.
 Most reads cost 1 credit, analyzed posts cost 2 credits, and X Articles cost 5 credits.
-Posts and replies cost 30 credits (plus 2 credits per started media MB), DMs and standard writes cost 10 credits, and X sign-in for writes costs 10 credits when needed.
-Active monitors cost 30 credits per active monitor-hour, checking every 1 second with events and webhooks included.
+Tweets and replies cost 30 credits (plus 2 credits per started media MB), DMs and standard writes cost 10 credits, and X sign-in for writes costs 10 credits when needed.
+Active monitors cost 30 credits per active monitor-hour, with events and webhooks included. Account and keyword monitors check every second, and tweet monitors check every 2 to 4 seconds.
 Empty searches, failed calls, retries, and filtered-out rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Compare X (Twitter) API pricing in the [billing guide](https://docs.xquik.com/guides/billing) or [billing dashboard](https://dashboard.xquik.com/en/billing).
+
+Report bugs or request features through MCP or `POST /api/v1/support/tickets` (`client.Support.Tickets.New` and `client.Support.Tickets.Reply`) using 1 random UUID v4 `Idempotency-Key` per ticket or reply, reused only on identical retries. Check replies with `GET /api/v1/support/tickets/{id}` and follow up with `POST /api/v1/support/tickets/{id}/messages`.
 
 Xquik enforces 3 standard X (Twitter) API rate limit windows per user.
 Reads allow 500 requests per second.

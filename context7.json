@@ -30,6 +30,7 @@
     "For Go pagination, pass Limit to client.X.Tweets.Search and pass PageSize to timeline and follower reads such as client.X.Users.GetTweets and client.X.Users.GetFollowers.",
     "For remote agent access, connect to https://xquik.com/mcp (Code Mode tools: docs, search, execute, whoami) per https://docs.xquik.com/mcp/overview. The MCP server is separate from this REST SDK and supports OAuth 2.1 or XQUIK_API_KEY.",
     "For TwitterAPI.io (discontinued 2026-12-19) migration in Go, follow https://docs.xquik.com/alternatives/twitterapi-io.",
+    "Report bugs or feature requests via POST /api/v1/support/tickets (client.Support.Tickets.New and client.Support.Tickets.Reply) using one random UUID v4 Idempotency-Key per ticket or reply, reused only on identical retries.",
     "If Codex rejects the RFC 9207 issuer, stop OAuth retries. Set XQUIK_API_KEY and bearer_token_env_var = \"XQUIK_API_KEY\" in Codex TOML. Follow https://docs.xquik.com/guides/troubleshooting#codex-oauth-issuer-validation-error and track https://github.com/openai/codex/issues/31573.",
     "Use go.mod for module path, Go version, and dependency metadata.",
     "Use client.go and option/requestoption.go for client construction and request option patterns.",
