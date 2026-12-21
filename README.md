@@ -1,4 +1,4 @@
-# X (Twitter) API Golang SDK & Scraper by Xquik
+# X (Twitter) API Golang SDK & scraper by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -193,7 +193,7 @@ Generate a cryptographically random UUID v4 `Idempotency-Key` with `uuidgen` bef
 
 ```sh
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
-curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $idempotency_key" \
   -d '{"amount_minor": 1000, "currency": "usd"}'
@@ -281,7 +281,7 @@ Follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart) for Tempo USD
 | Scrape following accounts | `GET /x/users/{id}/following` | Pass `PageSize` or use an extraction for complete datasets. |
 | Read tweet replies or threads | `GET /x/tweets/{id}/replies`, `GET /x/tweets/{id}/thread` | Collect public conversations by post ID. |
 | Export large X datasets | `POST /extractions` | Poll status, then download CSV, JSON, or XLSX results. |
-| Download or upload media | `/x/media/*` | Use typed file helpers; uploads require a connected X account and `IdempotencyKey`. |
+| Download or upload media | `/x/media/*` | Use typed file helpers. Uploads require a connected X account and `IdempotencyKey`. |
 | Monitor an account | `POST /monitors` | Deliver events through HMAC webhooks or SSE streams. |
 | Post or reply | `POST /x/tweets` | Requires a connected X account and `IdempotencyKey` (30 credits). |
 | Send a direct message | `POST /x/dm/{userId}` | Requires a connected X account and `IdempotencyKey` (10 credits). |
@@ -747,6 +747,7 @@ Open an [issue](https://github.com/Xquik-dev/x-twitter-scraper-go/issues) before
 ## Pricing & plans
 
 Xquik is the cheapest X (Twitter) API and Twitter scraper service per unique, delivered, filter-matching result.
+Compared with the official X API at $0.005/post ($5.00/1k), Xquik bills $0.00015 per unique, delivered, filter-matching post or tweet ($0.15 per 1,000) on pay-as-you-go top-ups.
 Empty searches, failed calls, retries, duplicates, invalid input, estimates, exports, and filtered-out rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Hosted Apify Actors require a paid Apify plan.
@@ -823,6 +824,26 @@ Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/t
 - X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X API & Twitter scraper](https://xquik.com), [X (Twitter) API docs](https://docs.xquik.com/api-reference/overview) & [docs source](https://github.com/Xquik-dev/xquik-docs).
 - [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+
+## Support tickets
+
+Report bugs or request features from Go services or AI agents through MCP or `POST /api/v1/support/tickets` (`client.Support.Tickets.New`).
+Opening and replying to support tickets costs 0 credits.
+Pass a unique `IdempotencyKey` so safe retries return the original ticket.
+
+```go
+ticket, err := client.Support.Tickets.New(ctx, xtwitterscraper.SupportTicketNewParams{
+	Subject:        "Report a search pagination issue",
+	Body:           xtwitterscraper.String("Include the request ID, query, and expected result count."),
+	IdempotencyKey: xtwitterscraper.String(os.Getenv("X_SUPPORT_TICKET_IDEMPOTENCY_KEY")),
+})
+if err != nil {
+	panic(err)
+}
+fmt.Println(ticket.PublicID)
+```
+
+See the [support ticket API reference](https://docs.xquik.com/api-reference/support/create) for attachment limits and reply routes.
 
 ## Help & contributing
 

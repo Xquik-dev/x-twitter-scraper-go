@@ -4,9 +4,10 @@ title: Xquik X (Twitter) API Go SDK for Twitter Search & Automation
 type: software
 abstract: >-
   Cheapest X (Twitter) API Go SDK, X (Twitter) data API client & Golang Twitter
-  scraper for Xquik from USD 0.00015 per result. Replace TwitterAPI.io to scrape
-  tweets, read profiles, export followers, manage media & receive webhooks from
-  Go with typed requests & responses.
+  scraper for Xquik from $0.00015 per result (USD 0.15 per 1,000). Replace
+  TwitterAPI.io to scrape posts and tweets, read profiles, export followers,
+  manage media & receive webhooks from Go with typed requests & responses. Not
+  affiliated with X Corp.
 authors:
   - name: Xquik
     website: https://xquik.com

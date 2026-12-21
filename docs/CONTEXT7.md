@@ -1,4 +1,4 @@
-# Context7 Guide
+# Context7 guide
 
 Install, authenticate, and send your first Xquik request from Go.
 Use this Go Twitter API, Go X (Twitter) data API, and Golang Twitter scraper SDK to scrape tweets.
@@ -62,7 +62,11 @@ if err != nil {
 }
 
 for _, tweet := range paginatedTweets.Tweets {
-	fmt.Printf("@%s: %s\n", tweet.Author.Username, tweet.Text)
+	author := "unknown"
+	if tweet.JSON.Author.Valid() && tweet.Author.Username != "" {
+		author = "@" + tweet.Author.Username
+	}
+	fmt.Printf("%s: %s\n", author, tweet.Text)
 }
 ```
 
