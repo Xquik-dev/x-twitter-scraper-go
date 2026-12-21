@@ -4,7 +4,11 @@
 
 package shared
 
-import "encoding/json"
+import (
+	"encoding/json"
+	"fmt"
+	"regexp"
+)
 
 // SkippedTweetEntry identifies a batch input that did not name a post.
 type SkippedTweetEntry struct {
@@ -28,13 +32,34 @@ func (r *PaginatedTweets) Skipped() ([]SkippedTweetEntry, error) {
 // FailedIDs returns the requested post IDs Tweets.List failed to read, in
 // request order, or nil if it read every post. They cost nothing, so retry them.
 func (r *PaginatedTweets) FailedIDs() ([]string, error) {
-	raw := r.JSON.ExtraFields["failed_ids"].Raw()
+	return r.batchIDs("failed_ids")
+}
+
+// UnprocessedIDs returns the post IDs that the caller's credits did not cover
+// in request order. It returns nil when the batch omitted unprocessed_ids.
+// These posts cost nothing. Retry them after adding credits.
+func (r *PaginatedTweets) UnprocessedIDs() ([]string, error) {
+	return r.batchIDs("unprocessed_ids")
+}
+
+var batchPostID = regexp.MustCompile(`^[0-9]+$`)
+
+func (r *PaginatedTweets) batchIDs(field string) ([]string, error) {
+	raw := r.JSON.ExtraFields[field].Raw()
 	if raw == "" {
 		return nil, nil
 	}
 	var ids []string
 	if err := json.Unmarshal([]byte(raw), &ids); err != nil {
 		return nil, err
+	}
+	if ids == nil {
+		return nil, fmt.Errorf("%s must be an array of post IDs", field)
+	}
+	for i, id := range ids {
+		if !batchPostID.MatchString(id) {
+			return nil, fmt.Errorf("%s[%d] must be a string of digits", field, i)
+		}
 	}
 	return ids, nil
 }
