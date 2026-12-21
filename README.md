@@ -1,13 +1,14 @@
-# X (Twitter) API Golang SDK & Scraper by Xquik
+# X (Twitter) API Golang SDK & scraper by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Go SDK calls the Xquik API.
+This X (Twitter) API Go SDK calls the Xquik X (Twitter) REST API.
 
-Use this Twitter scraper Go SDK by Xquik to search & read tweets.
+Use this Twitter scraper Golang client and Twitter scraper Go SDK.
+Search tweets, monitor X (Twitter) account updates & receive X (Twitter) webhook events.
 Most methods return typed Go structs. Every call takes a `context.Context`.
-Public reads need no X (Twitter) developer account.
+Public reads need no X (Twitter) developer account or connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -30,8 +31,8 @@ go get 'github.com/Xquik-dev/x-twitter-scraper-go@v0.25.0'
 
 ## Scrape tweets with the Golang X (Twitter) API
 
-Create an API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys) and set `X_TWITTER_SCRAPER_API_KEY`.
-Then run this tweet search.
+Create an API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
+Set `X_TWITTER_SCRAPER_API_KEY` to that Xquik X (Twitter) API key, then run this tweet search.
 Search takes X (Twitter) search operators & returns typed tweets.
 
 ```go
@@ -561,12 +562,33 @@ Open an [issue](https://github.com/Xquik-dev/x-twitter-scraper-go/issues) before
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Private reads & X account actions need a connected X account.
+No. Public reads need only an Xquik API key and no connected X account.
+Writes and private reads need a connected X account.
+Private reads include bookmarks, notifications, home timeline & DM history.
+Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 
 ### Is this the official X API?
 
 No. Xquik runs its own X (Twitter) REST API. This Go SDK calls that API, not the official X API.
+
+### How does X (Twitter) API pricing work?
+
+Xquik charges only for delivered, unique, filter-matching results.
+Monthly plans start from $20, with up to 20% volume discounts.
+X (Twitter) API pay-as-you-go top-ups start from a $10 minimum.
+Most reads cost 1 credit, or $0.00015 on top-ups.
+Articles cost 5 credits, and analyzed posts cost 2 credits.
+Active monitors cost 30 credits per active monitor-hour.
+X sign-in costs 10 credits.
+Compare X (Twitter) API cost in [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing).
+
+### What are the X (Twitter) API rate limits?
+
+Xquik enforces 3 standard X (Twitter) API rate limit windows per user.
+Reads allow 500 requests per second.
+Xquik changes allow 6,000 requests per 60 seconds.
+Connected X (Twitter) actions allow 120 requests per 60 seconds.
+Read the [X (Twitter) API rate limit guide](https://docs.xquik.com/guides/rate-limits) for 429 recovery.
 
 ## More Xquik tools
 
