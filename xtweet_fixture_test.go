@@ -377,27 +377,61 @@ func TestTweetReplyVisibility(t *testing.T) {
 }
 
 func TestTweetBatchUnprocessedIDs(t *testing.T) {
+	client, request := fixtureClient(t, "TweetBatchPartial.json")
+	page, err := client.X.Tweets.List(context.Background(), xtwitterscraper.XTweetListParams{
+		IDs: "20,x.com/nasa,21,2102882545427714266,22",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.expect(t, http.MethodGet, "/api/v1/x/tweets", "ids=20%2Cx.com%2Fnasa%2C21%2C2102882545427714266%2C22")
+	ids, err := page.UnprocessedIDs()
+	if err != nil || !slices.Equal(ids, []string{"2102882545427714266", "22"}) {
+		t.Fatalf("UnprocessedIDs() = %v, %v", ids, err)
+	}
+	if failed, err := page.FailedIDs(); err != nil || !slices.Equal(failed, []string{"21"}) {
+		t.Fatalf("FailedIDs() = %v, %v", failed, err)
+	}
+	if skipped, err := page.Skipped(); err != nil || len(skipped) != 1 || skipped[0].Entry != "x.com/nasa" {
+		t.Fatalf("Skipped() = %v, %v", skipped, err)
+	}
+	if len(page.Tweets) != 1 || page.Tweets[0].ID != "20" ||
+		page.Tweets[0].Text != "Launch day" || page.Tweets[0].ViewCount != 123 {
+		t.Fatalf("lost the returned post in %s", page.RawJSON())
+	}
+}
+
+func TestTweetBatchUnprocessedIDsAbsentOrEmpty(t *testing.T) {
 	for _, test := range []struct {
-		body string
-		want []string
+		body   string
+		absent bool
 	}{
-		{`{"tweets":[{"id":"20"}]}`, nil},
-		{`{"tweets":[{"id":"20"}],"unprocessed_ids":["21","22"]}`, []string{"21", "22"}},
+		{`{"tweets":[],"failed_ids":["21"]}`, true},
+		{`{"tweets":[],"unprocessed_ids":[]}`, false},
 	} {
 		var page xtwitterscraper.PaginatedTweets
 		if err := page.UnmarshalJSON([]byte(test.body)); err != nil {
 			t.Fatal(err)
 		}
-		unprocessed, err := page.UnprocessedIDs()
-		if err != nil || !slices.Equal(unprocessed, test.want) || len(page.Tweets) != 1 || page.Tweets[0].ID != "20" {
-			t.Fatalf("batch = %s, unprocessed = %v, error = %v", page.RawJSON(), unprocessed, err)
+		ids, err := page.UnprocessedIDs()
+		if err != nil || len(ids) != 0 || (ids == nil) != test.absent {
+			t.Errorf("%s UnprocessedIDs() = %#v, %v", test.body, ids, err)
 		}
 	}
-	var invalid xtwitterscraper.PaginatedTweets
-	if err := invalid.UnmarshalJSON([]byte(`{"unprocessed_ids":[21]}`)); err != nil {
-		t.Fatal(err)
-	}
-	if unprocessed, err := invalid.UnprocessedIDs(); err == nil || unprocessed != nil {
-		t.Fatalf("expected a decode error without partial results, got %v, %v", unprocessed, err)
+}
+
+func TestTweetBatchRejectsMalformedIDs(t *testing.T) {
+	for _, raw := range []string{`null`, `"21"`, `["21",22]`, `["21",null]`, `[""]`, `["23x"]`} {
+		var page xtwitterscraper.PaginatedTweets
+		body := `{"failed_ids":` + raw + `,"unprocessed_ids":` + raw + `}`
+		if err := page.UnmarshalJSON([]byte(body)); err != nil {
+			t.Fatal(err)
+		}
+		if ids, err := page.UnprocessedIDs(); err == nil || ids != nil {
+			t.Errorf("%s UnprocessedIDs() = %v, %v, want nil and an error", raw, ids, err)
+		}
+		if ids, err := page.FailedIDs(); err == nil || ids != nil {
+			t.Errorf("%s FailedIDs() = %v, %v, want nil and an error", raw, ids, err)
+		}
 	}
 }
