@@ -25,6 +25,20 @@ func (r *PaginatedTweets) Skipped() ([]SkippedTweetEntry, error) {
 	return entries, nil
 }
 
+// FailedIDs returns the requested post IDs Tweets.List failed to read, in
+// request order, or nil if it read every post. They cost nothing, so retry them.
+func (r *PaginatedTweets) FailedIDs() ([]string, error) {
+	raw := r.JSON.ExtraFields["failed_ids"].Raw()
+	if raw == "" {
+		return nil, nil
+	}
+	var ids []string
+	if err := json.Unmarshal([]byte(raw), &ids); err != nil {
+		return nil, err
+	}
+	return ids, nil
+}
+
 // HiddenByAuthor reports whether the author hid this reply and whether
 // the reply included a visibility flag.
 func (r *SearchTweet) HiddenByAuthor() (hidden, present bool) {

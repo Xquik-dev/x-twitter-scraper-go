@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Xquik Go SDK",
-  "description": "Go SDK for Twitter search, profiles, followers, media, webhooks, bulk extractions, and X automation through the Xquik REST API. Not affiliated with X Corp.",
+  "description": "X (Twitter) API Golang SDK & Twitter scraper by Xquik. Use this Go SDK for Twitter search, profiles & X automation. Search tweets, export followers, download media & run webhooks. Run bulk extractions through the Xquik REST API. Not affiliated with X Corp.",
   "branch": "main",
   "excludeFolders": [
     ".devcontainer",
@@ -29,10 +29,10 @@
     "Use go.mod for module path, Go version, and dependency metadata.",
     "Use client.go and option/requestoption.go for client construction and request option patterns.",
     "Use xtweet.go for tweet search, posting, replies, retweeters, quotes, threads, and tweet retrieval workflows.",
-    "Use xuser.go for user lookup, user search, profile tweets, followers, following, likes, media, and mentions workflows.",
-    "Use xmedia.go, monitor.go, webhook.go, extraction.go, and draw.go for media, monitoring, webhook, bulk extraction, and giveaway draw workflows.",
+    "Use xuser.go for user lookup, user search, and profile tweets. It also covers timelines, followers, following, likes, media, and mentions.",
+    "Use xmedia.go, monitor.go, and webhook.go for media, monitoring, and webhooks. Use extraction.go and draw.go for bulk extraction and giveaway draw workflows.",
     "Use api.md for method coverage and pkg.go.dev for Go type signatures.",
-    "Never expose API keys, bearer tokens, webhook signing values, user credentials, or local runtime secrets in examples, logs, or commits."
+    "Keep API keys, bearer tokens, webhook secrets, user credentials, and local runtime secrets private. Never put them in source files or examples. Never commit, log, or post them in issues."
   ],
   "url": "https://context7.com/xquik-dev/x-twitter-scraper-go",
   "public_key": "pk_oCPeRRqZFJsY4cCUSotDD"

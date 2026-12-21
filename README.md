@@ -1,11 +1,12 @@
 # X (Twitter) API Golang SDK & Scraper by Xquik
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This Go SDK calls the Xquik API.
 
-Use this Twitter scraper Go SDK by Xquik to read tweets into Go structs.
-Every call takes a `context.Context`.
+Use this Twitter scraper Go SDK by Xquik to search & read tweets.
+Most methods return typed Go structs. Every call takes a `context.Context`.
 Public reads need no X (Twitter) developer account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
@@ -29,8 +30,9 @@ go get 'github.com/Xquik-dev/x-twitter-scraper-go@v0.25.0'
 
 ## Scrape tweets with the Golang X (Twitter) API
 
-Set `X_TWITTER_SCRAPER_API_KEY`, then run this search.
-Search takes the same operators as X (Twitter) search & returns typed tweets.
+Create an API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys) and set `X_TWITTER_SCRAPER_API_KEY`.
+Then run this tweet search.
+Search takes X (Twitter) search operators & returns typed tweets.
 
 ```go
 package main
@@ -109,7 +111,7 @@ go mod download -json github.com/Xquik-dev/x-twitter-scraper-go@v0.25.0
 `Origin.Hash` names the tagged commit.
 
 Releases through v0.18.1 also attach a source archive signed by the former release workflow.
-Verify one of those archives before upgrading.
+Verify a signed archive before upgrading.
 
 ```sh
 release_tag=v0.18.1
@@ -136,7 +138,7 @@ See [api.md](api.md) for the complete API.
 
 Request structs follow Go's [`omitzero`](https://tip.golang.org/doc/go1.24#encodingjsonpkgencodingjson) semantics.
 Fields tagged <code>\`api:"required"\`</code> serialize even when their value is zero.
-Optional primitives use `param.Opt[T]` and constructors such as `xtwitterscraper.String`.
+Optional scalar fields use `param.Opt[T]` and constructors such as `xtwitterscraper.String`.
 Maps, slices, structs & enums tagged <code>\`json:"...,omitzero"\`</code> omit zero values.
 Use `param.IsOmitted(any)` to test any `omitzero` field.
 
@@ -163,7 +165,7 @@ fmt.Println(param.IsNull(params.Limit)) // true
 Use `option.WithQuery()` or `option.WithJSONSet()` to send a field the struct lacks.
 To send a custom value instead of a struct, use `param.Override[T](value)`.
 
-In the next release, reads without a params struct can select fields or resume a list with request options.
+In the next release, pass request options to reads without a params struct. Use them to select fields or resume a list.
 
 ```go
 post, err := client.X.Tweets.Get(ctx, id,
@@ -317,7 +319,7 @@ if err := stream.Err(); err != nil {
 ```
 
 The API ends each connection after 30 minutes at most.
-Then start a new stream with `LastEventID` set to the last event ID you read.
+Start a new stream with `LastEventID` set to your last event ID.
 Leave `LastEventID` unset on the first connection.
 The stream skips the keep-alive comments the API sends while idle.
 A client-level `option.WithRequestTimeout` also ends the stream.
@@ -328,7 +330,7 @@ Pass `option.WithRequestTimeout(0)` to the stream call to lift it.
 Non-2xx responses return `*xtwitterscraper.Error`.
 It contains the status, request, response & decoded error body.
 Use `errors.As` to inspect those details. In the next release, `Code()` reads either error format. For a structured error, read `Detail.Reason` and `Detail.NextStep`. For a legacy error, read `Reason` and `NextStep`.
-If the API rejects a field, check `FieldErrors` for a suggested name and `AllowedFields` for valid names.
+When the API rejects a field, check `FieldErrors` for a suggested name. Read `AllowedFields` for valid names.
 
 ```go
 _, err := client.X.Tweets.Search(context.TODO(), xtwitterscraper.XTweetSearchParams{
@@ -348,13 +350,13 @@ Other errors remain unwrapped. Transport failures may return `*url.Error` wrappi
 
 ### Check batch inputs and reply visibility
 
-In the next release, call `page.Skipped()` after `client.X.Tweets.List` to see which inputs the API skipped and why. If every input fails, read `apiErr.Skipped` on the 400 response. Each entry contains the original input in `Entry` and an explanation in `Reason`.
+In the next release, call `page.Skipped()` after `client.X.Tweets.List` to inspect skipped inputs. If every input fails, read `apiErr.Skipped` on the 400 response. Each entry contains the original input in `Entry` and an explanation in `Reason`.
 
-For replies and nested replies, `hidden, present := reply.HiddenByAuthor()` distinguishes a visible reply from one where the API omitted the flag.
+For replies and nested replies, call `hidden, present := reply.HiddenByAuthor()`. The `present` flag shows whether the API returned that field.
 
 ### Limit the wait for top posts
 
-In the next release, set `PageBudgetMs` to tell the API how long you can wait for one page. Pass `xtwitterscraper.Int(0)` for an immediate answer. The API can return a partial page. Pass `NextCursor` as `Cursor` to continue.
+In the next release, set `PageBudgetMs` to cap the wait for 1 page. Pass `xtwitterscraper.Int(0)` for an immediate answer. The API can return a partial page. Pass `NextCursor` as `Cursor` to continue.
 
 ```go
 page, err := client.X.Tweets.ListTop(ctx, xtwitterscraper.XTweetListTopParams{
@@ -515,7 +517,7 @@ if err != nil {
 fmt.Println(len(response.RawJSON()) > 0)
 ```
 
-Use `result.RawJSON()` for the full body and `.Foo.Raw()` for one field.
+Use `result.RawJSON()` for the full body and `.Foo.Raw()` for 1 field.
 `result.JSON.ExtraFields` returns fields absent from the response struct.
 
 ### Middleware
@@ -564,7 +566,7 @@ Private reads & X account actions need a connected X account.
 
 ### Is this the official X API?
 
-No. Xquik runs its own REST API. This SDK calls that API, not the official X API.
+No. Xquik runs its own X (Twitter) REST API. This Go SDK calls that API, not the official X API.
 
 ## More Xquik tools
 
