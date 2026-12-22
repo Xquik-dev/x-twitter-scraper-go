@@ -7,12 +7,13 @@ This X (Twitter) API Go SDK calls the Xquik X (Twitter) REST API.
 It is a typed Go client for the Xquik X (Twitter) data API.
 
 Use this Twitter scraper Golang client and Twitter scraper Go SDK.
-Search tweets, monitor X (Twitter) account updates & receive X (Twitter) webhook events.
+Search tweets and posts, monitor X (Twitter) account updates & receive X (Twitter) webhook events.
 Most methods return typed Go structs. Every call takes a `context.Context`.
 
 Xquik is the cheapest X (Twitter) API and Twitter scraper service per unique, delivered, filter-matching result.
 Pay-as-you-go (PAYG) top-ups cost USD 0.00015 per result (USD 0.15 per 1,000), and Business plans drop that rate to USD 0.000119 (USD 0.119 per 1,000).
 Empty searches, failed calls, retries, duplicates, and filtered-out rows cost 0 credits.
+Xquik offers no free tier on xquik.com or marketplaces.
 Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
 Connected X accounts serve only posting and write actions.
 
@@ -93,7 +94,7 @@ This package does not call or emulate the official X API.
 Use this Go REST SDK in application code, and connect AI agents to the remote X (Twitter) MCP server at `https://xquik.com/mcp` over Streamable HTTP.
 Code Mode loads 4 tools (`docs`, `search`, `execute`, and `whoami`) to keep agent context small.
 
-For Claude Code, add this configuration to `.mcp.json`.
+For Claude Code, add this configuration to `.mcp.json` and sign in with OAuth 2.1 through `/mcp` or `claude mcp login xquik`.
 
 ```json
 {
@@ -106,7 +107,7 @@ For Claude Code, add this configuration to `.mcp.json`.
 }
 ```
 
-For Codex CLI, export `XQUIK_API_KEY` and register the remote server.
+For Codex CLI, export `XQUIK_API_KEY` and register the remote server. Codex connects with `XQUIK_API_KEY` only, without OAuth 2.1.
 
 ```sh
 export XQUIK_API_KEY="xq_your_api_key_here"
@@ -126,14 +127,18 @@ Migrate TwitterAPI.io Go workloads to this typed Golang X (Twitter) API SDK with
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
 Empty searches, retries, failed calls, and filtered-out rows cost 0 credits.
 
-`client.X.Tweets.Search` accepts `Limit`, while timeline and follower reads such as `client.X.Users.GetTweets` and `client.X.Users.GetFollowers` accept `PageSize`.
+`client.X.Tweets.Search` accepts `Limit`, while timeline, follower, following, and reply reads such as `client.X.Users.GetTweets`, `client.X.Users.GetFollowers`, `client.X.Users.GetFollowing`, and `client.X.Tweets.GetReplies` accept `PageSize`.
 
 | Discontinued TwitterAPI.io route | Xquik Go SDK call | REST route |
 | --- | --- | --- |
 | `GET /twitter/tweet/advanced_search` | `client.X.Tweets.Search(ctx, xtwitterscraper.XTweetSearchParams{Q: q, Limit: xtwitterscraper.Int(20)})` | `GET /x/tweets/search` |
+| `GET /twitter/tweets` | `client.X.Tweets.Get(ctx, tweetID)` | `GET /x/tweets/{id}` |
+| `GET /twitter/tweet/replies` | `client.X.Tweets.GetReplies(ctx, tweetID, xtwitterscraper.XTweetGetRepliesParams{PageSize: xtwitterscraper.Int(20)})` | `GET /x/tweets/{id}/replies` |
 | `GET /twitter/user/info` | `client.X.Users.Get(ctx, username)` | `GET /x/users/{id}` |
 | `GET /twitter/user/last_tweets` | `client.X.Users.GetTweets(ctx, username, xtwitterscraper.XUserGetTweetsParams{PageSize: xtwitterscraper.Int(20)})` | `GET /x/users/{id}/tweets` |
 | `GET /twitter/user/followers` | `client.X.Users.GetFollowers(ctx, username, xtwitterscraper.XUserGetFollowersParams{PageSize: xtwitterscraper.Int(50)})` | `GET /x/users/{id}/followers` |
+| `GET /twitter/user/followings` | `client.X.Users.GetFollowing(ctx, username, xtwitterscraper.XUserGetFollowingParams{PageSize: xtwitterscraper.Int(50)})` | `GET /x/users/{id}/following` |
+| `GET /twitter/trends` | `client.X.GetTrends(ctx, xtwitterscraper.XGetTrendsParams{})` | `GET /x/trends` |
 | `POST /twitter/create_tweet_v2` | `client.X.Tweets.New(ctx, xtwitterscraper.XTweetNewParams{Account: account, Text: xtwitterscraper.String(text), IdempotencyKey: idempotencyKey})` | `POST /x/tweets` |
 
 ```sh
@@ -756,21 +761,22 @@ Xquik PAYG costs $0.00015 per result (USD 0.15 per 1,000), and Business drops th
 | Plan or option | Price | Included credits | Effective rate per 1,000 results | Rollover |
 | --- | --- | --- | --- | --- |
 | Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.15 (USD 0.00015 per credit) | Credits never expire |
-| Starter | USD 20 per month | 140,000 credits | USD 0.143 (USD 0.000143 each) | Unused credits carry over |
-| Pro | USD 99 per month | 770,000 credits | USD 0.129 (USD 0.000129 each) | Unused credits carry over |
-| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.119 (USD 0.000119 each, up to 20% off PAYG) | Unused credits carry over |
+| Starter | USD 20 per month | 140,000 credits | USD 0.143 (USD 0.000143 each, saves 4% vs PAYG) | Unused credits carry over |
+| Pro | USD 99 per month | 770,000 credits | USD 0.129 (USD 0.000129 each, saves 14% vs PAYG) | Unused credits carry over |
+| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.119 (USD 0.000119 each, saves 20% vs PAYG) | Unused credits carry over |
 
 Each metered operation deducts from the same shared credit balance.
 
 | Operation | Credits | PAYG rate |
 | --- | --- | --- |
-| Tweet, profile, follower, reply, and trend reads | 1 credit per delivered result | USD 0.00015 |
+| Tweet, post, profile, follower, and reply reads | 1 credit per delivered result | USD 0.00015 |
+| Live trend reads (`GET /x/trends`, `GET /trends`) | 1 credit per request, however many trends it returns | USD 0.00015 per request |
 | AI post analysis | 2 credits per analyzed post | USD 0.00030 |
 | X Article read (`GET /x/articles/{tweetId}`) | 5 credits per call | USD 0.00075 |
 | Direct messages, media uploads, and standard write actions | 10 credits per completed write (plus 10 credits for a fresh X sign-in, refunded if sign-in fails) | USD 0.0015 |
-| Tweets and replies (`POST /x/tweets`) | 30 credits text-only, plus 2 credits per started media MB | USD 0.0045 |
+| Posts, tweets, and replies (`POST /x/tweets`) | 30 credits text-only, plus 2 credits per started media MB | USD 0.0045 |
 | Active account, keyword, or tweet monitor | 30 credits per active monitor-hour (account and keyword monitors check every second, tweet monitors check every 2 to 4 seconds, webhooks included) | USD 0.0045 per hour |
-| Empty, failed, retried, or filtered-out calls | 0 credits | Free |
+| Empty, failed, retried, or filtered-out calls | 0 credits | USD 0 |
 
 Compare X (Twitter) API cost in [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
 
