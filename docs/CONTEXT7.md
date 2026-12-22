@@ -1,7 +1,7 @@
 # Context7 guide
 
 Install, authenticate, and send your first Xquik request from Go.
-Use this Go Twitter API, Go X (Twitter) data API, and Golang Twitter scraper SDK to scrape tweets.
+Use this Go Twitter API, Go X (Twitter) data API, and Golang Twitter scraper SDK to scrape tweets and posts.
 
 ## Install
 
@@ -76,6 +76,7 @@ for _, tweet := range paginatedTweets.Tweets {
 | --- | --- |
 | Tweet search | `client.X.Tweets.Search` |
 | Tweet lookup | `client.X.Tweets.Get` |
+| Tweet replies | `client.X.Tweets.GetReplies` |
 | User lookup | `client.X.Users.Get` |
 | User search | `client.X.Users.GetSearch` |
 | Follower export | `client.X.Users.GetFollowers` |
@@ -87,6 +88,7 @@ for _, tweet := range paginatedTweets.Tweets {
 | HMAC webhooks | `client.Webhooks.New` |
 | Giveaway draws | `client.Draws.Run` |
 | Bulk extractions | `client.Extractions.Run` |
+| Live trends | `client.X.GetTrends` |
 | Regional trends | `client.Trends.List` |
 | Support tickets | `client.Support.Tickets.New` |
 
@@ -96,8 +98,8 @@ Use `api.md` for methods and [pkg.go.dev](https://pkg.go.dev/github.com/Xquik-de
 
 Xquik is the cheapest X (Twitter) API and charges only for delivered, unique, filter-matching results.
 Pay-as-you-go X (Twitter) API top-ups start from USD 10 (66,666 credits) at USD 0.00015 per result (USD 0.15 per 1,000), and top-up credits never expire.
-Monthly plans are Starter at USD 20 (140,000 credits, USD 0.000143 per result), Pro at USD 99 (770,000 credits, USD 0.000129 per result), and Business at USD 199 (1,670,000 credits, USD 0.000119 per result, up to 20% off PAYG), and unused monthly credits carry over.
-Most reads cost 1 credit, analyzed posts cost 2 credits, and X Articles cost 5 credits.
+Monthly plans are Starter at USD 20 (140,000 credits, USD 0.000143 per result, saves 4% vs PAYG), Pro at USD 99 (770,000 credits, USD 0.000129 per result, saves 14% vs PAYG), and Business at USD 199 (1,670,000 credits, USD 0.000119 per result, saves 20% vs PAYG), and unused monthly credits carry over.
+Most reads cost 1 credit per delivered result, live trend reads cost 1 credit per request, analyzed posts cost 2 credits, and X Articles cost 5 credits.
 Tweets and replies cost 30 credits (plus 2 credits per started media MB), DMs and standard writes cost 10 credits, and X sign-in for writes costs 10 credits when needed.
 Active monitors cost 30 credits per active monitor-hour, with events and webhooks included. Account and keyword monitors check every second, and tweet monitors check every 2 to 4 seconds.
 Empty searches, failed calls, retries, and filtered-out rows cost 0 credits.
