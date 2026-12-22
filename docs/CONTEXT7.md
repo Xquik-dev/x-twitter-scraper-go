@@ -62,7 +62,11 @@ if err != nil {
 }
 
 for _, tweet := range paginatedTweets.Tweets {
-	fmt.Printf("@%s: %s\n", tweet.Author.Username, tweet.Text)
+	if tweet.JSON.Author.Valid() {
+		fmt.Printf("@%s: %s\n", tweet.Author.Username, tweet.Text)
+	} else {
+		fmt.Println(tweet.Text)
+	}
 }
 ```
 
