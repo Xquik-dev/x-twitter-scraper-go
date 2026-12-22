@@ -1,4 +1,4 @@
-# X (Twitter) API Golang SDK & Scraper by Xquik
+# X (Twitter) API Golang SDK & scraper by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -117,7 +117,7 @@ Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for Cursor and Winds
 Use `https://xquik.com/mcp?app=claude` for Claude OAuth 2.1, `https://xquik.com/mcp?app=chatgpt` for ChatGPT OAuth 2.1, and `https://docs.xquik.com/mcp` for public docs search.
 Build on the [OpenAPI spec](https://xquik.com/openapi.json) and [webhooks](https://docs.xquik.com/api-reference/webhooks/create).
 AI coding tools can read this SDK through [Context7](https://context7.com/xquik-dev/x-twitter-scraper-go), [Xquik llms.txt](https://xquik.com/llms.txt), and [docs llms.txt](https://docs.xquik.com/llms.txt).
-AI agents can file bugs or feature requests through MCP or `client.Support.Tickets.New()` (`POST /api/v1/support/tickets`).
+AI agents can file bugs or feature requests through MCP or `client.Support.Tickets.New()` (`POST /api/v1/support/tickets`), documented under [Create a support ticket](#create-a-support-ticket).
 
 ## Migrate from TwitterAPI.io in Go
 
@@ -193,7 +193,7 @@ Generate a cryptographically random UUID v4 `Idempotency-Key` with `uuidgen` bef
 
 ```sh
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
-curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $idempotency_key" \
   -d '{"amount_minor": 1000, "currency": "usd"}'
@@ -281,7 +281,7 @@ Follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart) for Tempo USD
 | Scrape following accounts | `GET /x/users/{id}/following` | Pass `PageSize` or use an extraction for complete datasets. |
 | Read tweet replies or threads | `GET /x/tweets/{id}/replies`, `GET /x/tweets/{id}/thread` | Collect public conversations by post ID. |
 | Export large X datasets | `POST /extractions` | Poll status, then download CSV, JSON, or XLSX results. |
-| Download or upload media | `/x/media/*` | Use typed file helpers; uploads require a connected X account and `IdempotencyKey`. |
+| Download or upload media | `/x/media/*` | Use typed file helpers. Uploads require a connected X account and `IdempotencyKey`. |
 | Monitor an account | `POST /monitors` | Deliver events through HMAC webhooks or SSE streams. |
 | Post or reply | `POST /x/tweets` | Requires a connected X account and `IdempotencyKey` (30 credits). |
 | Send a direct message | `POST /x/dm/{userId}` | Requires a connected X account and `IdempotencyKey` (10 credits). |
@@ -750,13 +750,15 @@ Xquik is the cheapest X (Twitter) API and Twitter scraper service per unique, de
 Empty searches, failed calls, retries, duplicates, invalid input, estimates, exports, and filtered-out rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Hosted Apify Actors require a paid Apify plan.
+Official X API pay-per-usage docs list $0.005 per post read (USD 5.00 per 1,000).
+Xquik PAYG costs $0.00015 per result (USD 0.15 per 1,000), and Business drops that rate to $0.000119 per result.
 
 | Plan or option | Price | Included credits | Effective rate per 1,000 results | Rollover |
 | --- | --- | --- | --- | --- |
 | Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.15 (USD 0.00015 per credit) | Credits never expire |
-| Starter | USD 20 per month | 140,000 credits | USD 0.143 | Unused credits carry over |
-| Pro | USD 99 per month | 770,000 credits | USD 0.129 | Unused credits carry over |
-| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.119 (up to 20% off PAYG) | Unused credits carry over |
+| Starter | USD 20 per month | 140,000 credits | USD 0.143 (USD 0.000143 each) | Unused credits carry over |
+| Pro | USD 99 per month | 770,000 credits | USD 0.129 (USD 0.000129 each) | Unused credits carry over |
+| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.119 (USD 0.000119 each, up to 20% off PAYG) | Unused credits carry over |
 
 Each metered operation deducts from the same shared credit balance.
 
@@ -766,8 +768,8 @@ Each metered operation deducts from the same shared credit balance.
 | AI post analysis | 2 credits per analyzed post | USD 0.00030 |
 | X Article read (`GET /x/articles/{tweetId}`) | 5 credits per call | USD 0.00075 |
 | Direct messages, media uploads, and standard write actions | 10 credits per completed write (plus 10 credits for a fresh X sign-in, refunded if sign-in fails) | USD 0.0015 |
-| Posts and replies (`POST /x/tweets`) | 30 credits text-only, plus 2 credits per started media MB | USD 0.0045 |
-| Active account, keyword, or post monitor | 30 credits per active monitor-hour (checks every 1 second, webhooks included) | USD 0.0045 per hour |
+| Tweets and replies (`POST /x/tweets`) | 30 credits text-only, plus 2 credits per started media MB | USD 0.0045 |
+| Active account, keyword, or tweet monitor | 30 credits per active monitor-hour (account and keyword monitors check every second, tweet monitors check every 2 to 4 seconds, webhooks included) | USD 0.0045 per hour |
 | Empty, failed, retried, or filtered-out calls | 0 credits | Free |
 
 Compare X (Twitter) API cost in [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
@@ -790,7 +792,7 @@ Xquik is the cheapest X (Twitter) API option and charges only for delivered, uni
 X (Twitter) API pay-as-you-go top-ups start from USD 10 (66,666 credits) at USD 0.00015 per result (USD 0.15 per 1,000).
 Monthly plans are Starter at USD 20 (140,000 credits), Pro at USD 99 (770,000 credits), and Business at USD 199 (1,670,000 credits).
 Business saves up to 20% over PAYG, and unused monthly credits carry over.
-Posts and replies cost 30 credits (plus 2 credits per started media MB), DMs and standard writes cost 10 credits, and active monitors cost 30 credits per active monitor-hour.
+Tweets and replies cost 30 credits (plus 2 credits per started media MB), DMs and standard writes cost 10 credits, and active monitors cost 30 credits per active monitor-hour.
 X Articles cost 5 credits, analyzed posts cost 2 credits, and X sign-in for writes costs 10 credits when needed.
 Empty searches, failed calls, retries, and filtered-out rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
@@ -810,12 +812,59 @@ Yes. TwitterAPI.io permanently shut down on 2026-12-19 and returns HTTP `410` (`
 Switch to `client.X.Tweets.Search` with `Limit` for tweet search and `client.X.Users.GetTweets` or `client.X.Users.GetFollowers` with `PageSize` for timelines and followers.
 Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for every route mapping.
 
+## Create a support ticket
+
+Report bugs, unexpected results, missing fields, slow requests, or feature requests through MCP or `POST /api/v1/support/tickets` with a full-access Xquik API key.
+Send a short `subject` of 1 to 500 characters and a detailed `body` of 1 to 10,000 characters.
+Include the endpoint, MCP tool, or Actor, sanitized inputs, HTTP status, error code, and the `x-request-id` response header.
+Remove API keys, credentials, cookies, and private data first.
+
+Generate 1 random UUID v4 `Idempotency-Key` per ticket or reply, and reuse it only when retrying identical text and attachments.
+Never log the key or put it in the ticket body. MCP sets this header automatically.
+Save `PublicID` (`publicId` on the wire) to check replies with `GET /api/v1/support/tickets/{id}` and follow up with `POST /api/v1/support/tickets/{id}/messages`.
+
+```sh
+export X_SUPPORT_TICKET_IDEMPOTENCY_KEY=$(uuidgen | tr '[:upper:]' '[:lower:]')
+export X_SUPPORT_REPLY_IDEMPOTENCY_KEY=$(uuidgen | tr '[:upper:]' '[:lower:]')
+```
+
+```go
+ticket, err := client.Support.Tickets.New(ctx, xtwitterscraper.SupportTicketNewParams{
+	Subject:        "Unexpected search pagination end",
+	Body:           xtwitterscraper.String("GET /api/v1/x/tweets/search stopped early on page 2. x-request-id: req_example."),
+	IdempotencyKey: xtwitterscraper.String(os.Getenv("X_SUPPORT_TICKET_IDEMPOTENCY_KEY")),
+})
+if err != nil {
+	panic(err)
+}
+
+// Generate a new UUID for each reply and reuse it only on identical retries.
+_, err = client.Support.Tickets.Reply(ctx, ticket.PublicID, xtwitterscraper.SupportTicketReplyParams{
+	Body:           xtwitterscraper.String("Adding the sanitized query parameters and timestamp."),
+	IdempotencyKey: xtwitterscraper.String(os.Getenv("X_SUPPORT_REPLY_IDEMPOTENCY_KEY")),
+})
+if err != nil {
+	panic(err)
+}
+```
+
+You can also submit a ticket directly over REST with `curl -fsS`.
+
+```sh
+ticket_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
+curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
+  -H "x-api-key: ${X_TWITTER_SCRAPER_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: ${ticket_key}" \
+  -d '{"subject":"Unexpected search pagination end","body":"GET /api/v1/x/tweets/search stopped early on page 2. x-request-id: req_example."}'
+```
+
 ## More Xquik tools
 
 - [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP & Skill setup.
 - X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby) & [Java](https://github.com/Xquik-dev/x-twitter-scraper-java).
 - More X (Twitter) API SDKs for [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [Twitter CLI & X CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli), an X (Twitter) CLI for terminal workflows.
+- [Twitter CLI & X CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) for terminal workflows.
 - [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
 - Twitter agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - Twitter integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack) & [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik).
