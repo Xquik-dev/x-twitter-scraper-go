@@ -39,6 +39,7 @@ On 2026-11-24, the `communityUnavailable` and `rankings` fields moved 40 finding
 On 2026-11-30, the `workExperience` field moved 36 findings in `shared/shared.go` the same way. Their code & reasons are unchanged.
 On 2026-12-16, the account, page budget and error fields moved 17 findings in 5 files. The reviewed code, surrounding lines and reasons stayed the same.
 On 2026-12-19, the compose writing modes moved 3 findings in `compose.go`, and 2 findings in `compose.go` were reviewed and added. They are the As variant conversions of `ComposeNewResponseComposeWritingResult` and `ComposeNewResponseComposeGenerationResult`, with the reason the other generated As methods carry.
+On 2026-12-22, `withScopedRedirects` moved 5 findings in `internal/requestconfig/requestconfig.go` to its new file hash. Their code, lines, and reasons are unchanged.
 The temp cleanup tests have 6 reviewed findings for test-controlled script runners, executable fixtures, retained coverage files and restoring owner access to isolated module caches. Their records match the current source hashes and line numbers.
 The checker retains every report and rejects new or changed findings.
 The index contains SHA-256 digests of Go `%q` formatting for 8 strings.
@@ -91,7 +92,7 @@ Finding: integer overflow conversion int -> uint8
 
 Bounded retry jitter, not a credential, key, authentication value, or security token. The arithmetic overflow was repaired and verified on ARM64 and AMD64. Cryptographic unpredictability is not a requirement for jitter.
 
-Source SHA-256: `568a3ad6f55cae80a238e5a9819f90666a613b25966335eff089d01092c575e8`
+Source SHA-256: `26cb0ddec2d9565c3396e76e83192133a308830ebc4623c1c81630b0b5192aca`
 Severity: HIGH. Confidence: MEDIUM.
 Finding: Use of weak random number generator (math/rand or math/rand/v2 instead of crypto/rand)
 
@@ -1421,7 +1422,7 @@ Finding: Errors unhandled
 
 Media type classification intentionally ignores parameter parse errors. A valid media type remains usable when parameters fail; invalid types fall through to typed plaintext handling rather than accepting arbitrary structured data.
 
-Source SHA-256: `568a3ad6f55cae80a238e5a9819f90666a613b25966335eff089d01092c575e8`
+Source SHA-256: `26cb0ddec2d9565c3396e76e83192133a308830ebc4623c1c81630b0b5192aca`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1435,7 +1436,7 @@ Finding: Errors unhandled
 
 Response cleanup after read or before retry. Read/request errors are handled separately; cleanup error does not replace the primary request result. Close is still invoked, and raw-response ownership is transferred explicitly elsewhere.
 
-Source SHA-256: `568a3ad6f55cae80a238e5a9819f90666a613b25966335eff089d01092c575e8`
+Source SHA-256: `26cb0ddec2d9565c3396e76e83192133a308830ebc4623c1c81630b0b5192aca`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1449,7 +1450,7 @@ Finding: Errors unhandled
 
 Response cleanup after read or before retry. Read/request errors are handled separately; cleanup error does not replace the primary request result. Close is still invoked, and raw-response ownership is transferred explicitly elsewhere.
 
-Source SHA-256: `568a3ad6f55cae80a238e5a9819f90666a613b25966335eff089d01092c575e8`
+Source SHA-256: `26cb0ddec2d9565c3396e76e83192133a308830ebc4623c1c81630b0b5192aca`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1463,7 +1464,7 @@ Finding: Errors unhandled
 
 Response cleanup after read or before retry. Read/request errors are handled separately; cleanup error does not replace the primary request result. Close is still invoked, and raw-response ownership is transferred explicitly elsewhere.
 
-Source SHA-256: `568a3ad6f55cae80a238e5a9819f90666a613b25966335eff089d01092c575e8`
+Source SHA-256: `26cb0ddec2d9565c3396e76e83192133a308830ebc4623c1c81630b0b5192aca`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 

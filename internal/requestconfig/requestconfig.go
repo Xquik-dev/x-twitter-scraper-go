@@ -345,7 +345,7 @@ func (cfg *RequestConfig) Execute() (err error) {
 		}
 	}
 
-	handler := cfg.HTTPClient.Do
+	handler := withScopedRedirects(cfg.HTTPClient).Do
 	if cfg.CustomHTTPDoer != nil {
 		handler = cfg.CustomHTTPDoer.Do
 	}

@@ -19,6 +19,10 @@
 - Every page with a next page adds `NextStep`, which says how to get that page. A last page leaves it out. This covers the 59 page reads, such as `shared.PaginatedTweets`, `shared.PaginatedUsers`, `shared.CommunityPage` and the 6 analysis answers.
 - `EventDetail` adds `AuthorID`, `AuthorUsername`, `PostID` and `PostURL` on post monitor events, as `Event` does. Its `MonitorType` docs now list `post`.
 
+### Security
+
+- Requests now remove `X-Api-Key`, `Authorization`, `Cookie`, `Proxy-Authorization`, and `Idempotency-Key` when a redirect changes the scheme, host, or port. Those headers stay removed on every later hop, including redirects back to the original origin. The wrapper preserves the default 10-redirect limit and any custom `http.Client.CheckRedirect` policy without mutating the caller's `http.Client`.
+
 ## 0.25.0 (2026-11-24)
 
 [Full changelog from v0.24.0 to v0.25.0](https://github.com/Xquik-dev/x-twitter-scraper-go/compare/v0.24.0...v0.25.0)
