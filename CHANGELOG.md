@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- HTTP 307 and 308 redirects that resend a request body to another scheme, host, or port return an error without sending the redirected request, while same-origin redirects, bodyless redirects, and 301, 302, and 303 redirects continue working as before.
 - Call `HasGap()` on pages from `X.Lists.GetSearch`, `X.Users.GetLists` and `X.Users.GetListMemberships` to read the optional `hasGap` flag. The second result distinguishes an explicit `false` from a missing flag.
 - Read the posts a batch lookup failed to read with `PaginatedTweets.FailedIDs()`. They cost nothing, so retry them. It returns nil when every post was read.
 - `Compose.New` accepts `generate`, `reply`, `quote`, `humanize`, `thread` and `hooks`. Set `Generate` on a `compose` or `refine` request to get drafts. Each draft includes detector scores and a voice check. Read `CreditsCharged` for the cost and `FallbackReason` when generation fails.
