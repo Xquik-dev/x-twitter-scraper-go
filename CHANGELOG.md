@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `option.WithDebugLog` now logs HTTP metadata including method, path, query parameter names, status, and header names, masks unallowlisted header and query values as `***`, and leaves response bodies unread for streaming. `Error.DumpRequest` and `Error.DumpResponse` use the same header value list.
+- Path parameters and raw client methods such as `client.Get` now return an error before sending when a path segment is `.` or `..`.
 - Call `HasGap()` on pages from `X.Lists.GetSearch`, `X.Users.GetLists` and `X.Users.GetListMemberships` to read the optional `hasGap` flag. The second result distinguishes an explicit `false` from a missing flag.
 - Read the posts a batch lookup failed to read with `PaginatedTweets.FailedIDs()`. They cost nothing, so retry them. It returns nil when every post was read.
 - `Compose.New` accepts `generate`, `reply`, `quote`, `humanize`, `thread` and `hooks`. Set `Generate` on a `compose` or `refine` request to get drafts. Each draft includes detector scores and a voice check. Read `CreditsCharged` for the cost and `FallbackReason` when generation fails.
