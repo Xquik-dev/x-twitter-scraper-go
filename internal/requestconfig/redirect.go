@@ -18,6 +18,9 @@ func withScopedRedirects(client *http.Client) *http.Client {
 	scoped := *client
 	scoped.CheckRedirect = func(req *http.Request, via []*http.Request) error {
 		if slices.ContainsFunc(via, func(hop *http.Request) bool { return !sameOrigin(hop.URL, req.URL) }) {
+			if req.Body != nil && req.Body != http.NoBody {
+				return errors.New("cannot resend a request body to another origin after a redirect")
+			}
 			for _, name := range originHeaders {
 				req.Header.Del(name)
 			}
