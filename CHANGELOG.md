@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Webhooks.Replay` replays past deliveries for an active signed HTTPS webhook within a 30-day window. Pass `From`, `To`, `Status` as `exhausted`, `delivered` or `all`, and optional `EventTypes` through `WebhookReplayParams`. It returns `WebhookReplayResponse`.
 - `option.WithDebugLog` now logs HTTP metadata including method, path, query parameter names, status, and header names, masks unallowlisted header and query values as `***`, and leaves response bodies unread for streaming. `Error.DumpRequest` and `Error.DumpResponse` use the same header value list.
 - Path parameters and raw client methods such as `client.Get` now return an error before sending when a path segment is `.` or `..`.
 - HTTP 307 and 308 redirects that resend a request body to another scheme, host, or port return an error without sending the redirected request, while same-origin redirects, bodyless redirects, and 301, 302, and 303 redirects continue working as before.
