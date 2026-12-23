@@ -6,6 +6,7 @@ package xtwitterscraper_test
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"slices"
 	"testing"
@@ -283,6 +284,17 @@ func TestXTweetTranslateFixture(t *testing.T) {
 		res.Translation.Entities.URLs[0].URL != "https://t.co/Xe1nm2pkSX" ||
 		res.Translation.Entities.URLs[0].ExpandedURL != "https://go.nasa.gov/3VcvAQn" ||
 		res.Translation.Entities.URLs[0].DisplayURL != "go.nasa.gov/3VcvAQn" {
+		t.Fatalf("decoded %s", res.RawJSON())
+	}
+}
+
+func TestXTweetTranslateResponseReadsTheMessageOfANullTranslation(t *testing.T) {
+	var res xtwitterscraper.XTweetTranslateResponse
+	body := `{"message":"X returned no translation for this post.","translation":null}`
+	if err := json.Unmarshal([]byte(body), &res); err != nil {
+		t.Fatal(err)
+	}
+	if res.JSON.Translation.Valid() || res.Message != "X returned no translation for this post." {
 		t.Fatalf("decoded %s", res.RawJSON())
 	}
 }
