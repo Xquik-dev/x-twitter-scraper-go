@@ -456,7 +456,7 @@ if err != nil {
 fmt.Println(len(response.Tweets))
 ```
 
-`option.WithDebugLog(nil)` writes request and response content to the default logger.
+`option.WithDebugLog(nil)` writes request and response metadata to the default logger, showing method, path, query parameter names, status, and header names while masking other values as `***` and leaving bodies unread.
 Use it only with safe local data.
 
 See the [full list of request options](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go/option).
