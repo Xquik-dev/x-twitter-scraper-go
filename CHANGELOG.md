@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Webhooks.Replay` replays past deliveries for an active signed HTTPS webhook within a 30-day window. Pass `From`, `To`, `Status` as `exhausted`, `delivered` or `all`, and optional `EventTypes` through `WebhookReplayParams`. It returns `WebhookReplayResponse`.
 - Call `HasGap()` on pages from `X.Lists.GetSearch`, `X.Users.GetLists` and `X.Users.GetListMemberships` to read the optional `hasGap` flag. The second result distinguishes an explicit `false` from a missing flag.
 - Read the posts a batch lookup failed to read with `PaginatedTweets.FailedIDs()`. They cost nothing, so retry them. It returns nil when every post was read.
 - `Compose.New` accepts `generate`, `reply`, `quote`, `humanize`, `thread` and `hooks`. Set `Generate` on a `compose` or `refine` request to get drafts. Each draft includes detector scores and a voice check. Read `CreditsCharged` for the cost and `FallbackReason` when generation fails.
