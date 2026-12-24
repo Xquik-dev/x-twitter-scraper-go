@@ -250,6 +250,8 @@ func TestNewRequestConfigRejectsInvalidInput(t *testing.T) {
 		{"unsupported JSON body", http.MethodPost, "/tweets", map[string]any{"unsupported": make(chan int)}, nil, nil},
 		{"invalid method", "bad\nmethod", "/tweets", nil, nil, nil},
 		{"invalid query URL", http.MethodGet, "/%zz", queryBody{values: url.Values{"limit": {"1"}}}, nil, url.EscapeError("%zz")},
+		{"parent segment", http.MethodGet, "x/tweets/../replies", nil, nil, nil},
+		{"current segment", http.MethodGet, "draws/.", nil, nil, nil},
 		{"option failure", http.MethodGet, "/tweets", nil, RequestOptionFunc(func(*RequestConfig) error { return wantErr }), wantErr},
 	} {
 		t.Run(test.name, func(t *testing.T) {
