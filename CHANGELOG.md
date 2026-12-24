@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added optional `ManualUnlockConfirmed` (`manual_unlock_confirmed`) to `XAccountReauthParams` for `client.X.Accounts.Reauth`, set with `xtwitterscraper.Bool(true)`. Send it on each attempt after resolving a `locked` or `challenge` hold on x.com. Reconnects still observe the 1-hour minimum cooldown (`429` with `retryAfterMs`), suspended accounts are unaffected, and omitting the field keeps existing behavior.
+
 ## 0.26.0 (2026-12-24)
 
 This release adds compose writing and draft generation steps, batch lookup gap helpers, structured error details, and updated HTTP redirect handling alongside the latest X (Twitter) API fields. It requires Go 1.27.5 or later. Keyword monitor `EventTypes` now use `[]KeywordEventType`, listed drafts return `[]DraftDetail`, and custom base URLs starting with `http://xquik.com` or `https://www.xquik.com` must switch to `https://xquik.com/api/v1`.
