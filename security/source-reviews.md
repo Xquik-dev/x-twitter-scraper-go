@@ -88,18 +88,18 @@ Finding: integer overflow conversion int -> uint8
 161: 	return nil
 ```
 
-## G404 in internal/requestconfig/requestconfig.go:319
+## G404 in internal/requestconfig/requestconfig.go:322
 
 Bounded retry jitter, not a credential, key, authentication value, or security token. The arithmetic overflow was repaired and verified on ARM64 and AMD64. Cryptographic unpredictability is not a requirement for jitter.
 
-Source SHA-256: `26cb0ddec2d9565c3396e76e83192133a308830ebc4623c1c81630b0b5192aca`
+Source SHA-256: `97874798d0b19ab39704b93939ee22c6ae8b4b4133a1c65ef0407f3e801dfe20`
 Severity: HIGH. Confidence: MEDIUM.
 Finding: Use of weak random number generator (math/rand or math/rand/v2 instead of crypto/rand)
 
 ```go
-318: 	delay := 500 * time.Millisecond << min(max(retryCount, 0), 4)
-319: 	return delay - time.Duration(rand.Int63n(int64(delay/4)))
-320: }
+321: 	delay := 500 * time.Millisecond << min(max(retryCount, 0), 4)
+322: 	return delay - time.Duration(rand.Int63n(int64(delay/4)))
+323: }
 ```
 
 ## G404 in internal/encoding/json/scanner_upstream_test.go:292
@@ -1292,123 +1292,123 @@ Finding: Errors unhandled
 19: 	}))
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:473
+## G104 in internal/requestconfig/requestconfig_test.go:475
 
 Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
 
-Source SHA-256: `6bc9fbc9ee40fcabf1db6c8e9b380a060ad5c3ca533ca06bf4045bb2ff103959`
+Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-472:
-473: 	cfg.DefaultBaseURL, _ = url.Parse("https://example.com/")
-474: 	wantErr := errors.New("transport failed")
+474:
+475: 	cfg.DefaultBaseURL, _ = url.Parse("https://example.com/")
+476: 	wantErr := errors.New("transport failed")
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:441
+## G104 in internal/requestconfig/requestconfig_test.go:443
 
 Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
 
-Source SHA-256: `6bc9fbc9ee40fcabf1db6c8e9b380a060ad5c3ca533ca06bf4045bb2ff103959`
+Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-440: 	cfg := testConfig(t, http.MethodPost, "/resource", reader, &dst)
-441: 	cfg.BaseURL, _ = url.Parse(server.URL + "/")
-442: 	cfg.MaxRetries = 1
+442: 	cfg := testConfig(t, http.MethodPost, "/resource", reader, &dst)
+443: 	cfg.BaseURL, _ = url.Parse(server.URL + "/")
+444: 	cfg.MaxRetries = 1
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:431
+## G104 in internal/requestconfig/requestconfig_test.go:433
 
 Local test HTTP handler writes fixture output. Client-side response/result assertions cover delivered bytes; this call is not a production sink.
 
-Source SHA-256: `6bc9fbc9ee40fcabf1db6c8e9b380a060ad5c3ca533ca06bf4045bb2ff103959`
+Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-430: 		w.Header().Set("Content-Type", "application/json")
-431: 		_, _ = io.WriteString(w, "{}")
-432: 	}))
+432: 		w.Header().Set("Content-Type", "application/json")
+433: 		_, _ = io.WriteString(w, "{}")
+434: 	}))
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:397
+## G104 in internal/requestconfig/requestconfig_test.go:399
 
 Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
 
-Source SHA-256: `6bc9fbc9ee40fcabf1db6c8e9b380a060ad5c3ca533ca06bf4045bb2ff103959`
+Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-396: 		cfg := testConfig(t, http.MethodGet, "/resource", nil, &dst)
-397: 		cfg.BaseURL, _ = url.Parse("https://example.com/")
-398: 		cfg.MaxRetries = 0
+398: 		cfg := testConfig(t, http.MethodGet, "/resource", nil, &dst)
+399: 		cfg.BaseURL, _ = url.Parse("https://example.com/")
+400: 		cfg.MaxRetries = 0
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:387
+## G104 in internal/requestconfig/requestconfig_test.go:389
 
 Local test HTTP handler writes fixture output. Client-side response/result assertions cover delivered bytes; this call is not a production sink.
 
-Source SHA-256: `6bc9fbc9ee40fcabf1db6c8e9b380a060ad5c3ca533ca06bf4045bb2ff103959`
+Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-386: 			w.WriteHeader(http.StatusBadRequest)
-387: 			_, _ = io.WriteString(w, "{")
-388: 		}, http.MethodGet, nil, nil)
+388: 			w.WriteHeader(http.StatusBadRequest)
+389: 			_, _ = io.WriteString(w, "{")
+390: 		}, http.MethodGet, nil, nil)
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:373
+## G104 in internal/requestconfig/requestconfig_test.go:375
 
 Local test HTTP handler writes fixture output. Client-side response/result assertions cover delivered bytes; this call is not a production sink.
 
-Source SHA-256: `6bc9fbc9ee40fcabf1db6c8e9b380a060ad5c3ca533ca06bf4045bb2ff103959`
+Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-372: 			w.WriteHeader(http.StatusBadRequest)
-373: 			_, _ = io.WriteString(w, `{"message":"bad request"}`)
-374: 		}, http.MethodGet, nil, nil)
+374: 			w.WriteHeader(http.StatusBadRequest)
+375: 			_, _ = io.WriteString(w, `{"message":"bad request"}`)
+376: 		}, http.MethodGet, nil, nil)
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:357
+## G104 in internal/requestconfig/requestconfig_test.go:359
 
 Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
 
-Source SHA-256: `6bc9fbc9ee40fcabf1db6c8e9b380a060ad5c3ca533ca06bf4045bb2ff103959`
+Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-356: 		cfg := testConfig(t, http.MethodGet, "/resource", nil, &responseBody)
-357: 		cfg.BaseURL, _ = url.Parse(server.URL + "/")
-358: 		cfg.MaxRetries = 0
+358: 		cfg := testConfig(t, http.MethodGet, "/resource", nil, &responseBody)
+359: 		cfg.BaseURL, _ = url.Parse(server.URL + "/")
+360: 		cfg.MaxRetries = 0
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:330
+## G104 in internal/requestconfig/requestconfig_test.go:332
 
 Local test HTTP handler writes fixture output. Client-side response/result assertions cover delivered bytes; this call is not a production sink.
 
-Source SHA-256: `6bc9fbc9ee40fcabf1db6c8e9b380a060ad5c3ca533ca06bf4045bb2ff103959`
+Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-329: 				w.Header().Set("Content-Type", test.contentType)
-330: 				_, _ = io.WriteString(w, test.body)
-331: 			}, http.MethodGet, nil, test.dst)
+331: 				w.Header().Set("Content-Type", test.contentType)
+332: 				_, _ = io.WriteString(w, test.body)
+333: 			}, http.MethodGet, nil, test.dst)
 ```
 
 ## G104 in internal/requestconfig/requestconfig_test.go:100
 
 Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
 
-Source SHA-256: `6bc9fbc9ee40fcabf1db6c8e9b380a060ad5c3ca533ca06bf4045bb2ff103959`
+Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1418,60 +1418,60 @@ Finding: Errors unhandled
 101: 	cfg.MaxRetries = 0
 ```
 
-## G104 in internal/requestconfig/requestconfig.go:450
+## G104 in internal/requestconfig/requestconfig.go:453
 
 Media type classification intentionally ignores parameter parse errors. A valid media type remains usable when parameters fail; invalid types fall through to typed plaintext handling rather than accepting arbitrary structured data.
 
-Source SHA-256: `26cb0ddec2d9565c3396e76e83192133a308830ebc4623c1c81630b0b5192aca`
+Source SHA-256: `97874798d0b19ab39704b93939ee22c6ae8b4b4133a1c65ef0407f3e801dfe20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-449: 	contentType := res.Header.Get("content-type")
-450: 	mediaType, _, _ := mime.ParseMediaType(contentType)
-451: 	isJSON := strings.Contains(mediaType, "application/json") || strings.HasSuffix(mediaType, "+json")
+452: 	contentType := res.Header.Get("content-type")
+453: 	mediaType, _, _ := mime.ParseMediaType(contentType)
+454: 	isJSON := strings.Contains(mediaType, "application/json") || strings.HasSuffix(mediaType, "+json")
 ```
 
-## G104 in internal/requestconfig/requestconfig.go:444
+## G104 in internal/requestconfig/requestconfig.go:447
 
 Response cleanup after read or before retry. Read/request errors are handled separately; cleanup error does not replace the primary request result. Close is still invoked, and raw-response ownership is transferred explicitly elsewhere.
 
-Source SHA-256: `26cb0ddec2d9565c3396e76e83192133a308830ebc4623c1c81630b0b5192aca`
+Source SHA-256: `97874798d0b19ab39704b93939ee22c6ae8b4b4133a1c65ef0407f3e801dfe20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-443: 	contents, err := io.ReadAll(res.Body)
-444: 	_ = res.Body.Close()
-445: 	if err != nil {
+446: 	contents, err := io.ReadAll(res.Body)
+447: 	_ = res.Body.Close()
+448: 	if err != nil {
 ```
 
-## G104 in internal/requestconfig/requestconfig.go:419
+## G104 in internal/requestconfig/requestconfig.go:422
 
 Response cleanup after read or before retry. Read/request errors are handled separately; cleanup error does not replace the primary request result. Close is still invoked, and raw-response ownership is transferred explicitly elsewhere.
 
-Source SHA-256: `26cb0ddec2d9565c3396e76e83192133a308830ebc4623c1c81630b0b5192aca`
+Source SHA-256: `97874798d0b19ab39704b93939ee22c6ae8b4b4133a1c65ef0407f3e801dfe20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-418: 		contents, err := io.ReadAll(res.Body)
-419: 		_ = res.Body.Close()
-420: 		if err != nil {
+421: 		contents, err := io.ReadAll(res.Body)
+422: 		_ = res.Body.Close()
+423: 		if err != nil {
 ```
 
-## G104 in internal/requestconfig/requestconfig.go:396
+## G104 in internal/requestconfig/requestconfig.go:399
 
 Response cleanup after read or before retry. Read/request errors are handled separately; cleanup error does not replace the primary request result. Close is still invoked, and raw-response ownership is transferred explicitly elsewhere.
 
-Source SHA-256: `26cb0ddec2d9565c3396e76e83192133a308830ebc4623c1c81630b0b5192aca`
+Source SHA-256: `97874798d0b19ab39704b93939ee22c6ae8b4b4133a1c65ef0407f3e801dfe20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-395: 		if res != nil && res.Body != nil {
-396: 			_ = res.Body.Close()
-397: 		}
+398: 		if res != nil && res.Body != nil {
+399: 			_ = res.Body.Close()
+400: 		}
 ```
 
 ## G104 in internal/requestconfig/helpers_test.go:229

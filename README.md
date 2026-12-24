@@ -33,7 +33,7 @@ The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 
 The SDK requires Go 1.27.5 or later.
 
 ```sh
-go get 'github.com/Xquik-dev/x-twitter-scraper-go@v0.25.0'
+go get 'github.com/Xquik-dev/x-twitter-scraper-go@v0.26.0'
 ```
 
 ## Scrape tweets with the Golang X (Twitter) API
@@ -297,7 +297,7 @@ Go checks every module download against the public checksum database.
 Run this command to see the commit behind a release.
 
 ```sh
-go mod download -json github.com/Xquik-dev/x-twitter-scraper-go@v0.25.0
+go mod download -json github.com/Xquik-dev/x-twitter-scraper-go@v0.26.0
 ```
 
 `Origin.Hash` names the tagged commit.
@@ -456,7 +456,7 @@ if err != nil {
 fmt.Println(len(response.Tweets))
 ```
 
-`option.WithDebugLog(nil)` writes request and response content to the default logger.
+`option.WithDebugLog(nil)` writes request and response metadata to the default logger, showing method, path, query parameter names, status, and header names while masking other values as `***` and leaving bodies unread.
 Use it only with safe local data.
 
 See the [full list of request options](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go/option).

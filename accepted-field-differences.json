@@ -142,6 +142,7 @@
       "PATCH /api/v1/webhooks/{id} response enum eventTypes[]",
       "POST /api/v1/webhooks request enum eventTypes[]",
       "POST /api/v1/webhooks response enum eventTypes[]",
+      "POST /api/v1/webhooks/{id}/replay request enum eventTypes[]",
       "POST /api/v1/webhooks/{id}/resume response enum webhook.eventTypes[]"
     ]
   },

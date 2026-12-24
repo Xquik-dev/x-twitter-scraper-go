@@ -174,6 +174,9 @@ func NewRequestConfig(ctx context.Context, method string, u string, body any, ds
 	if err != nil {
 		return nil, err
 	}
+	if err := checkPathSegments(req.URL); err != nil {
+		return nil, err
+	}
 	if reader != nil {
 		req.Header.Set("Content-Type", contentType)
 	}

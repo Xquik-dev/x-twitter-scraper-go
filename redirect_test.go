@@ -105,6 +105,46 @@ func TestRedirectsKeepOriginHeadersOnTheOriginalOrigin(t *testing.T) {
 	}
 }
 
+func TestRedirectsKeepTheBodyOnTheOrigin(t *testing.T) {
+	for _, status := range []int{http.StatusTemporaryRedirect, http.StatusPermanentRedirect} {
+		t.Run(strconv.Itoa(status), func(t *testing.T) {
+			var hops []redirectHop
+			target := redirectServer(t, &hops, status, nil)
+			origin := redirectServer(t, &hops, status, map[string]string{
+				"/start": "/next",
+				"/next":  target.URL + "/content",
+			})
+
+			client := xtwitterscraper.NewClient(redirectOptions(origin.URL)...)
+			if err := client.Post(context.Background(), "/start", map[string]any{"text": "hello"}, nil); err == nil {
+				t.Fatal("the redirect to another origin raised no error")
+			}
+			checkRedirectHops(t, hops, []string{"/start", "/next"}, 2)
+		})
+	}
+}
+
+func TestRedirectPolicyCanReturnTheRedirectOfARequestWithABody(t *testing.T) {
+	var hops []redirectHop
+	target := redirectServer(t, &hops, http.StatusTemporaryRedirect, nil)
+	origin := redirectServer(t, &hops, http.StatusTemporaryRedirect, map[string]string{
+		"/start": target.URL + "/content",
+	})
+	client := xtwitterscraper.NewClient(append(redirectOptions(origin.URL), option.WithHTTPClient(&http.Client{
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}))...)
+
+	var response *http.Response
+	err := client.Post(context.Background(), "/start", map[string]any{"text": "hello"}, nil, option.WithResponseInto(&response))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response.StatusCode != http.StatusTemporaryRedirect {
+		t.Fatalf("status = %d", response.StatusCode)
+	}
+	checkRedirectHops(t, hops, []string{"/start"}, 1)
+}
+
 func TestRedirectsKeepOriginHeadersForEveryHTTPClient(t *testing.T) {
 	policyCalls := 0
 	clients := map[string][]option.RequestOption{

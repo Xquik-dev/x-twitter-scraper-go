@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.26.0 (2026-12-24)
 
+This release adds compose writing and draft generation steps, batch lookup gap helpers, structured error details, and updated HTTP redirect handling alongside the latest X (Twitter) API fields. It requires Go 1.27.5 or later. Keyword monitor `EventTypes` now use `[]KeywordEventType`, listed drafts return `[]DraftDetail`, and custom base URLs starting with `http://xquik.com` or `https://www.xquik.com` must switch to `https://xquik.com/api/v1`.
+
+- Clients configured with a custom base URL starting with `http://xquik.com` or `https://www.xquik.com` must use `https://xquik.com/api/v1`. Requests sent to those addresses return an error with HTTP status 401. The default base URL is not affected.
+- When following a redirect to another scheme, host, or port, the client sends the redirected request without the headers tied to the configured address, while same-address redirects work as before. The default 10-redirect limit and any custom `http.Client.CheckRedirect` policy still apply.
+- `Webhooks.Replay` replays past deliveries for an active signed HTTPS webhook within a 30-day window. Pass `From`, `To`, `Status` as `exhausted`, `delivered` or `all`, and optional `EventTypes` through `WebhookReplayParams`. It returns `WebhookReplayResponse`.
+- `option.WithDebugLog` now logs HTTP metadata including method, path, query parameter names, status, and header names, masks unallowlisted header and query values as `***`, and leaves response bodies unread for streaming. `Error.DumpRequest` and `Error.DumpResponse` use the same header value list.
+- Path parameters and raw client methods such as `client.Get` now return an error before sending when a path segment is `.` or `..`.
+- HTTP 307 and 308 redirects that resend a request body to another scheme, host, or port return an error without sending the redirected request, while same-origin redirects, bodyless redirects, and 301, 302, and 303 redirects continue working as before.
 - Call `HasGap()` on pages from `X.Lists.GetSearch`, `X.Users.GetLists` and `X.Users.GetListMemberships` to read the optional `hasGap` flag. The second result distinguishes an explicit `false` from a missing flag.
 - Read the posts a batch lookup failed to read with `PaginatedTweets.FailedIDs()`. They cost nothing, so retry them. It returns nil when every post was read.
 - `Compose.New` accepts `generate`, `reply`, `quote`, `humanize`, `thread` and `hooks`. Set `Generate` on a `compose` or `refine` request to get drafts. Each draft includes detector scores and a voice check. Read `CreditsCharged` for the cost and `FallbackReason` when generation fails.
@@ -18,10 +26,6 @@
 - `UserProfile` adds `WorkExperience`, listing public work history entries shown on an X profile with role details, dates, `CompanyImage`, and `CompanyUser`.
 - Every page with a next page adds `NextStep`, which says how to get that page. A last page leaves it out. This covers the 59 page reads, such as `shared.PaginatedTweets`, `shared.PaginatedUsers`, `shared.CommunityPage` and the 6 analysis answers.
 - `EventDetail` adds `AuthorID`, `AuthorUsername`, `PostID` and `PostURL` on post monitor events, as `Event` does. Its `MonitorType` docs now list `post`.
-
-### Security
-
-- Requests now remove `X-Api-Key`, `Authorization`, `Cookie`, `Proxy-Authorization`, and `Idempotency-Key` when a redirect changes the scheme, host, or port. Those headers stay removed on every later hop, including redirects back to the original origin. The wrapper preserves the default 10-redirect limit and any custom `http.Client.CheckRedirect` policy without mutating the caller's `http.Client`.
 
 ## 0.25.0 (2026-11-24)
 
