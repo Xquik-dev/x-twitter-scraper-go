@@ -18,6 +18,7 @@
 - `UserProfile` adds `WorkExperience`, listing public work history entries shown on an X profile with role details, dates, `CompanyImage`, and `CompanyUser`.
 - Every page with a next page adds `NextStep`, which says how to get that page. A last page leaves it out. This covers the 59 page reads, such as `shared.PaginatedTweets`, `shared.PaginatedUsers`, `shared.CommunityPage` and the 6 analysis answers.
 - `EventDetail` adds `AuthorID`, `AuthorUsername`, `PostID` and `PostURL` on post monitor events, as `Event` does. Its `MonitorType` docs now list `post`.
+- `client.X.Tweets.Translate` now returns a null `Translation` when X has no translation or the post is already in that language. The new `Message` says which, and both cost nothing. Existing code still compiles, with `Translation` empty and `res.JSON.Translation.Valid()` false.
 
 ### Security
 
