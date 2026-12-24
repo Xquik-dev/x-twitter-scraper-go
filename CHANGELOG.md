@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `client.X.Tweets.Translate` now returns a null `Translation` when X has no translation or the post is already in that language. The new `Message` says which, and both cost nothing. Existing code still compiles, with `Translation` empty and `res.JSON.Translation.Valid()` false.
+
 ## 0.26.0 (2026-12-24)
 
 This release adds compose writing and draft generation steps, batch lookup gap helpers, structured error details, and updated HTTP redirect handling alongside the latest X (Twitter) API fields. It requires Go 1.27.5 or later. Keyword monitor `EventTypes` now use `[]KeywordEventType`, listed drafts return `[]DraftDetail`, and custom base URLs starting with `http://xquik.com` or `https://www.xquik.com` must switch to `https://xquik.com/api/v1`.
