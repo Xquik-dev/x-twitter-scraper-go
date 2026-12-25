@@ -3606,13 +3606,15 @@ func (r *XTweetResolveLinksResponseLink) UnmarshalJSON(data []byte) error {
 }
 
 type XTweetTranslateResponse struct {
-	// Holds X's translation of 1 tweet into the requested language. `entities` holds
-	// the links, mentions, and tags with their offsets in the translated text, and is
-	// empty when the text has none.
+	// Null when X has no translation for the post or it is already in the requested
+	// language.
 	Translation XTweetTranslateResponseTranslation `json:"translation" api:"required"`
+	// Explains why this post returned a null translation.
+	Message string `json:"message"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Translation respjson.Field
+		Message     respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`

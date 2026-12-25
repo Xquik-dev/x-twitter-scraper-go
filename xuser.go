@@ -3389,7 +3389,7 @@ func (r *XUserGetLiveResponseBroadcastPeriscopeUser) UnmarshalJSON(data []byte) 
 }
 
 type XUserTranslateBioResponse struct {
-	// Null when the profile has no bio.
+	// Null when the profile has no bio or X has no translation for it.
 	Translation XUserTranslateBioResponseTranslation `json:"translation" api:"required"`
 	// Says why translation is null.
 	Message string `json:"message"`
