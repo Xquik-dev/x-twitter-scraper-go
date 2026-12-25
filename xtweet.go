@@ -2191,8 +2191,11 @@ type XTweetNewResponse struct {
 	// "update_profile", "update_avatar", "update_banner", "create_community",
 	// "delete_community", "join_community", "leave_community".
 	Action XTweetNewResponseAction `json:"action" api:"required"`
-	// plannedCredits is the approved maximum. chargedCredits comes from the settled
-	// credit ledger. Pending or failed writes are not charged.
+	// plannedCredits is the approved maximum for the write alone. chargedCredits comes
+	// from the settled credit ledger for the write alone and excludes X sign-ins, even
+	// when the write succeeds. A pending or failed write costs nothing, while a
+	// successful X sign-in before it stays charged in signInCredits. Xquik refunds any
+	// failed sign-in and omits signInCredits when no sign-in fee remains charged.
 	Billing        XTweetNewResponseBilling `json:"billing" api:"required"`
 	Charged        bool                     `json:"charged" api:"required"`
 	ChargedCredits string                   `json:"chargedCredits" api:"required"`
@@ -2358,20 +2361,28 @@ const (
 	XTweetNewResponseActionLeaveCommunity  XTweetNewResponseAction = "leave_community"
 )
 
-// plannedCredits is the approved maximum. chargedCredits comes from the settled
-// credit ledger. Pending or failed writes are not charged.
+// plannedCredits is the approved maximum for the write alone. chargedCredits comes
+// from the settled credit ledger for the write alone and excludes X sign-ins, even
+// when the write succeeds. A pending or failed write costs nothing, while a
+// successful X sign-in before it stays charged in signInCredits. Xquik refunds any
+// failed sign-in and omits signInCredits when no sign-in fee remains charged.
 type XTweetNewResponseBilling struct {
 	Charged        bool   `json:"charged" api:"required"`
 	ChargedCredits string `json:"chargedCredits" api:"required"`
 	PlannedCredits string `json:"plannedCredits" api:"required"`
 	// Any of "not_charged", "pending", "charged", "charge_failed", "refunded".
 	Status string `json:"status" api:"required"`
+	// Credits charged for successful X sign-ins before the write, 10 for 1 sign-in or
+	// 20 for 2. Present only while a sign-in fee stays charged, and omitted if no
+	// sign-in was charged or the fee was refunded.
+	SignInCredits string `json:"signInCredits"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Charged        respjson.Field
 		ChargedCredits respjson.Field
 		PlannedCredits respjson.Field
 		Status         respjson.Field
+		SignInCredits  respjson.Field
 		ExtraFields    map[string]respjson.Field
 		raw            string
 	} `json:"-"`
@@ -2516,8 +2527,11 @@ type XTweetDeleteResponse struct {
 	// "update_profile", "update_avatar", "update_banner", "create_community",
 	// "delete_community", "join_community", "leave_community".
 	Action XTweetDeleteResponseAction `json:"action" api:"required"`
-	// plannedCredits is the approved maximum. chargedCredits comes from the settled
-	// credit ledger. Pending or failed writes are not charged.
+	// plannedCredits is the approved maximum for the write alone. chargedCredits comes
+	// from the settled credit ledger for the write alone and excludes X sign-ins, even
+	// when the write succeeds. A pending or failed write costs nothing, while a
+	// successful X sign-in before it stays charged in signInCredits. Xquik refunds any
+	// failed sign-in and omits signInCredits when no sign-in fee remains charged.
 	Billing        XTweetDeleteResponseBilling `json:"billing" api:"required"`
 	Charged        bool                        `json:"charged" api:"required"`
 	ChargedCredits string                      `json:"chargedCredits" api:"required"`
@@ -2683,20 +2697,28 @@ const (
 	XTweetDeleteResponseActionLeaveCommunity  XTweetDeleteResponseAction = "leave_community"
 )
 
-// plannedCredits is the approved maximum. chargedCredits comes from the settled
-// credit ledger. Pending or failed writes are not charged.
+// plannedCredits is the approved maximum for the write alone. chargedCredits comes
+// from the settled credit ledger for the write alone and excludes X sign-ins, even
+// when the write succeeds. A pending or failed write costs nothing, while a
+// successful X sign-in before it stays charged in signInCredits. Xquik refunds any
+// failed sign-in and omits signInCredits when no sign-in fee remains charged.
 type XTweetDeleteResponseBilling struct {
 	Charged        bool   `json:"charged" api:"required"`
 	ChargedCredits string `json:"chargedCredits" api:"required"`
 	PlannedCredits string `json:"plannedCredits" api:"required"`
 	// Any of "not_charged", "pending", "charged", "charge_failed", "refunded".
 	Status string `json:"status" api:"required"`
+	// Credits charged for successful X sign-ins before the write, 10 for 1 sign-in or
+	// 20 for 2. Present only while a sign-in fee stays charged, and omitted if no
+	// sign-in was charged or the fee was refunded.
+	SignInCredits string `json:"signInCredits"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Charged        respjson.Field
 		ChargedCredits respjson.Field
 		PlannedCredits respjson.Field
 		Status         respjson.Field
+		SignInCredits  respjson.Field
 		ExtraFields    map[string]respjson.Field
 		raw            string
 	} `json:"-"`
