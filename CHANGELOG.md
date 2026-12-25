@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `client.X.Tweets.Translate` now returns a null `Translation` when X has no translation or the post is already in that language. The new `Message` says which, and both cost nothing. Existing code still compiles, with `Translation` empty and `res.JSON.Translation.Valid()` false.
+- Added optional `ManualUnlockConfirmed` (`manual_unlock_confirmed`) to `XAccountReauthParams` for `client.X.Accounts.Reauth`, set with `xtwitterscraper.Bool(true)`. Send it on each attempt after resolving a `locked` or `challenge` hold on x.com. Reconnects still observe the 1-hour minimum cooldown (`429` with `retryAfterMs`), suspended accounts are unaffected, and omitting the field keeps existing behavior.
 
 ## 0.26.0 (2026-12-24)
 

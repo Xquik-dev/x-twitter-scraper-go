@@ -139,14 +139,15 @@ func TestAccountNewSendsTheConnectionAttemptID(t *testing.T) {
 func TestAccountReauthReturnsTheAccount(t *testing.T) {
 	client, request := fixtureClient(t, "reauthXAccount.json")
 	res, err := client.X.Accounts.Reauth(context.Background(), "42", xtwitterscraper.XAccountReauthParams{
-		ConnectionAttemptID: xtwitterscraper.String("xatt_0123456789abcdef0123456789abcdef"),
-		Password:            "<ACCOUNT_PASSWORD>",
+		ConnectionAttemptID:   xtwitterscraper.String("xatt_0123456789abcdef0123456789abcdef"),
+		ManualUnlockConfirmed: xtwitterscraper.Bool(true),
+		Password:              "<ACCOUNT_PASSWORD>",
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	request.expect(t, http.MethodPost, "/api/v1/x/accounts/42/reauth", "")
-	request.expectBody(t, `{"connection_attempt_id":"xatt_0123456789abcdef0123456789abcdef","password":"<ACCOUNT_PASSWORD>"}`)
+	request.expectBody(t, `{"connection_attempt_id":"xatt_0123456789abcdef0123456789abcdef","manual_unlock_confirmed":true,"password":"<ACCOUNT_PASSWORD>"}`)
 	account := res.AsXAccountReauthResponseSanitizedXAccount()
 	if res.Status != "active" || account.ID != "42" || account.Health != "healthy" || account.XUsername != "your_x_username" {
 		t.Fatalf("decoded %s", res.RawJSON())
@@ -154,11 +155,12 @@ func TestAccountReauthReturnsTheAccount(t *testing.T) {
 }
 
 func TestAccountReauthReturnsAPendingAttempt(t *testing.T) {
-	client, _ := fixtureClient(t, "reauthXAccountPending.json")
+	client, request := fixtureClient(t, "reauthXAccountPending.json")
 	res, err := client.X.Accounts.Reauth(context.Background(), "42", xtwitterscraper.XAccountReauthParams{Password: "<ACCOUNT_PASSWORD>"})
 	if err != nil {
 		t.Fatal(err)
 	}
+	request.expectBody(t, `{"password":"<ACCOUNT_PASSWORD>"}`)
 	pending := res.AsXAccountReauthResponseXAccountConnectionAttemptPending()
 	if res.Status != "pending" || pending.ID != "xatt_0123456789abcdef0123456789abcdef" || pending.PollAfterMs != 3000 {
 		t.Fatalf("decoded %s", res.RawJSON())
