@@ -389,6 +389,8 @@ type CommunityCreatorUnion struct {
 	// This field is from variant [UserProfile].
 	Email string `json:"email"`
 	// This field is from variant [UserProfile].
+	FailedFields []string `json:"failedFields"`
+	// This field is from variant [UserProfile].
 	FastFollowersCount int64 `json:"fastFollowersCount"`
 	// This field is from variant [UserProfile].
 	GeoEnabled bool `json:"geoEnabled"`
@@ -479,6 +481,7 @@ type CommunityCreatorUnion struct {
 		DefaultProfile                  respjson.Field
 		DefaultProfileImage             respjson.Field
 		Email                           respjson.Field
+		FailedFields                    respjson.Field
 		FastFollowersCount              respjson.Field
 		GeoEnabled                      respjson.Field
 		HasExtendedProfile              respjson.Field
@@ -672,6 +675,8 @@ type CommunityMembersFacepileUnion struct {
 	// This field is from variant [UserProfile].
 	Email string `json:"email"`
 	// This field is from variant [UserProfile].
+	FailedFields []string `json:"failedFields"`
+	// This field is from variant [UserProfile].
 	FastFollowersCount int64 `json:"fastFollowersCount"`
 	// This field is from variant [UserProfile].
 	GeoEnabled bool `json:"geoEnabled"`
@@ -761,6 +766,7 @@ type CommunityMembersFacepileUnion struct {
 		DefaultProfile                  respjson.Field
 		DefaultProfileImage             respjson.Field
 		Email                           respjson.Field
+		FailedFields                    respjson.Field
 		FastFollowersCount              respjson.Field
 		GeoEnabled                      respjson.Field
 		HasExtendedProfile              respjson.Field
@@ -1048,7 +1054,22 @@ type EmbeddedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetEntities       `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent `json:"exclusiveContent"`
-	Geo              SearchTweetGeo              `json:"geo"`
+	// Present only when Xquik could not return one or more fields on the author or
+	// an embedded post that X has for that account, naming paths such as
+	// author.followers or quoted_tweet.author.createdAt. Omitted on complete rows,
+	// and never lists fields the account does not have or that X withholds.
+	// Optional author fields such as description, location, or pinnedTweetIds may
+	// also be missing without appearing here. A row with failedFields costs 0
+	// credits only when its lookup was sent and failed, or received no answer from
+	// X in time. If the page ran out of time before the lookup finished, or Xquik
+	// was too busy to send the lookup, the row still lists failedFields and is
+	// charged as usual. On a charged row, failedFields means only part of the
+	// profile was returned, and the row costs the same as a basic row. A smaller
+	// page size, a longer page budget, or fewer requests at the same time makes
+	// either case less likely. Every returned row still counts toward page size and
+	// limit.
+	FailedFields []string       `json:"failedFields"`
+	Geo          SearchTweetGeo `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
 	GrokTranslatedPost  map[string]any          `json:"grokTranslatedPost"`
@@ -1148,6 +1169,7 @@ type EmbeddedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -2228,6 +2250,7 @@ type EmbeddedTweetQuotedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetQuotedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent      `json:"exclusiveContent"`
+	FailedFields     []string                         `json:"failedFields"`
 	Geo              SearchTweetGeo                   `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -2328,6 +2351,7 @@ type EmbeddedTweetQuotedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -3416,6 +3440,7 @@ type EmbeddedTweetQuotedTweetQuotedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetQuotedTweetQuotedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                 `json:"exclusiveContent"`
+	FailedFields     []string                                    `json:"failedFields"`
 	Geo              SearchTweetGeo                              `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -3516,6 +3541,7 @@ type EmbeddedTweetQuotedTweetQuotedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -4636,6 +4662,7 @@ type EmbeddedTweetQuotedTweetQuotedTweetQuotedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetQuotedTweetQuotedTweetQuotedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                            `json:"exclusiveContent"`
+	FailedFields     []string                                               `json:"failedFields"`
 	Geo              SearchTweetGeo                                         `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -4732,6 +4759,7 @@ type EmbeddedTweetQuotedTweetQuotedTweetQuotedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -6152,6 +6180,7 @@ type EmbeddedTweetQuotedTweetQuotedTweetRetweetedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetQuotedTweetQuotedTweetRetweetedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                               `json:"exclusiveContent"`
+	FailedFields     []string                                                  `json:"failedFields"`
 	Geo              SearchTweetGeo                                            `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -6248,6 +6277,7 @@ type EmbeddedTweetQuotedTweetQuotedTweetRetweetedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -7878,6 +7908,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetQuotedTweetRetweetedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                    `json:"exclusiveContent"`
+	FailedFields     []string                                       `json:"failedFields"`
 	Geo              SearchTweetGeo                                 `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -7978,6 +8009,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -9116,6 +9148,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweetQuotedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetQuotedTweetRetweetedTweetQuotedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                               `json:"exclusiveContent"`
+	FailedFields     []string                                                  `json:"failedFields"`
 	Geo              SearchTweetGeo                                            `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -9212,6 +9245,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweetQuotedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -10638,6 +10672,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweetRetweetedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetQuotedTweetRetweetedTweetRetweetedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                                  `json:"exclusiveContent"`
+	FailedFields     []string                                                     `json:"failedFields"`
 	Geo              SearchTweetGeo                                               `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -10734,6 +10769,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweetRetweetedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -12568,6 +12604,7 @@ type EmbeddedTweetRetweetedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetRetweetedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent         `json:"exclusiveContent"`
+	FailedFields     []string                            `json:"failedFields"`
 	Geo              SearchTweetGeo                      `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -12668,6 +12705,7 @@ type EmbeddedTweetRetweetedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -13760,6 +13798,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetRetweetedTweetQuotedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                    `json:"exclusiveContent"`
+	FailedFields     []string                                       `json:"failedFields"`
 	Geo              SearchTweetGeo                                 `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -13860,6 +13899,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -14998,6 +15038,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweetQuotedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetRetweetedTweetQuotedTweetQuotedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                               `json:"exclusiveContent"`
+	FailedFields     []string                                                  `json:"failedFields"`
 	Geo              SearchTweetGeo                                            `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -15094,6 +15135,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweetQuotedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -16520,6 +16562,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweetRetweetedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetRetweetedTweetQuotedTweetRetweetedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                                  `json:"exclusiveContent"`
+	FailedFields     []string                                                     `json:"failedFields"`
 	Geo              SearchTweetGeo                                               `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -16616,6 +16659,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweetRetweetedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -18252,6 +18296,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetRetweetedTweetRetweetedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                       `json:"exclusiveContent"`
+	FailedFields     []string                                          `json:"failedFields"`
 	Geo              SearchTweetGeo                                    `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -18352,6 +18397,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -19498,6 +19544,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetQuotedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetRetweetedTweetRetweetedTweetQuotedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                                  `json:"exclusiveContent"`
+	FailedFields     []string                                                     `json:"failedFields"`
 	Geo              SearchTweetGeo                                               `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -19594,6 +19641,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetQuotedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -21024,6 +21072,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetRetweetedTweet struct {
 	// Lists hashtags, symbols, links, and mentions from tweet text.
 	Entities         EmbeddedTweetRetweetedTweetRetweetedTweetRetweetedTweetEntities `json:"entities"`
 	ExclusiveContent SearchTweetExclusiveContent                                     `json:"exclusiveContent"`
+	FailedFields     []string                                                        `json:"failedFields"`
 	Geo              SearchTweetGeo                                                  `json:"geo"`
 	// Public metadata whose fields are defined by X.
 	GrokShareAttachment map[string]any          `json:"grokShareAttachment"`
@@ -21120,6 +21169,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetRetweetedTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -23410,6 +23460,21 @@ type SearchTweet struct {
 	// Non-subscribers get the preview text & the subscribe link. Omitted on public
 	// posts.
 	ExclusiveContent SearchTweetExclusiveContent `json:"exclusiveContent"`
+	// Present only when Xquik could not return one or more fields on the author or
+	// an embedded post that X has for that account, naming paths such as
+	// author.followers or quoted_tweet.author.createdAt. Omitted on complete rows,
+	// and never lists fields the account does not have or that X withholds.
+	// Optional author fields such as description, location, or pinnedTweetIds may
+	// also be missing without appearing here. A row with failedFields costs 0
+	// credits only when its lookup was sent and failed, or received no answer from
+	// X in time. If the page ran out of time before the lookup finished, or Xquik
+	// was too busy to send the lookup, the row still lists failedFields and is
+	// charged as usual. On a charged row, failedFields means only part of the
+	// profile was returned, and the row costs the same as a basic row. A smaller
+	// page size, a longer page budget, or fewer requests at the same time makes
+	// either case less likely. Every returned row still counts toward page size and
+	// limit.
+	FailedFields []string `json:"failedFields"`
 	// Author-published point, with latitude before longitude.
 	Geo SearchTweetGeo `json:"geo"`
 	// Public metadata whose fields are defined by X.
@@ -23532,6 +23597,7 @@ type SearchTweet struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -25694,6 +25760,21 @@ type UserProfile struct {
 	// First email the account publishes on its profile, lowercased. Omitted when it
 	// publishes none.
 	Email string `json:"email"`
+	// Present only when Xquik could not return one or more fields that X has for
+	// this account, naming those fields such as createdAt, followers, following,
+	// mediaCount, statusesCount, or accountBasedIn on followers and following pages
+	// with enrichProfiles=true. Omitted on complete rows, and never lists fields
+	// the account does not have or that X withholds. Optional fields such as
+	// description, location, or pinnedTweetIds may also be missing without
+	// appearing here. A row with failedFields costs 0 credits only when its lookup
+	// was sent and failed, or received no answer from X in time. If the page ran
+	// out of time before the lookup finished, or Xquik was too busy to send the
+	// lookup, the row still lists failedFields and is charged as usual. On a
+	// charged row, failedFields means only part of the profile was returned, and
+	// the row costs the same as a basic row. A smaller page size, a longer page
+	// budget, or fewer requests at the same time makes either case less likely.
+	// Every returned row still counts toward page size and limit.
+	FailedFields []string `json:"failedFields"`
 	// Followers X counts as fast followers.
 	FastFollowersCount int64 `json:"fastFollowersCount"`
 	FavouritesCount    int64 `json:"favouritesCount"`
@@ -25805,6 +25886,7 @@ type UserProfile struct {
 		DefaultProfileImage             respjson.Field
 		Description                     respjson.Field
 		Email                           respjson.Field
+		FailedFields                    respjson.Field
 		FastFollowersCount              respjson.Field
 		FavouritesCount                 respjson.Field
 		Followers                       respjson.Field
