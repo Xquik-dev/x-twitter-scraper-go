@@ -935,7 +935,8 @@ type XCommunityGetInfoResponseCommunityCreator struct {
 	Description         string `json:"description"`
 	// First email the account publishes on its profile, lowercased. Omitted when it
 	// publishes none.
-	Email string `json:"email"`
+	Email        string   `json:"email"`
+	FailedFields []string `json:"failedFields"`
 	// Followers X counts as fast followers.
 	FastFollowersCount int64 `json:"fastFollowersCount"`
 	FavouritesCount    int64 `json:"favouritesCount"`
@@ -1050,6 +1051,7 @@ type XCommunityGetInfoResponseCommunityCreator struct {
 		DefaultProfileImage             respjson.Field
 		Description                     respjson.Field
 		Email                           respjson.Field
+		FailedFields                    respjson.Field
 		FastFollowersCount              respjson.Field
 		FavouritesCount                 respjson.Field
 		Followers                       respjson.Field
