@@ -23215,6 +23215,13 @@ type PaginatedTweets struct {
 	HasNextPage bool          `json:"has_next_page" api:"required"`
 	NextCursor  string        `json:"next_cursor" api:"required"`
 	Tweets      []SearchTweet `json:"tweets" api:"required"`
+	// Present as false only on cursor pages when X search was busy and the page ended
+	// early. Returned posts are complete to that point, and older matches may follow.
+	// Follow the included next_cursor to continue without duplicate posts or charges.
+	// Omitted otherwise.
+	//
+	// Any of false.
+	Complete bool `json:"complete"`
 	// Present on a last page that X cut short. "stalled" means X returned no new
 	// results 2 times in a row, so the list may hold more.
 	//
@@ -23253,6 +23260,7 @@ type PaginatedTweets struct {
 		HasNextPage    respjson.Field
 		NextCursor     respjson.Field
 		Tweets         respjson.Field
+		Complete       respjson.Field
 		EndReason      respjson.Field
 		FilteredCount  respjson.Field
 		HiddenTimeline respjson.Field
