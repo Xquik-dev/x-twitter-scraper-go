@@ -3041,6 +3041,11 @@ type XTweetSearchResponseUnion struct {
 	// This field is from variant [shared.PaginatedTweets],
 	// [XTweetSearchResponseTweetSearchCoverageResponse].
 	FilteredCount int64 `json:"filtered_count"`
+	// This field is from variant [shared.PaginatedTweets]. Present as false only on
+	// cursor pages when X search was busy and the page ended early. Returned posts are
+	// complete to that point, and older matches may follow. Follow the included
+	// next_cursor to continue without duplicate posts or charges. Omitted otherwise.
+	Complete bool `json:"complete"`
 	// This field is from variant [XTweetSearchResponseTweetSearchCoverageResponse].
 	Diagnostic XTweetSearchResponseTweetSearchCoverageResponseDiagnostic `json:"diagnostic"`
 	// This field is from variant [shared.PaginatedTweets],
@@ -3075,6 +3080,7 @@ type XTweetSearchResponseUnion struct {
 		NextCursor     respjson.Field
 		Tweets         respjson.Field
 		FilteredCount  respjson.Field
+		Complete       respjson.Field
 		Diagnostic     respjson.Field
 		EndReason      respjson.Field
 		HiddenTimeline respjson.Field
