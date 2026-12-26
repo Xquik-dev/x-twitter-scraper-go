@@ -50,3 +50,22 @@ func TestACommunityNamesTheFieldsItsPeopleLack(t *testing.T) {
 		}
 	}
 }
+
+func TestAnArticleNamesTheFieldsItLacks(t *testing.T) {
+	for body, want := range map[string][]string{
+		`{"article":{"failedFields":["author.createdAt","author.mediaCount"]}}`: {"author.createdAt", "author.mediaCount"},
+		`{"article":{"failedFields":[]}}`:                                       {},
+		`{"article":{}}`:                                                        nil,
+	} {
+		var result xtwitterscraper.XGetArticleResponse
+		if err := json.Unmarshal([]byte(body), &result); err != nil {
+			t.Fatal(err)
+		}
+		if got := result.Article.FailedFields; !slices.Equal(got, want) {
+			t.Errorf("article.failedFields = %v, want %v", got, want)
+		}
+		if got := result.Article.JSON.FailedFields.Valid(); got != (want != nil) {
+			t.Errorf("article.failedFields present = %t for %s", got, body)
+		}
+	}
+}
