@@ -1800,11 +1800,13 @@ type XUserGetInsightsResponse struct {
 	// of its own.
 	Insights XUserGetInsightsResponseInsights `json:"insights" api:"required"`
 	// Says why the report has counts only.
-	Message string `json:"message"`
+	Message string             `json:"message"`
+	User    shared.UserProfile `json:"user"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Insights    respjson.Field
 		Message     respjson.Field
+		User        respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
