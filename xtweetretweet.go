@@ -18,6 +18,7 @@ import (
 	"github.com/Xquik-dev/x-twitter-scraper-go/option"
 	"github.com/Xquik-dev/x-twitter-scraper-go/packages/param"
 	"github.com/Xquik-dev/x-twitter-scraper-go/packages/respjson"
+	"github.com/Xquik-dev/x-twitter-scraper-go/shared"
 	"github.com/Xquik-dev/x-twitter-scraper-go/shared/constant"
 )
 
@@ -365,12 +366,26 @@ type XTweetRetweetNewResponseTarget struct {
 	ID string `json:"id" api:"required"`
 	// Any of "tweet", "user", "community".
 	Type string `json:"type" api:"required"`
+	// Organization affiliation label shown on an X profile.
+	AffiliatesHighlightedLabel shared.UserProfileAffiliatesHighlightedLabel `json:"affiliatesHighlightedLabel"`
+	// Whether X shows a blue verification badge
+	IsBlueVerified bool   `json:"isBlueVerified"`
+	Name           string `json:"name"`
+	ProfilePicture string `json:"profilePicture"`
+	Username       string `json:"username"`
+	VerifiedType   string `json:"verifiedType"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID          respjson.Field
-		Type        respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		ID                         respjson.Field
+		Type                       respjson.Field
+		AffiliatesHighlightedLabel respjson.Field
+		IsBlueVerified             respjson.Field
+		Name                       respjson.Field
+		ProfilePicture             respjson.Field
+		Username                   respjson.Field
+		VerifiedType               respjson.Field
+		ExtraFields                map[string]respjson.Field
+		raw                        string
 	} `json:"-"`
 }
 
@@ -668,12 +683,26 @@ type XTweetRetweetDeleteResponseTarget struct {
 	ID string `json:"id" api:"required"`
 	// Any of "tweet", "user", "community".
 	Type string `json:"type" api:"required"`
+	// Organization affiliation label shown on an X profile.
+	AffiliatesHighlightedLabel shared.UserProfileAffiliatesHighlightedLabel `json:"affiliatesHighlightedLabel"`
+	// Whether X shows a blue verification badge
+	IsBlueVerified bool   `json:"isBlueVerified"`
+	Name           string `json:"name"`
+	ProfilePicture string `json:"profilePicture"`
+	Username       string `json:"username"`
+	VerifiedType   string `json:"verifiedType"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID          respjson.Field
-		Type        respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		ID                         respjson.Field
+		Type                       respjson.Field
+		AffiliatesHighlightedLabel respjson.Field
+		IsBlueVerified             respjson.Field
+		Name                       respjson.Field
+		ProfilePicture             respjson.Field
+		Username                   respjson.Field
+		VerifiedType               respjson.Field
+		ExtraFields                map[string]respjson.Field
+		raw                        string
 	} `json:"-"`
 }
 
