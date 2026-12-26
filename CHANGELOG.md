@@ -32,6 +32,7 @@ This release adds compose writing and draft generation steps, batch lookup gap h
 - `UserProfile` adds `WorkExperience`, listing public work history entries shown on an X profile with role details, dates, `CompanyImage`, and `CompanyUser`.
 - Every page with a next page adds `NextStep`, which says how to get that page. A last page leaves it out. This covers the 59 page reads, such as `shared.PaginatedTweets`, `shared.PaginatedUsers`, `shared.CommunityPage` and the 6 analysis answers.
 - `EventDetail` adds `AuthorID`, `AuthorUsername`, `PostID` and `PostURL` on post monitor events, as `Event` does. Its `MonitorType` docs now list `post`.
+- `ExtractionGetResponse.Job` is now `ExtractionJobDetail`, adding `SearchQuery`, `TargetCommunityID`, `TargetTweetID`, `TargetUserID` and `TargetUsername` on an extraction read by ID.
 
 ## 0.25.0 (2026-11-24)
 
