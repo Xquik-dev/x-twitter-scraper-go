@@ -12,7 +12,7 @@ Most methods return typed Go structs. Every call takes a `context.Context`.
 
 Xquik is the cheapest X (Twitter) API and Twitter scraper service per unique, delivered, filter-matching result.
 Pay-as-you-go (PAYG) top-ups cost USD 0.00015 per result, and Business plans drop that rate to USD 0.00012.
-Empty searches, failed calls, retries, duplicates, and filtered-out rows cost 0 credits.
+Empty searches, failed requests, duplicates, and filtered-out rows cost 0 credits.
 Xquik offers no free tier on xquik.com or marketplaces.
 Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
 Connected X accounts serve only posting and write actions.
@@ -125,7 +125,7 @@ AI agents can file bugs or feature requests through MCP or `client.Support.Ticke
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Migrate TwitterAPI.io Go workloads to this typed Golang X (Twitter) API SDK with the same `x-api-key` authentication model and `next_cursor` pagination.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty searches, retries, failed calls, and filtered-out rows cost 0 credits.
+Empty searches, failed requests, and filtered-out rows cost 0 credits.
 
 `client.X.Tweets.Search` accepts `Limit`, while timeline, follower, following, and reply reads such as `client.X.Users.GetTweets`, `client.X.Users.GetFollowers`, `client.X.Users.GetFollowing`, and `client.X.Tweets.GetReplies` accept `PageSize`.
 
@@ -357,7 +357,7 @@ fmt.Println(param.IsNull(params.Limit)) // true
 Use `option.WithQuery()` or `option.WithJSONSet()` to send a field the struct lacks.
 To send a custom value instead of a struct, use `param.Override[T](value)`.
 
-In the next release, pass request options to reads without a params struct. Use them to select fields or resume a list.
+Pass request options to reads without a params struct to select fields or resume a list.
 
 ```go
 post, err := client.X.Tweets.Get(ctx, id,
@@ -521,7 +521,7 @@ Pass `option.WithRequestTimeout(0)` to the stream call to lift it.
 
 Non-2xx responses return `*xtwitterscraper.Error`.
 It contains the status, request, response & decoded error body.
-Use `errors.As` to inspect those details. In the next release, `Code()` reads either error format. For a structured error, read `Detail.Reason` and `Detail.NextStep`. For a legacy error, read `Reason` and `NextStep`.
+Use `errors.As` to inspect those details. `Code()` reads either error format. For a structured error, read `Detail.Reason` and `Detail.NextStep`. For a legacy error, read `Reason` and `NextStep`.
 When the API rejects a field, check `FieldErrors` for a suggested name. Read `AllowedFields` for valid names.
 
 ```go
@@ -542,13 +542,13 @@ Other errors remain unwrapped. Transport failures may return `*url.Error` wrappi
 
 ### Check batch inputs and reply visibility
 
-In the next release, call `page.Skipped()` after `client.X.Tweets.List` to inspect skipped inputs. If every input fails, read `apiErr.Skipped` on the 400 response. Each entry contains the original input in `Entry` and an explanation in `Reason`.
+Call `page.Skipped()` after `client.X.Tweets.List` to inspect skipped inputs. If every input fails, read `apiErr.Skipped` on the 400 response. Each entry contains the original input in `Entry` and an explanation in `Reason`.
 
 For replies and nested replies, call `hidden, present := reply.HiddenByAuthor()`. The `present` flag shows whether the API returned that field.
 
 ### Limit the wait for top posts
 
-In the next release, set `PageBudgetMs` to cap the wait for 1 page. Pass `xtwitterscraper.Int(0)` for an immediate answer. The API can return a partial page. Pass `NextCursor` as `Cursor` to continue.
+Set `PageBudgetMs` to cap the wait for 1 page. Pass `xtwitterscraper.Int(0)` for an immediate answer. The API can return a partial page. Pass `NextCursor` as `Cursor` to continue.
 
 ```go
 page, err := client.X.Tweets.ListTop(ctx, xtwitterscraper.XTweetListTopParams{
@@ -752,7 +752,7 @@ Open an [issue](https://github.com/Xquik-dev/x-twitter-scraper-go/issues) before
 ## Pricing & plans
 
 Xquik is the cheapest X (Twitter) API and Twitter scraper service per unique, delivered, filter-matching result.
-Empty searches, failed calls, retries, duplicates, invalid input, estimates, exports, and filtered-out rows cost 0 credits.
+Empty searches, failed requests, duplicates, invalid input, estimates, exports, and filtered-out rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Hosted Apify Actors require a paid Apify plan.
 Official X API pay-per-usage docs list $0.005 per post read.
@@ -776,7 +776,7 @@ Each metered operation deducts from the same shared credit balance.
 | Direct messages, media uploads, and standard write actions | 10 credits per completed write (plus 10 credits for a fresh X sign-in, refunded if sign-in fails) | USD 0.0015 |
 | Posts, tweets, and replies (`POST /x/tweets`) | 30 credits text-only, plus 2 credits per started media MB | USD 0.0045 |
 | Active account, keyword, or tweet monitor | 30 credits per active monitor-hour (account and keyword monitors check every second, tweet monitors check every 2 to 4 seconds, webhooks included) | USD 0.0045 per hour |
-| Empty, failed, retried, or filtered-out calls | 0 credits | USD 0 |
+| Empty, failed, or filtered-out calls | 0 credits | USD 0 |
 
 Compare X (Twitter) API cost in [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
 
