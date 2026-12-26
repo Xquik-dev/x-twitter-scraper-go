@@ -257,7 +257,7 @@ type DrawExportParams struct {
 	// Export output format. PDF entry exports include up to 10,000 rows. Other entry
 	// formats include up to 100,000 rows.
 	//
-	// Any of "csv", "json", "md", "md-document", "pdf", "txt", "xlsx".
+	// Any of "csv", "html", "json", "md", "md-document", "pdf", "txt", "xlsx".
 	Format DrawExportParamsFormat `query:"format,omitzero" api:"required" json:"-"`
 	// Export winners or all entries
 	//
@@ -280,6 +280,7 @@ type DrawExportParamsFormat string
 
 const (
 	DrawExportParamsFormatCsv        DrawExportParamsFormat = "csv"
+	DrawExportParamsFormatHtml       DrawExportParamsFormat = "html"
 	DrawExportParamsFormatJson       DrawExportParamsFormat = "json"
 	DrawExportParamsFormatMd         DrawExportParamsFormat = "md"
 	DrawExportParamsFormatMdDocument DrawExportParamsFormat = "md-document"
