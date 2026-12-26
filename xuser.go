@@ -1831,25 +1831,31 @@ type XUserGetInsightsResponseInsights struct {
 	// Followers.
 	Followers float64 `json:"followers" api:"required"`
 	// Accounts the user follows.
-	Following float64 `json:"following" api:"required"`
+	Following float64   `json:"following" api:"required"`
+	JoinedAt  time.Time `json:"joinedAt" api:"required,nullable" format:"date-time"`
 	// Middle view count of the sample, so 1 viral post moves it less than the average.
 	// Null without posts.
-	MedianViews float64 `json:"medianViews" api:"required"`
+	MedianViews float64     `json:"medianViews" api:"required"`
+	Name        string      `json:"name" api:"required"`
+	PostTimes   []time.Time `json:"postTimes" api:"required" format:"date-time"`
 	// Posts the user has made.
 	Posts float64 `json:"posts" api:"required"`
 	// Sampled posts per day, from the oldest one until now.
 	PostsPerDay float64 `json:"postsPerDay" api:"required"`
 	// True when only the account's followers see its posts. The report then has its
 	// counts only.
-	PostsPrivate bool `json:"postsPrivate" api:"required"`
+	PostsPrivate   bool   `json:"postsPrivate" api:"required"`
+	ProfilePicture string `json:"profilePicture" api:"required,nullable" format:"uri"`
 	// The recent posts the read covered.
 	Sample XUserGetInsightsResponseInsightsSample `json:"sample" api:"required"`
 	// The sampled post with the most engagements.
-	TopPostID string `json:"topPostId" api:"required"`
+	TopPostID string            `json:"topPostId" api:"required"`
+	TopPosts  []InsightsTopPost `json:"topPosts" api:"required"`
 	// ID of the profile the insights describe.
 	UserID string `json:"userId" api:"required"`
 	// Username of that profile.
-	UserName string `json:"userName" api:"required"`
+	UserName     string               `json:"userName" api:"required"`
+	Verification InsightsVerification `json:"verification" api:"required,nullable"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		AccountAgeDays    respjson.Field
@@ -1858,14 +1864,20 @@ type XUserGetInsightsResponseInsights struct {
 		EngagementRate    respjson.Field
 		Followers         respjson.Field
 		Following         respjson.Field
+		JoinedAt          respjson.Field
 		MedianViews       respjson.Field
+		Name              respjson.Field
+		PostTimes         respjson.Field
 		Posts             respjson.Field
 		PostsPerDay       respjson.Field
 		PostsPrivate      respjson.Field
+		ProfilePicture    respjson.Field
 		Sample            respjson.Field
 		TopPostID         respjson.Field
+		TopPosts          respjson.Field
 		UserID            respjson.Field
 		UserName          respjson.Field
+		Verification      respjson.Field
 		ExtraFields       map[string]respjson.Field
 		raw               string
 	} `json:"-"`
