@@ -312,7 +312,8 @@ func TestXUserGetInsightsFixture(t *testing.T) {
 	}
 	request.expect(t, http.MethodGet, "/api/v1/x/users/nasa/insights", "fields=insights&omit=entities%2Cmedia")
 	expectDecoded(t, res)
-	if res.Message != "This account's posts are private, so the report has its counts only." ||
+	if res.JSON.User.Valid() ||
+		res.Message != "This account's posts are private, so the report has its counts only." ||
 		res.Insights.UserID != "11348282" ||
 		res.Insights.UserName != "NASA" ||
 		res.Insights.Followers != 92376187 ||
@@ -335,6 +336,20 @@ func TestXUserGetInsightsFixture(t *testing.T) {
 		res.Insights.Averages.Bookmarks != 209.7 ||
 		res.Insights.Averages.Views != 785247.8 ||
 		res.Insights.Averages.Engagements != 4331.7 {
+		t.Fatalf("decoded %s", res.RawJSON())
+	}
+}
+
+func TestXUserGetInsightsProfile(t *testing.T) {
+	var res xtwitterscraper.XUserGetInsightsResponse
+	err := res.UnmarshalJSON([]byte(`{
+		"insights": {"userId":"42","postsPrivate":true},
+		"user": {"id":"42","username":"example","name":"Example","protected":true}
+	}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !res.JSON.User.Valid() || res.User.Username != "example" || !res.User.Protected {
 		t.Fatalf("decoded %s", res.RawJSON())
 	}
 }
