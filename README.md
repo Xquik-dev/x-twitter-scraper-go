@@ -1,4 +1,4 @@
-# X (Twitter) API Golang SDK & scraper by Xquik
+# X (Twitter) API Golang SDK and scraper by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -7,12 +7,12 @@ This X (Twitter) API Go SDK calls the Xquik X (Twitter) REST API.
 It is a typed Go client for the Xquik X (Twitter) data API.
 
 Use this Twitter scraper Golang client and Twitter scraper Go SDK.
-Search tweets and posts, monitor X (Twitter) account updates & receive X (Twitter) webhook events.
+Search tweets and posts, monitor X (Twitter) account updates, and receive X (Twitter) webhook events.
 Most methods return typed Go structs. Every call takes a `context.Context`.
 
 Xquik is the cheapest X (Twitter) API and Twitter scraper service per unique, delivered, filter-matching result.
 Pay-as-you-go (PAYG) top-ups cost USD 0.00015 per result, and Business plans drop that rate to USD 0.00012.
-Empty searches, failed calls, retries, duplicates, and filtered-out rows cost 0 credits.
+Empty searches, failed requests, duplicates, and filtered-out rows cost 0 credits.
 Xquik offers no free tier on xquik.com or marketplaces.
 Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
 Connected X accounts serve only posting and write actions.
@@ -28,7 +28,7 @@ The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 p
 
 <!-- trust:win:end -->
 
-## Install the Go X (Twitter) API & scraper SDK
+## Install the Go X (Twitter) API and scraper SDK
 
 The SDK requires Go 1.27.5 or later.
 
@@ -41,7 +41,7 @@ go get 'github.com/Xquik-dev/x-twitter-scraper-go@v0.26.0'
 Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
 Set `X_TWITTER_SCRAPER_API_KEY` to that Xquik X (Twitter) API key, then run this tweet search.
-Search takes X (Twitter) search operators & returns typed tweets.
+Search takes X (Twitter) search operators and returns typed tweets.
 
 ```go
 package main
@@ -88,7 +88,7 @@ Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/b
 
 <!-- trust:end -->
 
-## X (Twitter) API alternative & remote MCP
+## X (Twitter) API alternative and remote MCP
 
 This package does not call or emulate the official X API.
 Use this Go REST SDK in application code, and connect AI agents to the remote X (Twitter) MCP server at `https://xquik.com/mcp` over Streamable HTTP.
@@ -125,7 +125,7 @@ AI agents can file bugs or feature requests through MCP or `client.Support.Ticke
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Migrate TwitterAPI.io Go workloads to this typed Golang X (Twitter) API SDK with the same `x-api-key` authentication model and `next_cursor` pagination.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty searches, retries, failed calls, and filtered-out rows cost 0 credits.
+Empty searches, failed requests, and filtered-out rows cost 0 credits.
 
 `client.X.Tweets.Search` accepts `Limit`, while timeline, follower, following, and reply reads such as `client.X.Users.GetTweets`, `client.X.Users.GetFollowers`, `client.X.Users.GetFollowing`, and `client.X.Tweets.GetReplies` accept `PageSize`.
 
@@ -186,7 +186,7 @@ fmt.Println(len(searchPage.Tweets), len(timeline.Tweets), len(followers.Users))
 
 Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) or the [official X API migration guide](https://docs.xquik.com/alternatives/x-api).
 
-## Guest wallets & direct MPP HTTP 402 access
+## Guest wallets and direct MPP HTTP 402 access
 
 ### Prepaid guest wallets
 
@@ -275,7 +275,7 @@ Direct MPP HTTP 402 never covers `GET /x/tweets/search`, user timelines (`GET /x
 Use a prepaid Guest Wallet or an Xquik API key for search and multi-page reads.
 Follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart) for Tempo USDC setup.
 
-## Common Twitter & X tasks
+## Common Twitter and X tasks
 
 | Task | REST route | Workflow note |
 | --- | --- | --- |
@@ -331,7 +331,7 @@ See [api.md](api.md) for the complete API.
 Request structs follow Go's [`omitzero`](https://tip.golang.org/doc/go1.24#encodingjsonpkgencodingjson) semantics.
 Fields tagged <code>\`api:"required"\`</code> serialize even when their value is zero.
 Optional scalar fields use `param.Opt[T]` and constructors such as `xtwitterscraper.String`.
-Maps, slices, structs & enums tagged <code>\`json:"...,omitzero"\`</code> omit zero values.
+Maps, slices, structs, and enums tagged <code>\`json:"...,omitzero"\`</code> omit zero values.
 Use `param.IsOmitted(any)` to test any `omitzero` field.
 
 ```go
@@ -357,7 +357,7 @@ fmt.Println(param.IsNull(params.Limit)) // true
 Use `option.WithQuery()` or `option.WithJSONSet()` to send a field the struct lacks.
 To send a custom value instead of a struct, use `param.Override[T](value)`.
 
-In the next release, pass request options to reads without a params struct. Use them to select fields or resume a list.
+Pass request options to reads without a params struct to select fields or resume a list.
 
 ```go
 post, err := client.X.Tweets.Get(ctx, id,
@@ -375,7 +375,7 @@ For the next page of account monitors, pass `option.WithCursor(cursor)` and `opt
 ### Response objects
 
 Response fields use value types. Each struct's `JSON` field records decoding metadata.
-`.Valid()` reports whether a field was present, non-null & decoded without error.
+`.Valid()` reports whether a field was present, non-null, and decoded without error.
 Invalid or omitted fields keep their zero value.
 `JSON.ExtraFields` retains response properties absent from the response struct.
 
@@ -456,7 +456,8 @@ if err != nil {
 fmt.Println(len(response.Tweets))
 ```
 
-`option.WithDebugLog(nil)` writes request and response metadata to the default logger, showing method, path, query parameter names, status, and header names while masking other values as `***` and leaving bodies unread.
+`option.WithDebugLog(nil)` writes request and response metadata to the default logger.
+It logs method, path, query parameter names, status, and header names, masks other values as `***`, and leaves bodies unread.
 Use it only with safe local data.
 
 See the [full list of request options](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go/option).
@@ -483,7 +484,7 @@ for {
 }
 ```
 
-Tweet & user lists report `HasNextPage` & `NextCursor` instead of `HasMore`.
+Tweet and user lists report `HasNextPage` and `NextCursor` instead of `HasMore`.
 
 ### Server-sent events
 
@@ -520,8 +521,8 @@ Pass `option.WithRequestTimeout(0)` to the stream call to lift it.
 ### Errors
 
 Non-2xx responses return `*xtwitterscraper.Error`.
-It contains the status, request, response & decoded error body.
-Use `errors.As` to inspect those details. In the next release, `Code()` reads either error format. For a structured error, read `Detail.Reason` and `Detail.NextStep`. For a legacy error, read `Reason` and `NextStep`.
+It contains the status, request, response, and decoded error body.
+Use `errors.As` to inspect those details. `Code()` reads either error format. For a structured error, read `Detail.Reason` and `Detail.NextStep`. For a legacy error, read `Reason` and `NextStep`.
 When the API rejects a field, check `FieldErrors` for a suggested name. Read `AllowedFields` for valid names.
 
 ```go
@@ -542,13 +543,13 @@ Other errors remain unwrapped. Transport failures may return `*url.Error` wrappi
 
 ### Check batch inputs and reply visibility
 
-In the next release, call `page.Skipped()` after `client.X.Tweets.List` to inspect skipped inputs. If every input fails, read `apiErr.Skipped` on the 400 response. Each entry contains the original input in `Entry` and an explanation in `Reason`.
+Call `page.Skipped()` after `client.X.Tweets.List` to inspect skipped inputs. If every input fails, read `apiErr.Skipped` on the 400 response. Each entry contains the original input in `Entry` and an explanation in `Reason`.
 
 For replies and nested replies, call `hidden, present := reply.HiddenByAuthor()`. The `present` flag shows whether the API returned that field.
 
 ### Limit the wait for top posts
 
-In the next release, set `PageBudgetMs` to cap the wait for 1 page. Pass `xtwitterscraper.Int(0)` for an immediate answer. The API can return a partial page. Pass `NextCursor` as `Cursor` to continue.
+Set `PageBudgetMs` to cap the wait for 1 page. Pass `xtwitterscraper.Int(0)` for an immediate answer. The API can return a partial page. Pass `NextCursor` as `Cursor` to continue.
 
 ```go
 page, err := client.X.Tweets.ListTop(ctx, xtwitterscraper.XTweetListTopParams{
@@ -631,7 +632,7 @@ for _, params := range uploads {
 
 ### Retries
 
-The SDK retries connection errors & HTTP 408, 409, 429, and 5xx responses.
+The SDK retries connection errors and HTTP 408, 409, 429, and 5xx responses.
 It uses exponential backoff with 2 retries by default.
 Use `WithMaxRetries` to change or disable retries.
 
@@ -749,21 +750,21 @@ This package follows [SemVer](https://semver.org/spec/v2.0.0.html).
 Before v1.0, minor releases may change undocumented internals.
 Open an [issue](https://github.com/Xquik-dev/x-twitter-scraper-go/issues) before depending on them.
 
-## Pricing & plans
+## Pricing and plans
 
 Xquik is the cheapest X (Twitter) API and Twitter scraper service per unique, delivered, filter-matching result.
-Empty searches, failed calls, retries, duplicates, invalid input, estimates, exports, and filtered-out rows cost 0 credits.
+Empty searches, failed requests, duplicates, invalid input, estimates, exports, and filtered-out rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Hosted Apify Actors require a paid Apify plan.
-Official X API pay-per-usage docs list $0.005 per post read.
-Xquik PAYG costs $0.00015 per result, and Business drops that rate to $0.00012 per result.
+Xquik stays the cheapest X (Twitter) API regardless of rival list prices.
+Pay-as-you-go (PAYG) costs USD 0.00015 per result, and Business drops that rate to USD 0.00012 per result.
 
 | Plan or option | Price | Included credits | Effective rate per result | Rollover |
 | --- | --- | --- | --- | --- |
 | Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.00015 | Credits never expire |
-| Starter | USD 20 per month | 140,000 credits | USD 0.000143 (saves 4% vs PAYG) | Unused credits carry over |
-| Pro | USD 99 per month | 770,000 credits | USD 0.000129 (saves 14% vs PAYG) | Unused credits carry over |
-| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.00012 (saves 20% vs PAYG) | Unused credits carry over |
+| Starter | USD 20 per month | 140,000 credits | USD 0.000143 (saves 4% versus pay-as-you-go) | Unused credits carry over |
+| Pro | USD 99 per month | 770,000 credits | USD 0.000129 (saves 14% versus pay-as-you-go) | Unused credits carry over |
+| Business | USD 199 per month | 1,670,000 credits (1.67M) | USD 0.00012 (saves 20% versus pay-as-you-go) | Unused credits carry over |
 
 Each metered operation deducts from the same shared credit balance.
 
@@ -775,8 +776,8 @@ Each metered operation deducts from the same shared credit balance.
 | X Article read (`GET /x/articles/{tweetId}`) | 5 credits per call | USD 0.00075 |
 | Direct messages, media uploads, and standard write actions | 10 credits per completed write (plus 10 credits for a fresh X sign-in, refunded if sign-in fails) | USD 0.0015 |
 | Posts, tweets, and replies (`POST /x/tweets`) | 30 credits text-only, plus 2 credits per started media MB | USD 0.0045 |
-| Active account, keyword, or tweet monitor | 30 credits per active monitor-hour (account and keyword monitors check every second, tweet monitors check every 2 to 4 seconds, webhooks included) | USD 0.0045 per hour |
-| Empty, failed, retried, or filtered-out calls | 0 credits | USD 0 |
+| Active account, keyword, or tweet monitor | 30 credits per active monitor-hour. Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours. They check quieter accounts about every 10 seconds. Tweet monitors check every 2 to 4 seconds. Keyword searches can take an hour or more between checks. Webhooks are included. | USD 0.0045 per hour |
+| Empty, failed, or filtered-out calls | 0 credits | USD 0 |
 
 Compare X (Twitter) API cost in [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or manage plans in [billing](https://dashboard.xquik.com/en/billing).
 
@@ -867,23 +868,23 @@ curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
 
 ## More Xquik tools
 
-- [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP & Skill setup.
-- X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby) & [Java](https://github.com/Xquik-dev/x-twitter-scraper-java).
-- More X (Twitter) API SDKs for [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [Twitter CLI & X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) for terminal workflows.
+- [X (Twitter) scraper API and X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP, and Skill setup.
+- X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), and [Java](https://github.com/Xquik-dev/x-twitter-scraper-java).
+- More X (Twitter) API SDKs for [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp), and [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
+- [Twitter CLI and X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) for terminal workflows.
 - [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
-- Twitter agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
-- Twitter integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack) & [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik).
-- More Twitter integrations for [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
-- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
-- [Xquik X API & Twitter scraper](https://xquik.com), [X (Twitter) API docs](https://docs.xquik.com/api-reference/overview) & [docs source](https://github.com/Xquik-dev/xquik-docs).
-- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+- Twitter agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) and [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
+- Twitter integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), and [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik).
+- More Twitter integrations for [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase), and [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
+- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode), and [Raycast](https://github.com/Xquik-dev/xquik-raycast).
+- [Xquik X API and Twitter scraper](https://xquik.com), [X (Twitter) API docs](https://docs.xquik.com/api-reference/overview), and [docs source](https://github.com/Xquik-dev/xquik-docs).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt), and [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
-## Help & contributing
+## Help and contributing
 
 - Report vulnerabilities through the [security policy](SECURITY.md).
 - Ask usage questions through the [organization support policy](https://github.com/Xquik-dev/.github/blob/main/SUPPORT.md).
-- Read the [contribution guide](CONTRIBUTING.md) & [governance policy](GOVERNANCE.md).
-- Read the [OpenSSF evidence](OPENSSF.md), [changelog](CHANGELOG.md) & [citation metadata](CITATION.cff).
+- Read the [contribution guide](CONTRIBUTING.md) and [governance policy](GOVERNANCE.md).
+- Read the [OpenSSF evidence](OPENSSF.md), [changelog](CHANGELOG.md), and [citation metadata](CITATION.cff).
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
