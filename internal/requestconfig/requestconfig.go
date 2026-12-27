@@ -208,8 +208,6 @@ func NewRequestConfig(ctx context.Context, method string, u string, body any, ds
 		return nil, err
 	}
 
-	ApplySecurity(cfg)
-
 	if req.Header.Get("X-Stainless-Timeout") == "0" {
 		if cfg.RequestTimeout == time.Duration(0) {
 			req.Header.Del("X-Stainless-Timeout")
@@ -331,10 +329,20 @@ func (cfg *RequestConfig) Execute() (err error) {
 		}
 	}
 
-	cfg.Request.URL, err = cfg.BaseURL.Parse(strings.TrimLeft(cfg.Request.URL.String(), "/"))
+	target := cfg.Request.URL.String()
+	if cfg.Request.URL.Host == "" {
+		target = strings.TrimLeft(target, "/")
+	}
+	resolved, err := cfg.BaseURL.Parse(target)
 	if err != nil {
 		return err
 	}
+	if !sameOrigin(cfg.BaseURL, resolved) {
+		return fmt.Errorf("request URL must match the configured base URL origin")
+	}
+	cfg.Request.URL = resolved
+	cfg.Request.Host = resolved.Host
+	ApplySecurity(*cfg)
 
 	if cfg.Body != nil && cfg.Request.Body == nil {
 		bodyRequest, err := http.NewRequestWithContext(cfg.Request.Context(), cfg.Request.Method, cfg.Request.URL.String(), cfg.Body)
