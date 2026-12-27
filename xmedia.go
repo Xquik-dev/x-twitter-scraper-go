@@ -552,6 +552,7 @@ var (
 type XMediaUploadParams struct {
 	// X account (@username or ID) uploading media
 	Account string `json:"account" api:"required"`
+	AltText string `json:"alt_text,omitempty" form:"alt_text,omitzero"`
 	// Media file to upload, up to 15 MB. Required when is_long_video is provided.
 	File io.Reader `json:"file,omitzero" format:"binary"`
 	// Set true only for video/mp4 multipart uploads longer than 140 seconds.

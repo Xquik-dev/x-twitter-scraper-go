@@ -4126,6 +4126,7 @@ type XTweetNewParams struct {
 	// running then, the API answers 202 with Location. Poll Location until terminal
 	// is true, and don't send the write again.
 	Prefer         param.Opt[string] `header:"Prefer,omitzero" json:"-"`
+	AltText        string            `json:"alt_text,omitempty"`
 	CommunityID    param.Opt[string] `json:"community_id,omitzero"`
 	IsNoteTweet    param.Opt[bool]   `json:"is_note_tweet,omitzero"`
 	ReplyToTweetID param.Opt[string] `json:"reply_to_tweet_id,omitzero"`

@@ -76,12 +76,14 @@ func TestXMediaUploadFileRequest(t *testing.T) {
 		content     string
 		filename    string
 		contentType string
+		altText     string
 		isLongVideo param.Opt[bool]
 	}{
 		"png": {
 			content:     "\x89PNG\r\n\x1a\n" + strings.Repeat("image data", 100),
 			filename:    "upload.png",
 			contentType: "image/png",
+			altText:     "A chart of daily active users",
 		},
 		"jpeg": {
 			content:     "\xff\xd8\xffimage",
@@ -217,6 +219,9 @@ func TestXMediaUploadFileRequest(t *testing.T) {
 					}
 					defer form.RemoveAll()
 					want := map[string][]string{"account": {"@elonmusk"}}
+					if test.altText != "" {
+						want["alt_text"] = []string{test.altText}
+					}
 					if !param.IsOmitted(test.isLongVideo) {
 						want["is_long_video"] = []string{test.isLongVideo.String()}
 					}
@@ -249,6 +254,7 @@ func TestXMediaUploadFileRequest(t *testing.T) {
 			)
 			_, err := client.X.Media.Upload(context.Background(), xtwitterscraper.XMediaUploadParams{
 				Account:        "@elonmusk",
+				AltText:        test.altText,
 				File:           iotest.OneByteReader(strings.NewReader(test.content)),
 				IsLongVideo:    test.isLongVideo,
 				IdempotencyKey: "upload-request",
