@@ -1294,123 +1294,123 @@ Finding: Errors unhandled
 19: 	}))
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:475
+## G104 in internal/requestconfig/requestconfig_test.go:485
 
 Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
 
-Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
+Source SHA-256: `d2545851e7d1e0b42e7f82d74c71a2c4378fa1f968769eff40592137be9a7a20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-474:
-475: 	cfg.DefaultBaseURL, _ = url.Parse("https://example.com/")
-476: 	wantErr := errors.New("transport failed")
+484:
+485: 	cfg.DefaultBaseURL, _ = url.Parse("https://example.com/")
+486: 	wantErr := errors.New("transport failed")
+```
+
+## G104 in internal/requestconfig/requestconfig_test.go:453
+
+Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
+
+Source SHA-256: `d2545851e7d1e0b42e7f82d74c71a2c4378fa1f968769eff40592137be9a7a20`
+Severity: LOW. Confidence: HIGH.
+Finding: Errors unhandled
+
+```go
+452: 	cfg := testConfig(t, http.MethodPost, "/resource", reader, &dst)
+453: 	cfg.BaseURL, _ = url.Parse(server.URL + "/")
+454: 	cfg.MaxRetries = 1
 ```
 
 ## G104 in internal/requestconfig/requestconfig_test.go:443
 
-Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
-
-Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
-Severity: LOW. Confidence: HIGH.
-Finding: Errors unhandled
-
-```go
-442: 	cfg := testConfig(t, http.MethodPost, "/resource", reader, &dst)
-443: 	cfg.BaseURL, _ = url.Parse(server.URL + "/")
-444: 	cfg.MaxRetries = 1
-```
-
-## G104 in internal/requestconfig/requestconfig_test.go:433
-
 Local test HTTP handler writes fixture output. Client-side response/result assertions cover delivered bytes; this call is not a production sink.
 
-Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
+Source SHA-256: `d2545851e7d1e0b42e7f82d74c71a2c4378fa1f968769eff40592137be9a7a20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-432: 		w.Header().Set("Content-Type", "application/json")
-433: 		_, _ = io.WriteString(w, "{}")
-434: 	}))
+442: 		w.Header().Set("Content-Type", "application/json")
+443: 		_, _ = io.WriteString(w, "{}")
+444: 	}))
+```
+
+## G104 in internal/requestconfig/requestconfig_test.go:409
+
+Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
+
+Source SHA-256: `d2545851e7d1e0b42e7f82d74c71a2c4378fa1f968769eff40592137be9a7a20`
+Severity: LOW. Confidence: HIGH.
+Finding: Errors unhandled
+
+```go
+408: 		cfg := testConfig(t, http.MethodGet, "/resource", nil, &dst)
+409: 		cfg.BaseURL, _ = url.Parse("https://example.com/")
+410: 		cfg.MaxRetries = 0
 ```
 
 ## G104 in internal/requestconfig/requestconfig_test.go:399
 
-Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
+Local test HTTP handler writes fixture output. Client-side response/result assertions cover delivered bytes; this call is not a production sink.
 
-Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
+Source SHA-256: `d2545851e7d1e0b42e7f82d74c71a2c4378fa1f968769eff40592137be9a7a20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-398: 		cfg := testConfig(t, http.MethodGet, "/resource", nil, &dst)
-399: 		cfg.BaseURL, _ = url.Parse("https://example.com/")
-400: 		cfg.MaxRetries = 0
+398: 			w.WriteHeader(http.StatusBadRequest)
+399: 			_, _ = io.WriteString(w, "{")
+400: 		}, http.MethodGet, nil, nil)
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:389
+## G104 in internal/requestconfig/requestconfig_test.go:385
 
 Local test HTTP handler writes fixture output. Client-side response/result assertions cover delivered bytes; this call is not a production sink.
 
-Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
+Source SHA-256: `d2545851e7d1e0b42e7f82d74c71a2c4378fa1f968769eff40592137be9a7a20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-388: 			w.WriteHeader(http.StatusBadRequest)
-389: 			_, _ = io.WriteString(w, "{")
-390: 		}, http.MethodGet, nil, nil)
+384: 			w.WriteHeader(http.StatusBadRequest)
+385: 			_, _ = io.WriteString(w, `{"message":"bad request"}`)
+386: 		}, http.MethodGet, nil, nil)
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:375
-
-Local test HTTP handler writes fixture output. Client-side response/result assertions cover delivered bytes; this call is not a production sink.
-
-Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
-Severity: LOW. Confidence: HIGH.
-Finding: Errors unhandled
-
-```go
-374: 			w.WriteHeader(http.StatusBadRequest)
-375: 			_, _ = io.WriteString(w, `{"message":"bad request"}`)
-376: 		}, http.MethodGet, nil, nil)
-```
-
-## G104 in internal/requestconfig/requestconfig_test.go:359
+## G104 in internal/requestconfig/requestconfig_test.go:369
 
 Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
 
-Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
+Source SHA-256: `d2545851e7d1e0b42e7f82d74c71a2c4378fa1f968769eff40592137be9a7a20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-358: 		cfg := testConfig(t, http.MethodGet, "/resource", nil, &responseBody)
-359: 		cfg.BaseURL, _ = url.Parse(server.URL + "/")
-360: 		cfg.MaxRetries = 0
+368: 		cfg := testConfig(t, http.MethodGet, "/resource", nil, &responseBody)
+369: 		cfg.BaseURL, _ = url.Parse(server.URL + "/")
+370: 		cfg.MaxRetries = 0
 ```
 
-## G104 in internal/requestconfig/requestconfig_test.go:332
+## G104 in internal/requestconfig/requestconfig_test.go:342
 
 Local test HTTP handler writes fixture output. Client-side response/result assertions cover delivered bytes; this call is not a production sink.
 
-Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
+Source SHA-256: `d2545851e7d1e0b42e7f82d74c71a2c4378fa1f968769eff40592137be9a7a20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-331: 				w.Header().Set("Content-Type", test.contentType)
-332: 				_, _ = io.WriteString(w, test.body)
-333: 			}, http.MethodGet, nil, test.dst)
+341: 				w.Header().Set("Content-Type", test.contentType)
+342: 				_, _ = io.WriteString(w, test.body)
+343: 			}, http.MethodGet, nil, test.dst)
 ```
 
 ## G104 in internal/requestconfig/requestconfig_test.go:100
 
 Literal valid method/URL or httptest-generated local URL. No untrusted input; the resulting request/URL is used by assertions.
 
-Source SHA-256: `6bab94e3f11721545bda7c0636d35f04bfd1bb8ba2863b7fcf02e5eae23196dd`
+Source SHA-256: `d2545851e7d1e0b42e7f82d74c71a2c4378fa1f968769eff40592137be9a7a20`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
