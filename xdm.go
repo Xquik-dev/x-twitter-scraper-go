@@ -96,20 +96,24 @@ func (r *XDmService) Send(ctx context.Context, userID string, params XDmSendPara
 }
 
 type XDmGetHistoryResponse struct {
-	HasNextPage bool                           `json:"has_next_page" api:"required"`
-	Messages    []XDmGetHistoryResponseMessage `json:"messages" api:"required"`
-	NextCursor  string                         `json:"next_cursor" api:"required"`
+	// Always false. Indicates that encrypted direct messages are excluded from this
+	// response and Xquik cannot tell whether any exist.
+	EncryptedMessagesIncluded bool                           `json:"encrypted_messages_included" api:"required"`
+	HasNextPage               bool                           `json:"has_next_page" api:"required"`
+	Messages                  []XDmGetHistoryResponseMessage `json:"messages" api:"required"`
+	NextCursor                string                         `json:"next_cursor" api:"required"`
 	// What to do next. Only a page with more pages has it, and a final page leaves
 	// it out.
 	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		HasNextPage respjson.Field
-		Messages    respjson.Field
-		NextCursor  respjson.Field
-		NextStep    respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		EncryptedMessagesIncluded respjson.Field
+		HasNextPage               respjson.Field
+		Messages                  respjson.Field
+		NextCursor                respjson.Field
+		NextStep                  respjson.Field
+		ExtraFields               map[string]respjson.Field
+		raw                       string
 	} `json:"-"`
 }
 
