@@ -12,8 +12,8 @@ import (
 )
 
 var (
-	tweetPages = map[string]string{"PaginatedTweets.json": "", "PaginatedTweetsStalled.json": "stalled"}
-	userPages  = map[string]string{"PaginatedUsers.json": "", "PaginatedUsersStalled.json": "stalled"}
+	tweetPages = map[string]string{"PaginatedTweets.json": "", "PaginatedTweetsStalled.json": "stalled", "PaginatedTweetsSearchCapacity.json": "search_capacity"}
+	userPages  = map[string]string{"PaginatedUsers.json": "", "PaginatedUsersStalled.json": "stalled", "PaginatedUsersSearchCapacity.json": "search_capacity"}
 )
 
 var endedReads = map[string]struct {

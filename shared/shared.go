@@ -23273,9 +23273,11 @@ type PaginatedTweets struct {
 	// Any of false.
 	Complete bool `json:"complete"`
 	// Present on a last page that X cut short. "stalled" means X returned no new
-	// results 2 times in a row, so the list may hold more.
+	// results 2 times in a row, so the list may hold more. "search_capacity": X search
+	// was busy for 2 pages in a row with no new reply, so more replies may exist. Read
+	// again later without a cursor.
 	//
-	// Any of "stalled".
+	// Any of "stalled", "search_capacity".
 	EndReason     string `json:"endReason"`
 	FilteredCount int64  `json:"filtered_count"`
 	// Present on an empty last page when X shows this account's timeline to nobody.
@@ -23383,9 +23385,11 @@ type PaginatedUsers struct {
 	NextCursor  string        `json:"next_cursor" api:"required"`
 	Users       []UserProfile `json:"users" api:"required"`
 	// Present on a last page that X cut short. "stalled" means X returned no new
-	// results 2 times in a row, so the list may hold more.
+	// results 2 times in a row, so the list may hold more. "search_capacity": X search
+	// was busy for 2 pages in a row with no new reply, so more replies may exist. Read
+	// again later without a cursor.
 	//
-	// Any of "stalled".
+	// Any of "stalled", "search_capacity".
 	EndReason     string `json:"endReason"`
 	FilteredCount int64  `json:"filtered_count"`
 	// What to do next. Only a page with more pages has it, and a final page leaves
