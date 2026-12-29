@@ -1078,13 +1078,19 @@ type EmbeddedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -1178,6 +1184,7 @@ type EmbeddedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -2260,13 +2267,19 @@ type EmbeddedTweetQuotedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -2360,6 +2373,7 @@ type EmbeddedTweetQuotedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -3450,13 +3464,19 @@ type EmbeddedTweetQuotedTweetQuotedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -3550,6 +3570,7 @@ type EmbeddedTweetQuotedTweetQuotedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -4672,13 +4693,19 @@ type EmbeddedTweetQuotedTweetQuotedTweetQuotedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -4768,6 +4795,7 @@ type EmbeddedTweetQuotedTweetQuotedTweetQuotedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -6190,13 +6218,19 @@ type EmbeddedTweetQuotedTweetQuotedTweetRetweetedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -6286,6 +6320,7 @@ type EmbeddedTweetQuotedTweetQuotedTweetRetweetedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -7918,13 +7953,19 @@ type EmbeddedTweetQuotedTweetRetweetedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -8018,6 +8059,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -9158,13 +9200,19 @@ type EmbeddedTweetQuotedTweetRetweetedTweetQuotedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -9254,6 +9302,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweetQuotedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -10682,13 +10731,19 @@ type EmbeddedTweetQuotedTweetRetweetedTweetRetweetedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -10778,6 +10833,7 @@ type EmbeddedTweetQuotedTweetRetweetedTweetRetweetedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -12614,13 +12670,19 @@ type EmbeddedTweetRetweetedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -12714,6 +12776,7 @@ type EmbeddedTweetRetweetedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -13808,13 +13871,19 @@ type EmbeddedTweetRetweetedTweetQuotedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -13908,6 +13977,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -15048,13 +15118,19 @@ type EmbeddedTweetRetweetedTweetQuotedTweetQuotedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -15144,6 +15220,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweetQuotedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -16572,13 +16649,19 @@ type EmbeddedTweetRetweetedTweetQuotedTweetRetweetedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -16668,6 +16751,7 @@ type EmbeddedTweetRetweetedTweetQuotedTweetRetweetedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -18306,13 +18390,19 @@ type EmbeddedTweetRetweetedTweetRetweetedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -18406,6 +18496,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -19554,13 +19645,19 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetQuotedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -19650,6 +19747,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetQuotedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -21082,13 +21180,19 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetRetweetedTweet struct {
 	InReplyToUserID     string                  `json:"inReplyToUserId"`
 	InReplyToUsername   string                  `json:"inReplyToUsername"`
 	Interstitial        SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply      bool                    `json:"isLimitedReply"`
-	IsNoteTweet         bool                    `json:"isNoteTweet"`
-	IsPinned            bool                    `json:"isPinned"`
-	IsQuoteStatus       bool                    `json:"isQuoteStatus"`
-	IsReply             bool                    `json:"isReply"`
-	IsRetweet           bool                    `json:"isRetweet"`
-	IsTranslatable      bool                    `json:"isTranslatable"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -21178,6 +21282,7 @@ type EmbeddedTweetRetweetedTweetRetweetedTweetRetweetedTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
@@ -23491,14 +23596,20 @@ type SearchTweet struct {
 	InReplyToUsername string  `json:"inReplyToUsername"`
 	// The notice x.com covers the post with until the reader views it, such as X's
 	// public interest notice on a post that broke its rules but stays up.
-	Interstitial   SearchTweetInterstitial `json:"interstitial"`
-	IsLimitedReply bool                    `json:"isLimitedReply"`
-	IsNoteTweet    bool                    `json:"isNoteTweet"`
-	IsPinned       bool                    `json:"isPinned"`
-	IsQuoteStatus  bool                    `json:"isQuoteStatus"`
-	IsReply        bool                    `json:"isReply"`
-	IsRetweet      bool                    `json:"isRetweet"`
-	IsTranslatable bool                    `json:"isTranslatable"`
+	Interstitial SearchTweetInterstitial `json:"interstitial"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -23607,6 +23718,7 @@ type SearchTweet struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field

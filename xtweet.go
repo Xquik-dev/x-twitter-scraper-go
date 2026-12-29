@@ -397,14 +397,20 @@ type TweetDetail struct {
 	InReplyToUsername string `json:"inReplyToUsername"`
 	// The notice x.com covers the post with until the reader views it, such as X's
 	// public interest notice on a post that broke its rules but stays up.
-	Interstitial   TweetDetailInterstitial `json:"interstitial"`
-	IsLimitedReply bool                    `json:"isLimitedReply"`
-	IsNoteTweet    bool                    `json:"isNoteTweet"`
-	IsPinned       bool                    `json:"isPinned"`
-	IsQuoteStatus  bool                    `json:"isQuoteStatus"`
-	IsReply        bool                    `json:"isReply"`
-	IsRetweet      bool                    `json:"isRetweet"`
-	IsTranslatable bool                    `json:"isTranslatable"`
+	Interstitial TweetDetailInterstitial `json:"interstitial"`
+	// True when this post row comes from a stored copy instead of a live read from X,
+	// and omitted on live rows. The row shows the post as it was when copied. Text,
+	// engagement counts, and whether the post still exists on X may have changed since
+	// then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+	// posts carry their own `isCopy`, and each row costs the same as a live row.
+	IsCopy         bool `json:"isCopy"`
+	IsLimitedReply bool `json:"isLimitedReply"`
+	IsNoteTweet    bool `json:"isNoteTweet"`
+	IsPinned       bool `json:"isPinned"`
+	IsQuoteStatus  bool `json:"isQuoteStatus"`
+	IsReply        bool `json:"isReply"`
+	IsRetweet      bool `json:"isRetweet"`
+	IsTranslatable bool `json:"isTranslatable"`
 	// Public metadata whose fields are defined by X.
 	JetfuelAttachment map[string]any `json:"jetfuelAttachment"`
 	Lang              string         `json:"lang"`
@@ -509,6 +515,7 @@ type TweetDetail struct {
 		InReplyToUserID        respjson.Field
 		InReplyToUsername      respjson.Field
 		Interstitial           respjson.Field
+		IsCopy                 respjson.Field
 		IsLimitedReply         respjson.Field
 		IsNoteTweet            respjson.Field
 		IsPinned               respjson.Field
