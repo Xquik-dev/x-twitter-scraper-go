@@ -1,0 +1,16 @@
+{
+  "users": [{"id": "1", "name": "Ada", "username": "ada"}],
+  "has_next_page": false,
+  "next_cursor": "",
+  "requested_count": 5,
+  "processed_count": 5,
+  "returned_count": 1,
+  "failed_ids": ["5"],
+  "unprocessed_ids": [],
+  "unavailable_ids": [],
+  "not_found_ids": [],
+  "suspended_ids": [],
+  "filtered_count": 1,
+  "complete": false,
+  "unchecked_count": 2
+}

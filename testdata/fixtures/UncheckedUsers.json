@@ -1,0 +1,8 @@
+{
+  "users": [{"id": "1", "name": "Ada", "username": "ada"}],
+  "has_next_page": true,
+  "next_cursor": "next",
+  "filtered_count": 1,
+  "complete": false,
+  "unchecked_count": 2
+}

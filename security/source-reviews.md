@@ -469,95 +469,95 @@ Finding: Use of unsafe calls should be audited
 604: }
 ```
 
-## G104 in xuser.go:1234
+## G104 in xuser.go:1293
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `1e7626a4200cea0695c6702dd115384d62c964a13c2759958870ab6bfb42d425`
+Source SHA-256: `c0576a5d9bd5183b1376e1de346e47fc9c007f1b156dd86a1e02a8d76ec58186`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-1233: func (u XUserGetVerifiedFollowersResponseUnion) AsXUserGetVerifiedFollowersResponseUserListCoverageResponse() (v XUserGetVerifiedFollowersResponseUserListCoverageResponse) {
-1234: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-1235: 	return
+1292: func (u XUserGetVerifiedFollowersResponseUnion) AsXUserGetVerifiedFollowersResponseUserListCoverageResponse() (v XUserGetVerifiedFollowersResponseUserListCoverageResponse) {
+1293: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+1294: 	return
 ```
 
-## G104 in xuser.go:1229
+## G104 in xuser.go:1288
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `1e7626a4200cea0695c6702dd115384d62c964a13c2759958870ab6bfb42d425`
+Source SHA-256: `c0576a5d9bd5183b1376e1de346e47fc9c007f1b156dd86a1e02a8d76ec58186`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-1228: func (u XUserGetVerifiedFollowersResponseUnion) AsPaginatedUsers() (v shared.PaginatedUsers) {
-1229: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-1230: 	return
+1287: func (u XUserGetVerifiedFollowersResponseUnion) AsPaginatedUsers() (v shared.PaginatedUsers) {
+1288: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+1289: 	return
 ```
 
-## G104 in xuser.go:1038
+## G104 in xuser.go:1082
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `1e7626a4200cea0695c6702dd115384d62c964a13c2759958870ab6bfb42d425`
+Source SHA-256: `c0576a5d9bd5183b1376e1de346e47fc9c007f1b156dd86a1e02a8d76ec58186`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-1037: func (u XUserGetFollowingResponseUnion) AsXUserGetFollowingResponseUserListCoverageResponse() (v XUserGetFollowingResponseUserListCoverageResponse) {
-1038: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-1039: 	return
+1081: func (u XUserGetFollowingResponseUnion) AsXUserGetFollowingResponseUserListCoverageResponse() (v XUserGetFollowingResponseUserListCoverageResponse) {
+1082: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+1083: 	return
 ```
 
-## G104 in xuser.go:1033
+## G104 in xuser.go:1077
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `1e7626a4200cea0695c6702dd115384d62c964a13c2759958870ab6bfb42d425`
+Source SHA-256: `c0576a5d9bd5183b1376e1de346e47fc9c007f1b156dd86a1e02a8d76ec58186`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-1032: func (u XUserGetFollowingResponseUnion) AsPaginatedUsers() (v shared.PaginatedUsers) {
-1033: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-1034: 	return
+1076: func (u XUserGetFollowingResponseUnion) AsPaginatedUsers() (v shared.PaginatedUsers) {
+1077: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+1078: 	return
 ```
 
-## G104 in xuser.go:844
+## G104 in xuser.go:873
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `1e7626a4200cea0695c6702dd115384d62c964a13c2759958870ab6bfb42d425`
+Source SHA-256: `c0576a5d9bd5183b1376e1de346e47fc9c007f1b156dd86a1e02a8d76ec58186`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-843: func (u XUserGetFollowersResponseUnion) AsXUserGetFollowersResponseUserListCoverageResponse() (v XUserGetFollowersResponseUserListCoverageResponse) {
-844: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-845: 	return
+872: func (u XUserGetFollowersResponseUnion) AsXUserGetFollowersResponseUserListCoverageResponse() (v XUserGetFollowersResponseUserListCoverageResponse) {
+873: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+874: 	return
 ```
 
-## G104 in xuser.go:839
+## G104 in xuser.go:868
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `1e7626a4200cea0695c6702dd115384d62c964a13c2759958870ab6bfb42d425`
+Source SHA-256: `c0576a5d9bd5183b1376e1de346e47fc9c007f1b156dd86a1e02a8d76ec58186`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-838: func (u XUserGetFollowersResponseUnion) AsPaginatedUsers() (v shared.PaginatedUsers) {
-839: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-840: 	return
+867: func (u XUserGetFollowersResponseUnion) AsPaginatedUsers() (v shared.PaginatedUsers) {
+868: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+869: 	return
 ```
 
 ## G104 in xtweet.go:3148
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `85fba9fcc9d5e8bca9d93f09cc06509944f56d48ede68dedfc96d688c11f2722`
+Source SHA-256: `66d68b6e8d8430ecc32f49683ddccdfffea721f1430e07412634be16ffce0a9e`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -571,7 +571,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `85fba9fcc9d5e8bca9d93f09cc06509944f56d48ede68dedfc96d688c11f2722`
+Source SHA-256: `66d68b6e8d8430ecc32f49683ddccdfffea721f1430e07412634be16ffce0a9e`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -585,7 +585,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `85fba9fcc9d5e8bca9d93f09cc06509944f56d48ede68dedfc96d688c11f2722`
+Source SHA-256: `66d68b6e8d8430ecc32f49683ddccdfffea721f1430e07412634be16ffce0a9e`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -599,7 +599,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `85fba9fcc9d5e8bca9d93f09cc06509944f56d48ede68dedfc96d688c11f2722`
+Source SHA-256: `66d68b6e8d8430ecc32f49683ddccdfffea721f1430e07412634be16ffce0a9e`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -609,60 +609,60 @@ Finding: Errors unhandled
 2096: 	return
 ```
 
-## G104 in xlist.go:352
+## G104 in xlist.go:382
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `25145de6f2111ee4920bd442320c7c6dd3591861062b317f010406895cafbeb1`
+Source SHA-256: `7d7603469ca23cd1c8d939753e51069e62df60bded68ac8deed0b5bbade8743d`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-351: func (u XListGetMembersResponseUnion) AsXListGetMembersResponseUserListCoverageResponse() (v XListGetMembersResponseUserListCoverageResponse) {
-352: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-353: 	return
+381: func (u XListGetMembersResponseUnion) AsXListGetMembersResponseUserListCoverageResponse() (v XListGetMembersResponseUserListCoverageResponse) {
+382: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+383: 	return
 ```
 
-## G104 in xlist.go:347
+## G104 in xlist.go:377
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `25145de6f2111ee4920bd442320c7c6dd3591861062b317f010406895cafbeb1`
+Source SHA-256: `7d7603469ca23cd1c8d939753e51069e62df60bded68ac8deed0b5bbade8743d`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-346: func (u XListGetMembersResponseUnion) AsPaginatedUsers() (v shared.PaginatedUsers) {
-347: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-348: 	return
+376: func (u XListGetMembersResponseUnion) AsPaginatedUsers() (v shared.PaginatedUsers) {
+377: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+378: 	return
 ```
 
-## G104 in xlist.go:158
+## G104 in xlist.go:173
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `25145de6f2111ee4920bd442320c7c6dd3591861062b317f010406895cafbeb1`
+Source SHA-256: `7d7603469ca23cd1c8d939753e51069e62df60bded68ac8deed0b5bbade8743d`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-157: func (u XListGetFollowersResponseUnion) AsXListGetFollowersResponseUserListCoverageResponse() (v XListGetFollowersResponseUserListCoverageResponse) {
-158: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-159: 	return
+172: func (u XListGetFollowersResponseUnion) AsXListGetFollowersResponseUserListCoverageResponse() (v XListGetFollowersResponseUserListCoverageResponse) {
+173: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+174: 	return
 ```
 
-## G104 in xlist.go:153
+## G104 in xlist.go:168
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `25145de6f2111ee4920bd442320c7c6dd3591861062b317f010406895cafbeb1`
+Source SHA-256: `7d7603469ca23cd1c8d939753e51069e62df60bded68ac8deed0b5bbade8743d`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-152: func (u XListGetFollowersResponseUnion) AsPaginatedUsers() (v shared.PaginatedUsers) {
-153: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-154: 	return
+167: func (u XListGetFollowersResponseUnion) AsPaginatedUsers() (v shared.PaginatedUsers) {
+168: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+169: 	return
 ```
 
 ## G104 in xaccountconnectionattempt.go:158
@@ -819,39 +819,39 @@ Finding: Errors unhandled
 20: 	}))
 ```
 
-## G104 in shared/shared.go:25199
+## G104 in shared/shared.go:25216
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-25198: func (u SearchTweetSportsContextScheduledAtMsUnion) AsString() (v string) {
-25199: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-25200: 	return
+25215: func (u SearchTweetSportsContextScheduledAtMsUnion) AsString() (v string) {
+25216: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+25217: 	return
 ```
 
-## G104 in shared/shared.go:25194
+## G104 in shared/shared.go:25211
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-25193: func (u SearchTweetSportsContextScheduledAtMsUnion) AsFloat() (v float64) {
-25194: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
-25195: 	return
+25210: func (u SearchTweetSportsContextScheduledAtMsUnion) AsFloat() (v float64) {
+25211: 	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+25212: 	return
 ```
 
 ## G104 in shared/shared.go:23049
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -865,7 +865,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -879,7 +879,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -893,7 +893,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -907,7 +907,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -921,7 +921,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -935,7 +935,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -949,7 +949,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -963,7 +963,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -977,7 +977,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -991,7 +991,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1005,7 +1005,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1019,7 +1019,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1033,7 +1033,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1047,7 +1047,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1061,7 +1061,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1075,7 +1075,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1089,7 +1089,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1103,7 +1103,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1117,7 +1117,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1131,7 +1131,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1145,7 +1145,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1159,7 +1159,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1173,7 +1173,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1187,7 +1187,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1201,7 +1201,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1215,7 +1215,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1229,7 +1229,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1243,7 +1243,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1257,7 +1257,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1918,7 +1918,7 @@ Finding: Expect WriteFile permissions to be 0600 or less
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1932,7 +1932,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1946,7 +1946,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -1960,7 +1960,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `9fcb769be449299b967db83ee241a1e0971ed5da417b78e3a8aedb87520a075c`
+Source SHA-256: `455484645a05383efe00a81953c39191fb4aaf224366c0d1073d59df34d95edc`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 

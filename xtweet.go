@@ -4225,7 +4225,8 @@ type XTweetGetFavoritersParams struct {
 	HasWebsite param.Opt[bool] `query:"hasWebsite,omitzero" json:"-"`
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
-	// Maximum follower count. Missing counts pass this maximum.
+	// Maximum follower count. Profiles missing a follower count are omitted, cost
+	// nothing, and count toward unchecked_count with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -4734,7 +4735,8 @@ type XTweetGetRetweetersParams struct {
 	IncludeRetweetTimestamp param.Opt[bool] `query:"includeRetweetTimestamp,omitzero" json:"-"`
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
-	// Maximum follower count. Missing counts pass this maximum.
+	// Maximum follower count. Profiles missing a follower count are omitted, cost
+	// nothing, and count toward unchecked_count with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`

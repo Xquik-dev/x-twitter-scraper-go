@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `shared.PaginatedUsers`, the five user and list response union types, and `XUserGetBatchResponse` now expose optional `Complete` and `UncheckedCount` fields across all 16 user-list and batch-lookup `GET` endpoints. Use `JSON.Complete.Valid()` and `JSON.UncheckedCount.Valid()` to distinguish omitted fields from explicit `false` or `0` values. The API sends `false` and a positive count only when requested profile filters could not assess at least one profile. No client methods or request parameters change.
+
 - Request URLs that resolve to another scheme, host, or effective port return an error before authentication headers are added or the request is sent. Same-origin protocol-relative URLs now resolve with the configured base URL scheme, while relative paths under the configured base prefix and same-origin absolute URLs continue working as before.
 - To export an offline HTML table, set `Format` to `DrawExportParamsFormatHtml` for draws, `ExtractionExportResultsParamsFormatHtml` for extraction results, or `ActivityExportParamsFormatHtml` for activity logs.
 - `client.X.Tweets.Translate` now returns a null `Translation` when X has no translation or the post is already in that language. The new `Message` says which, and both cost nothing. Existing code still compiles, with `Translation` empty and `res.JSON.Translation.Valid()` false.

@@ -23386,21 +23386,38 @@ type PaginatedUsers struct {
 	// results 2 times in a row, so the list may hold more.
 	//
 	// Any of "stalled".
-	EndReason     string `json:"endReason"`
-	FilteredCount int64  `json:"filtered_count"`
+	EndReason string `json:"endReason"`
+	// Profiles confirmed not to match the requested filters. Present only when a
+	// profile filter is sent, and separate from UncheckedCount.
+	FilteredCount int64 `json:"filtered_count"`
+	// Present as false only when UncheckedCount is positive because a profile lacked a
+	// count or creation date for the requested filters. Confirmed matches stay in
+	// Users. Follow NextCursor while HasNextPage is true, and retry the same page
+	// request later to recover unchecked profiles. Check JSON.Complete.Valid() for
+	// presence.
+	Complete bool `json:"complete"`
+	// Number of profiles the requested filters could not assess because a required
+	// count or account creation date was missing. Present only when at least 1 profile
+	// could not be checked, and separate from FilteredCount. Confirmed matches stay in
+	// Users, and unchecked profiles cost nothing. Follow NextCursor while HasNextPage
+	// is true, and retry the same page request later to recover unchecked profiles.
+	// Deduplicate recovered rows by ID. Check JSON.UncheckedCount.Valid() for presence.
+	UncheckedCount int64 `json:"unchecked_count"`
 	// What to do next. Only a page with more pages has it, and a final page leaves
 	// it out.
 	NextStep string `json:"next_step"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		HasNextPage   respjson.Field
-		NextCursor    respjson.Field
-		Users         respjson.Field
-		EndReason     respjson.Field
-		FilteredCount respjson.Field
-		NextStep      respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		HasNextPage    respjson.Field
+		NextCursor     respjson.Field
+		Users          respjson.Field
+		EndReason      respjson.Field
+		FilteredCount  respjson.Field
+		Complete       respjson.Field
+		UncheckedCount respjson.Field
+		NextStep       respjson.Field
+		ExtraFields    map[string]respjson.Field
+		raw            string
 	} `json:"-"`
 }
 

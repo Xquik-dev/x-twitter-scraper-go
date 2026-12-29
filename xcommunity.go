@@ -1327,7 +1327,8 @@ type XCommunityGetMembersParams struct {
 	HasWebsite param.Opt[bool] `query:"hasWebsite,omitzero" json:"-"`
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
-	// Maximum follower count. Missing counts pass this maximum.
+	// Maximum follower count. Profiles missing a follower count are omitted, cost
+	// nothing, and count toward unchecked_count with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -1392,7 +1393,8 @@ type XCommunityGetModeratorsParams struct {
 	HasWebsite param.Opt[bool] `query:"hasWebsite,omitzero" json:"-"`
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
-	// Maximum follower count. Missing counts pass this maximum.
+	// Maximum follower count. Profiles missing a follower count are omitted, cost
+	// nothing, and count toward unchecked_count with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -1711,7 +1713,8 @@ type XCommunitySearchMembersParams struct {
 	HasWebsite param.Opt[bool] `query:"hasWebsite,omitzero" json:"-"`
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
-	// Maximum follower count. A profile without a count passes.
+	// Maximum follower count. Profiles missing a follower count are omitted, cost
+	// nothing, and count toward unchecked_count with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`

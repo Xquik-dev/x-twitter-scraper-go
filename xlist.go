@@ -126,6 +126,19 @@ type XListGetFollowersResponseUnion struct {
 	// This field is from variant [shared.PaginatedUsers],
 	// [XListGetFollowersResponseUserListCoverageResponse].
 	FilteredCount int64 `json:"filtered_count"`
+	// Present as false only when UncheckedCount is positive because a profile lacked a
+	// count or creation date for the requested filters. Confirmed matches stay in
+	// Users. Follow NextCursor while HasNextPage is true, and retry the same page
+	// request later to recover unchecked profiles. Check JSON.Complete.Valid() for
+	// presence.
+	Complete bool `json:"complete"`
+	// Number of profiles the requested filters could not assess because a required
+	// count or account creation date was missing. Present only when at least 1 profile
+	// could not be checked, and separate from FilteredCount. Confirmed matches stay in
+	// Users, and unchecked profiles cost nothing. Follow NextCursor while HasNextPage
+	// is true, and retry the same page request later to recover unchecked profiles.
+	// Deduplicate recovered rows by ID. Check JSON.UncheckedCount.Valid() for presence.
+	UncheckedCount int64 `json:"unchecked_count"`
 	// This field is from variant [XListGetFollowersResponseUserListCoverageResponse].
 	Diagnostic XListGetFollowersResponseUserListCoverageResponseDiagnostic `json:"diagnostic"`
 	// This field is from variant [shared.PaginatedUsers],
@@ -142,6 +155,8 @@ type XListGetFollowersResponseUnion struct {
 		WindowComplete respjson.Field
 		Users          respjson.Field
 		FilteredCount  respjson.Field
+		Complete       respjson.Field
+		UncheckedCount respjson.Field
 		Diagnostic     respjson.Field
 		EndReason      respjson.Field
 		NextStep       respjson.Field
@@ -320,6 +335,19 @@ type XListGetMembersResponseUnion struct {
 	// This field is from variant [shared.PaginatedUsers],
 	// [XListGetMembersResponseUserListCoverageResponse].
 	FilteredCount int64 `json:"filtered_count"`
+	// Present as false only when UncheckedCount is positive because a profile lacked a
+	// count or creation date for the requested filters. Confirmed matches stay in
+	// Users. Follow NextCursor while HasNextPage is true, and retry the same page
+	// request later to recover unchecked profiles. Check JSON.Complete.Valid() for
+	// presence.
+	Complete bool `json:"complete"`
+	// Number of profiles the requested filters could not assess because a required
+	// count or account creation date was missing. Present only when at least 1 profile
+	// could not be checked, and separate from FilteredCount. Confirmed matches stay in
+	// Users, and unchecked profiles cost nothing. Follow NextCursor while HasNextPage
+	// is true, and retry the same page request later to recover unchecked profiles.
+	// Deduplicate recovered rows by ID. Check JSON.UncheckedCount.Valid() for presence.
+	UncheckedCount int64 `json:"unchecked_count"`
 	// This field is from variant [XListGetMembersResponseUserListCoverageResponse].
 	Diagnostic XListGetMembersResponseUserListCoverageResponseDiagnostic `json:"diagnostic"`
 	// This field is from variant [shared.PaginatedUsers],
@@ -336,6 +364,8 @@ type XListGetMembersResponseUnion struct {
 		WindowComplete respjson.Field
 		Users          respjson.Field
 		FilteredCount  respjson.Field
+		Complete       respjson.Field
+		UncheckedCount respjson.Field
 		Diagnostic     respjson.Field
 		EndReason      respjson.Field
 		NextStep       respjson.Field
@@ -1097,7 +1127,8 @@ type XListGetFollowersParams struct {
 	HasWebsite param.Opt[bool] `query:"hasWebsite,omitzero" json:"-"`
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
-	// Maximum follower count. Missing counts pass this maximum.
+	// Maximum follower count. Profiles missing a follower count are omitted, cost
+	// nothing, and count toward unchecked_count with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -1187,7 +1218,8 @@ type XListGetMembersParams struct {
 	HasWebsite param.Opt[bool] `query:"hasWebsite,omitzero" json:"-"`
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
-	// Maximum follower count. Missing counts pass this maximum.
+	// Maximum follower count. Profiles missing a follower count are omitted, cost
+	// nothing, and count toward unchecked_count with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
