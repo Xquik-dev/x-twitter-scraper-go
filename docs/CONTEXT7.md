@@ -40,10 +40,10 @@ client := xtwitterscraper.NewClient(
 
 Keep API keys, bearer tokens, webhook secrets, user credentials, and local runtime secrets private. Never put them in source files or examples. Never commit, log, or post them in issues.
 
-Public reads and search run on Xquik's own infrastructure with an Xquik API key or prepaid guest wallet and no connected X account.
+Public reads need no X developer account and no connected X account.
 For prepaid accountless access from USD 10 to USD 250 with no signup, generate a UUID v4 `Idempotency-Key` with `uuidgen` and pass the returned guest key through `option.WithAPIKey` per the [Guest Wallets guide](https://docs.xquik.com/guides/guest-wallets).
 For per-call HTTP 402 reads with Tempo USDC on the 21 fixed-price `x-payment-info` GET routes only (excluding search and timelines), follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
-Connected X accounts serve only posting and write actions such as creating posts, replies, likes, reposts, bookmarks, follows, media uploads, and direct messages.
+Posting and other writes need a connected X account.
 Manage connected accounts at [dashboard.xquik.com/en/x-accounts](https://dashboard.xquik.com/en/x-accounts).
 For AI agent workflows, connect to the remote MCP server at `https://xquik.com/mcp` per the [MCP guide](https://docs.xquik.com/mcp/overview).
 Migrating from TwitterAPI.io (discontinued 2026-12-19)? Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
