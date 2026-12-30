@@ -1625,11 +1625,11 @@ type FollowerAuditSignal struct {
 	ID      string  `json:"id" api:"required"`
 	Percent float64 `json:"percent" api:"required"`
 	Points  int64   `json:"points" api:"required"`
-	// Counts this signal needs that X sent for none of the followers read. When
-	// present, Count and Percent read 0, so treat them as unknown rather than zero.
-	// Even when omitted, Count and Percent still cover all followers read, including
-	// those with an unknown count, so Percent can read low when some counts are
-	// missing.
+	// Counts this signal needs that are known for fewer than half of the followers
+	// read. When present, Count and Percent read 0, so treat them as unknown rather
+	// than zero. When omitted, Count is the number of followers that match this
+	// signal, and Percent is their share of the followers whose needed counts are
+	// known.
 	//
 	// Any of "followers", "following", "likes", "listed", "posts".
 	UnknownCounts []string `json:"unknownCounts"`
@@ -1690,8 +1690,8 @@ type AuditedFollower struct {
 	// Account that runs an automated follower, when X names it.
 	Owner      string `json:"owner"`
 	PictureURL string `json:"pictureUrl"`
-	// Counts X did not send for this follower. Each listed count reads 0, so treat it
-	// as unknown rather than zero. No audit signal or score uses a listed count.
+	// Counts unavailable for this follower. Each listed count reads 0, so treat it as
+	// unknown rather than zero. No audit signal or score uses a listed count.
 	//
 	// Any of "followers", "following", "likes", "posts".
 	UnknownCounts []string `json:"unknownCounts"`
