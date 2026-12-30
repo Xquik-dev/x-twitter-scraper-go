@@ -138,7 +138,7 @@ type XListGetFollowersResponseUnion struct {
 	// Users, and unchecked profiles cost nothing. Follow NextCursor while HasNextPage
 	// is true, and retry the same page request later to recover unchecked profiles.
 	// Deduplicate recovered rows by ID. Check JSON.UncheckedCount.Valid() for presence.
-	UncheckedCount int64 `json:"unchecked_count"`
+	UncheckedCount int64 `json:"uncheckedCount"`
 	// This field is from variant [XListGetFollowersResponseUserListCoverageResponse].
 	Diagnostic XListGetFollowersResponseUserListCoverageResponseDiagnostic `json:"diagnostic"`
 	// This field is from variant [shared.PaginatedUsers],
@@ -347,7 +347,7 @@ type XListGetMembersResponseUnion struct {
 	// Users, and unchecked profiles cost nothing. Follow NextCursor while HasNextPage
 	// is true, and retry the same page request later to recover unchecked profiles.
 	// Deduplicate recovered rows by ID. Check JSON.UncheckedCount.Valid() for presence.
-	UncheckedCount int64 `json:"unchecked_count"`
+	UncheckedCount int64 `json:"uncheckedCount"`
 	// This field is from variant [XListGetMembersResponseUserListCoverageResponse].
 	Diagnostic XListGetMembersResponseUserListCoverageResponseDiagnostic `json:"diagnostic"`
 	// This field is from variant [shared.PaginatedUsers],
@@ -1128,7 +1128,7 @@ type XListGetFollowersParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -1219,7 +1219,7 @@ type XListGetMembersParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`

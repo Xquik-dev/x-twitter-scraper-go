@@ -776,7 +776,7 @@ type XUserGetBatchResponse struct {
 	// matches stay in Users and count in ReturnedCount. Unchecked profiles are omitted
 	// and cost nothing. Retry the lookup later to recover unchecked profiles and
 	// deduplicate recovered rows by ID. Check JSON.UncheckedCount.Valid() for presence.
-	UncheckedCount int64 `json:"unchecked_count"`
+	UncheckedCount int64 `json:"uncheckedCount"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		FailedIDs      respjson.Field
@@ -838,7 +838,7 @@ type XUserGetFollowersResponseUnion struct {
 	// Users, and unchecked profiles cost nothing. Follow NextCursor while HasNextPage
 	// is true, and retry the same page request later to recover unchecked profiles.
 	// Deduplicate recovered rows by ID. Check JSON.UncheckedCount.Valid() for presence.
-	UncheckedCount int64 `json:"unchecked_count"`
+	UncheckedCount int64 `json:"uncheckedCount"`
 	// This field is from variant [XUserGetFollowersResponseUserListCoverageResponse].
 	Diagnostic XUserGetFollowersResponseUserListCoverageResponseDiagnostic `json:"diagnostic"`
 	// This field is from variant [shared.PaginatedUsers],
@@ -1047,7 +1047,7 @@ type XUserGetFollowingResponseUnion struct {
 	// Users, and unchecked profiles cost nothing. Follow NextCursor while HasNextPage
 	// is true, and retry the same page request later to recover unchecked profiles.
 	// Deduplicate recovered rows by ID. Check JSON.UncheckedCount.Valid() for presence.
-	UncheckedCount int64 `json:"unchecked_count"`
+	UncheckedCount int64 `json:"uncheckedCount"`
 	// This field is from variant [XUserGetFollowingResponseUserListCoverageResponse].
 	Diagnostic XUserGetFollowingResponseUserListCoverageResponseDiagnostic `json:"diagnostic"`
 	// This field is from variant [shared.PaginatedUsers],
@@ -1257,7 +1257,7 @@ type XUserGetVerifiedFollowersResponseUnion struct {
 	// Users, and unchecked profiles cost nothing. Follow NextCursor while HasNextPage
 	// is true, and retry the same page request later to recover unchecked profiles.
 	// Deduplicate recovered rows by ID. Check JSON.UncheckedCount.Valid() for presence.
-	UncheckedCount int64 `json:"unchecked_count"`
+	UncheckedCount int64 `json:"uncheckedCount"`
 	// This field is from variant
 	// [XUserGetVerifiedFollowersResponseUserListCoverageResponse].
 	Diagnostic XUserGetVerifiedFollowersResponseUserListCoverageResponseDiagnostic `json:"diagnostic"`
@@ -3983,7 +3983,7 @@ type XUserGetBatchParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -4057,7 +4057,7 @@ type XUserGetFollowersParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -4145,7 +4145,7 @@ type XUserGetFollowersYouKnowParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -4222,7 +4222,7 @@ type XUserGetFollowingParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -5054,7 +5054,7 @@ type XUserGetSearchParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -5340,7 +5340,7 @@ type XUserGetVerifiedFollowersParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -5429,7 +5429,7 @@ type XUserGetAffiliatesParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -6027,7 +6027,7 @@ type XUserGetSimilarParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`
@@ -6095,7 +6095,7 @@ type XUserGetSubscriptionsParams struct {
 	// Match a location substring, ignoring case.
 	LocationContains param.Opt[string] `query:"locationContains,omitzero" json:"-"`
 	// Maximum follower count. Profiles missing a follower count are omitted, cost
-	// nothing, and count toward unchecked_count with complete set to false.
+	// nothing, and count toward uncheckedCount with complete set to false.
 	MaxFollowers param.Opt[int64] `query:"maxFollowers,omitzero" json:"-"`
 	// Profiles may follow at most this many accounts.
 	MaxFollowing param.Opt[int64] `query:"maxFollowing,omitzero" json:"-"`

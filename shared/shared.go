@@ -23402,7 +23402,7 @@ type PaginatedUsers struct {
 	// Users, and unchecked profiles cost nothing. Follow NextCursor while HasNextPage
 	// is true, and retry the same page request later to recover unchecked profiles.
 	// Deduplicate recovered rows by ID. Check JSON.UncheckedCount.Valid() for presence.
-	UncheckedCount int64 `json:"unchecked_count"`
+	UncheckedCount int64 `json:"uncheckedCount"`
 	// What to do next. Only a page with more pages has it, and a final page leaves
 	// it out.
 	NextStep string `json:"next_step"`

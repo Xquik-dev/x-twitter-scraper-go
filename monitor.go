@@ -49,7 +49,7 @@ func NewMonitorService(opts ...option.RequestOption) (r MonitorService) {
 }
 
 // Creates an account monitor. Monitors are unlimited. Active monitors check every
-// 1 second and cost 30 credits per hour. Events and webhook deliveries are
+// 1 second and cost 40 credits per hour. Events and webhook deliveries are
 // included. Creation requires available credits for the first hourly charge and
 // username lookup.
 func (r *MonitorService) New(ctx context.Context, body MonitorNewParams, opts ...option.RequestOption) (res *MonitorNewResponse, err error) {
@@ -86,7 +86,7 @@ func (r *MonitorService) Update(ctx context.Context, id string, body MonitorUpda
 // Creates the monitor if it does not exist, or updates it if it does. Send the same
 // call twice & you still have 1 monitor. A new monitor answers 201 & an update
 // answers 200. Both carry Created, so you know which one ran. Creating needs the
-// credits of the first hour, then costs 30 credits an hour. A stopped monitor turns
+// 40 credits of the first hour, then costs 40 credits an hour. A stopped monitor turns
 // back on & counts as created. Updating is free & replaces the event types. It
 // changes the name only when you send one.
 func (r *MonitorService) Upsert(ctx context.Context, username string, body MonitorUpsertParams, opts ...option.RequestOption) (res *MonitorUpsertResponse, err error) {

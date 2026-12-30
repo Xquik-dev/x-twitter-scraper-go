@@ -57,8 +57,8 @@ func TestUncheckedProfilesInBatch(t *testing.T) {
 
 func TestUncheckedProfileFieldPresence(t *testing.T) {
 	for body, present := range map[string]bool{
-		`{}`:                                     false,
-		`{"complete":false,"unchecked_count":0}`: true,
+		`{}`:                                    false,
+		`{"complete":false,"uncheckedCount":0}`: true,
 	} {
 		var page xtwitterscraper.PaginatedUsers
 		var batch xtwitterscraper.XUserGetBatchResponse
