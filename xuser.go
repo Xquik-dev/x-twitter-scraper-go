@@ -1453,6 +1453,14 @@ type FollowerAudit struct {
 	Classes []FollowerAuditClass `json:"classes" api:"required"`
 	// Followers who joined X in the same UTC week.
 	Cohorts []FollowerAuditCohort `json:"cohorts" api:"required"`
+	// Counts in this audit that come from a stored copy that may be a few minutes old,
+	// currently limited to likes. Present only when at least 1 follower's count came
+	// from that copy, and omitted otherwise. All other fields are live. If a follower's
+	// count is missing from the copy too, it appears in that follower's UnknownCounts
+	// as before.
+	//
+	// Any of "likes".
+	CopiedCounts []string `json:"copiedCounts"`
 	// How many of the account's followers the audit read.
 	Coverage FollowerAuditCoverage `json:"coverage" api:"required"`
 	// Every follower the audit read, newest first.
@@ -1461,8 +1469,9 @@ type FollowerAudit struct {
 	Languages []FollowerValueCount `json:"languages" api:"required"`
 	// How many followers share each profile place.
 	Places []FollowerValueCount `json:"places" api:"required"`
-	// The audit's quality grade & score.
-	Quality FollowerAuditQuality `json:"quality" api:"required"`
+	// Overall quality score and grade for the followers read. Omitted when there were
+	// no followers to read.
+	Quality FollowerAuditQuality `json:"quality"`
 	// How many followers matched each signal.
 	Signals []FollowerAuditSignal `json:"signals" api:"required"`
 	// The followers with the most followers of their own.
@@ -1475,6 +1484,7 @@ type FollowerAudit struct {
 		ArrivalBands respjson.Field
 		Classes      respjson.Field
 		Cohorts      respjson.Field
+		CopiedCounts respjson.Field
 		Coverage     respjson.Field
 		Followers    respjson.Field
 		Languages    respjson.Field
