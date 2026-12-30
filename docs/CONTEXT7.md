@@ -104,7 +104,7 @@ Business costs USD 199 for 1,670,000 credits at USD 0.00012 per result and saves
 Unused monthly credits carry over.
 Most reads cost 1 credit per delivered result, live trend reads cost 1 credit per request, analyzed posts cost 2 credits, and X Articles cost 5 credits.
 Tweets and replies cost 30 credits (plus 2 credits per started media MB), DMs and standard writes cost 10 credits, and X sign-in for writes costs 10 credits when needed.
-Active monitors cost 30 credits per active monitor-hour, with events and webhooks included.
+Active account and post monitors cost 40 credits per active monitor-hour, and active keyword monitors cost 60 credits per active monitor-hour, with events and webhooks included.
 Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours.
 They check quieter accounts about every 10 seconds.
 Tweet monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks.
