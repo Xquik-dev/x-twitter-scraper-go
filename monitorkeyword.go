@@ -129,25 +129,52 @@ type MonitorKeywordNewResponse struct {
 	// Why Xquik paused this keyword monitor. The balance could not pay an hour, so add
 	// credits & resume. Absent when the monitor is active or you paused it yourself.
 	PausedReason constant.InsufficientCredits `json:"pausedReason" default:"insufficient_credits"`
+	// Accounts named with `from:` in the query that Xquik cannot read on X right now
+	// because they are missing, suspended, or not public. The monitor keeps checking
+	// the other accounts, retries each listed account every 5 minutes, and removes it
+	// automatically when it can be read again. Present only for monitors whose query
+	// names nothing but `from:` accounts, and absent when all of them can be read.
+	UnreadableAuthors []MonitorKeywordNewResponseUnreadableAuthor `json:"unreadableAuthors"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID            respjson.Field
-		CreatedAt     respjson.Field
-		EventTypes    respjson.Field
-		IsActive      respjson.Field
-		NextBillingAt respjson.Field
-		Query         respjson.Field
-		Name          respjson.Field
-		PausedAt      respjson.Field
-		PausedReason  respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		ID                respjson.Field
+		CreatedAt         respjson.Field
+		EventTypes        respjson.Field
+		IsActive          respjson.Field
+		NextBillingAt     respjson.Field
+		Query             respjson.Field
+		Name              respjson.Field
+		PausedAt          respjson.Field
+		PausedReason      respjson.Field
+		UnreadableAuthors respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
 	} `json:"-"`
 }
 
 // Returns the unmodified JSON received from the API
 func (r MonitorKeywordNewResponse) RawJSON() string { return r.JSON.raw }
 func (r *MonitorKeywordNewResponse) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type MonitorKeywordNewResponseUnreadableAuthor struct {
+	// When Xquik first could not read this account, in UTC.
+	Since time.Time `json:"since" api:"required" format:"date-time"`
+	// Lowercase X username from the query.
+	Username string `json:"username" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Since       respjson.Field
+		Username    respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r MonitorKeywordNewResponseUnreadableAuthor) RawJSON() string { return r.JSON.raw }
+func (r *MonitorKeywordNewResponseUnreadableAuthor) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
@@ -168,25 +195,52 @@ type MonitorKeywordGetResponse struct {
 	// Why Xquik paused this keyword monitor. The balance could not pay an hour, so add
 	// credits & resume. Absent when the monitor is active or you paused it yourself.
 	PausedReason constant.InsufficientCredits `json:"pausedReason" default:"insufficient_credits"`
+	// Accounts named with `from:` in the query that Xquik cannot read on X right now
+	// because they are missing, suspended, or not public. The monitor keeps checking
+	// the other accounts, retries each listed account every 5 minutes, and removes it
+	// automatically when it can be read again. Present only for monitors whose query
+	// names nothing but `from:` accounts, and absent when all of them can be read.
+	UnreadableAuthors []MonitorKeywordGetResponseUnreadableAuthor `json:"unreadableAuthors"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID            respjson.Field
-		CreatedAt     respjson.Field
-		EventTypes    respjson.Field
-		IsActive      respjson.Field
-		NextBillingAt respjson.Field
-		Query         respjson.Field
-		Name          respjson.Field
-		PausedAt      respjson.Field
-		PausedReason  respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		ID                respjson.Field
+		CreatedAt         respjson.Field
+		EventTypes        respjson.Field
+		IsActive          respjson.Field
+		NextBillingAt     respjson.Field
+		Query             respjson.Field
+		Name              respjson.Field
+		PausedAt          respjson.Field
+		PausedReason      respjson.Field
+		UnreadableAuthors respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
 	} `json:"-"`
 }
 
 // Returns the unmodified JSON received from the API
 func (r MonitorKeywordGetResponse) RawJSON() string { return r.JSON.raw }
 func (r *MonitorKeywordGetResponse) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type MonitorKeywordGetResponseUnreadableAuthor struct {
+	// When Xquik first could not read this account, in UTC.
+	Since time.Time `json:"since" api:"required" format:"date-time"`
+	// Lowercase X username from the query.
+	Username string `json:"username" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Since       respjson.Field
+		Username    respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r MonitorKeywordGetResponseUnreadableAuthor) RawJSON() string { return r.JSON.raw }
+func (r *MonitorKeywordGetResponseUnreadableAuthor) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
@@ -207,25 +261,52 @@ type MonitorKeywordUpdateResponse struct {
 	// Why Xquik paused this keyword monitor. The balance could not pay an hour, so add
 	// credits & resume. Absent when the monitor is active or you paused it yourself.
 	PausedReason constant.InsufficientCredits `json:"pausedReason" default:"insufficient_credits"`
+	// Accounts named with `from:` in the query that Xquik cannot read on X right now
+	// because they are missing, suspended, or not public. The monitor keeps checking
+	// the other accounts, retries each listed account every 5 minutes, and removes it
+	// automatically when it can be read again. Present only for monitors whose query
+	// names nothing but `from:` accounts, and absent when all of them can be read.
+	UnreadableAuthors []MonitorKeywordUpdateResponseUnreadableAuthor `json:"unreadableAuthors"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID            respjson.Field
-		CreatedAt     respjson.Field
-		EventTypes    respjson.Field
-		IsActive      respjson.Field
-		NextBillingAt respjson.Field
-		Query         respjson.Field
-		Name          respjson.Field
-		PausedAt      respjson.Field
-		PausedReason  respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		ID                respjson.Field
+		CreatedAt         respjson.Field
+		EventTypes        respjson.Field
+		IsActive          respjson.Field
+		NextBillingAt     respjson.Field
+		Query             respjson.Field
+		Name              respjson.Field
+		PausedAt          respjson.Field
+		PausedReason      respjson.Field
+		UnreadableAuthors respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
 	} `json:"-"`
 }
 
 // Returns the unmodified JSON received from the API
 func (r MonitorKeywordUpdateResponse) RawJSON() string { return r.JSON.raw }
 func (r *MonitorKeywordUpdateResponse) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type MonitorKeywordUpdateResponseUnreadableAuthor struct {
+	// When Xquik first could not read this account, in UTC.
+	Since time.Time `json:"since" api:"required" format:"date-time"`
+	// Lowercase X username from the query.
+	Username string `json:"username" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Since       respjson.Field
+		Username    respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r MonitorKeywordUpdateResponseUnreadableAuthor) RawJSON() string { return r.JSON.raw }
+func (r *MonitorKeywordUpdateResponseUnreadableAuthor) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
@@ -268,25 +349,52 @@ type MonitorKeywordListResponseMonitor struct {
 	// Why Xquik paused this keyword monitor. The balance could not pay an hour, so add
 	// credits & resume. Absent when the monitor is active or you paused it yourself.
 	PausedReason constant.InsufficientCredits `json:"pausedReason" default:"insufficient_credits"`
+	// Accounts named with `from:` in the query that Xquik cannot read on X right now
+	// because they are missing, suspended, or not public. The monitor keeps checking
+	// the other accounts, retries each listed account every 5 minutes, and removes it
+	// automatically when it can be read again. Present only for monitors whose query
+	// names nothing but `from:` accounts, and absent when all of them can be read.
+	UnreadableAuthors []MonitorKeywordListResponseMonitorUnreadableAuthor `json:"unreadableAuthors"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID            respjson.Field
-		CreatedAt     respjson.Field
-		EventTypes    respjson.Field
-		IsActive      respjson.Field
-		NextBillingAt respjson.Field
-		Query         respjson.Field
-		Name          respjson.Field
-		PausedAt      respjson.Field
-		PausedReason  respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		ID                respjson.Field
+		CreatedAt         respjson.Field
+		EventTypes        respjson.Field
+		IsActive          respjson.Field
+		NextBillingAt     respjson.Field
+		Query             respjson.Field
+		Name              respjson.Field
+		PausedAt          respjson.Field
+		PausedReason      respjson.Field
+		UnreadableAuthors respjson.Field
+		ExtraFields       map[string]respjson.Field
+		raw               string
 	} `json:"-"`
 }
 
 // Returns the unmodified JSON received from the API
 func (r MonitorKeywordListResponseMonitor) RawJSON() string { return r.JSON.raw }
 func (r *MonitorKeywordListResponseMonitor) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type MonitorKeywordListResponseMonitorUnreadableAuthor struct {
+	// When Xquik first could not read this account, in UTC.
+	Since time.Time `json:"since" api:"required" format:"date-time"`
+	// Lowercase X username from the query.
+	Username string `json:"username" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Since       respjson.Field
+		Username    respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r MonitorKeywordListResponseMonitorUnreadableAuthor) RawJSON() string { return r.JSON.raw }
+func (r *MonitorKeywordListResponseMonitorUnreadableAuthor) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
