@@ -27,6 +27,10 @@ func TestResponsesDecodeTheNewFields(t *testing.T) {
 				{"Subscription.Status", "active"},
 				{"Subscription.Tier", "pro"},
 				{"CreditInfo.AutoTopupStopped", false},
+				{"MonitorBilling.CreditsPerActiveMonitorHour", "60"},
+				{"MonitorBilling.CreditsPerMonitorHour.Account", "40"},
+				{"MonitorBilling.CreditsPerMonitorHour.Keyword", "60"},
+				{"MonitorBilling.CreditsPerMonitorHour.Post", "40"},
 			},
 		},
 		{
