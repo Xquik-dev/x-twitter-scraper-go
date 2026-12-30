@@ -1625,14 +1625,23 @@ type FollowerAuditSignal struct {
 	ID      string  `json:"id" api:"required"`
 	Percent float64 `json:"percent" api:"required"`
 	Points  int64   `json:"points" api:"required"`
+	// Counts this signal needs that X sent for none of the followers read. When
+	// present, Count and Percent read 0, so treat them as unknown rather than zero.
+	// Even when omitted, Count and Percent still cover all followers read, including
+	// those with an unknown count, so Percent can read low when some counts are
+	// missing.
+	//
+	// Any of "followers", "following", "likes", "listed", "posts".
+	UnknownCounts []string `json:"unknownCounts"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		Count       respjson.Field
-		ID          respjson.Field
-		Percent     respjson.Field
-		Points      respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		Count         respjson.Field
+		ID            respjson.Field
+		Percent       respjson.Field
+		Points        respjson.Field
+		UnknownCounts respjson.Field
+		ExtraFields   map[string]respjson.Field
+		raw           string
 	} `json:"-"`
 }
 
@@ -1681,24 +1690,30 @@ type AuditedFollower struct {
 	// Account that runs an automated follower, when X names it.
 	Owner      string `json:"owner"`
 	PictureURL string `json:"pictureUrl"`
+	// Counts X did not send for this follower. Each listed count reads 0, so treat it
+	// as unknown rather than zero. No audit signal or score uses a listed count.
+	//
+	// Any of "followers", "following", "likes", "posts".
+	UnknownCounts []string `json:"unknownCounts"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		Class       respjson.Field
-		Followers   respjson.Field
-		Following   respjson.Field
-		ID          respjson.Field
-		Likes       respjson.Field
-		Name        respjson.Field
-		Position    respjson.Field
-		Posts       respjson.Field
-		Score       respjson.Field
-		Signals     respjson.Field
-		UserName    respjson.Field
-		JoinedAtMs  respjson.Field
-		Owner       respjson.Field
-		PictureURL  respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		Class         respjson.Field
+		Followers     respjson.Field
+		Following     respjson.Field
+		ID            respjson.Field
+		Likes         respjson.Field
+		Name          respjson.Field
+		Position      respjson.Field
+		Posts         respjson.Field
+		Score         respjson.Field
+		Signals       respjson.Field
+		UserName      respjson.Field
+		JoinedAtMs    respjson.Field
+		Owner         respjson.Field
+		PictureURL    respjson.Field
+		UnknownCounts respjson.Field
+		ExtraFields   map[string]respjson.Field
+		raw           string
 	} `json:"-"`
 }
 
