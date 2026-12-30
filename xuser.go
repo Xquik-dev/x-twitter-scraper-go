@@ -1858,12 +1858,18 @@ type XUserGetInsightsResponse struct {
 	// quotes. A rate is null when nothing divides it, such as a profile without posts
 	// of its own.
 	Insights XUserGetInsightsResponseInsights `json:"insights" api:"required"`
-	// Says why the report has counts only.
+	// Set to stalled when a search request could not run or time ran out before
+	// finishing. More results may exist, so call again later.
+	EndReason string `json:"endReason"`
+	// Summary note shown when the account's posts are private (so the report
+	// returns counts only) or when the report stopped early with fewer posts
+	// than requested. Omitted otherwise.
 	Message string `json:"message"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Insights    respjson.Field
 		Message     respjson.Field
+		EndReason   respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
@@ -1909,6 +1915,11 @@ type XUserGetInsightsResponseInsights struct {
 	UserID string `json:"userId" api:"required"`
 	// Username of that profile.
 	UserName string `json:"userName" api:"required"`
+	// Lists ["viewCount"] when no sampled post has a view count, so averages.views
+	// reads 0 as unknown while medianViews and engagementPerView are null, and is
+	// omitted when any sampled post has a view count, in which case the three view
+	// metrics cover only posts with views.
+	UnknownCounts []string `json:"unknownCounts"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		AccountAgeDays    respjson.Field
@@ -1925,6 +1936,7 @@ type XUserGetInsightsResponseInsights struct {
 		TopPostID         respjson.Field
 		UserID            respjson.Field
 		UserName          respjson.Field
+		UnknownCounts     respjson.Field
 		ExtraFields       map[string]respjson.Field
 		raw               string
 	} `json:"-"`

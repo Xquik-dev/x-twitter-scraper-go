@@ -23305,6 +23305,10 @@ type PaginatedTweets struct {
 	//
 	// Any of true.
 	WindowComplete bool `json:"windowComplete"`
+	// Requested post IDs X reports as unavailable or not visible. No post is returned
+	// for them, and they cost nothing. Reads that failed and can be retried appear
+	// in failed_ids instead. Absent when empty.
+	UnavailableIDs []string `json:"unavailable_ids" operation:"getBatchTweets"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage    respjson.Field
@@ -23321,6 +23325,7 @@ type PaginatedTweets struct {
 		SearchedQuery  respjson.Field
 		TopicFilter    respjson.Field
 		WindowComplete respjson.Field
+		UnavailableIDs respjson.Field
 		ExtraFields    map[string]respjson.Field
 		raw            string
 	} `json:"-"`
@@ -23406,6 +23411,9 @@ type PaginatedUsers struct {
 	// What to do next. Only a page with more pages has it, and a final page leaves
 	// it out.
 	NextStep string `json:"next_step"`
+	// Number of accounts X counted on this page without returning their profiles.
+	// When X lists no accounts for the post, this equals the repost count X reported.
+	HiddenUsers int64 `json:"hiddenUsers" operation:"getTweetRetweeters"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage    respjson.Field
@@ -23416,6 +23424,7 @@ type PaginatedUsers struct {
 		Complete       respjson.Field
 		UncheckedCount respjson.Field
 		NextStep       respjson.Field
+		HiddenUsers    respjson.Field
 		ExtraFields    map[string]respjson.Field
 		raw            string
 	} `json:"-"`

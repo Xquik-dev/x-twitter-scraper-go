@@ -37,8 +37,9 @@ type goPackage struct {
 }
 
 type sdkReader struct {
-	packages map[string]*goPackage
-	problems map[string]bool
+	operationID string
+	packages    map[string]*goPackage
+	problems    map[string]bool
 }
 
 func readSDK(root fs.FS) (sdkReader, error) {
@@ -189,6 +190,9 @@ func (r sdkReader) structure(pkg string, structure *ast.StructType, tag string, 
 				tags = reflect.StructTag(text)
 			}
 		}
+		if id := tags.Get("operation"); id != "" && id != r.operationID {
+			continue
+		}
 		wire, tagged := tags.Lookup(tag)
 		options := strings.Split(wire, ",")
 		name := options[0]
@@ -236,11 +240,13 @@ func isPackage(expression ast.Expr, name string) bool {
 	return ok && ident.Name == name
 }
 
-func (r sdkReader) operation(operation apicheck.SDKOperation) (operationShapes, bool) {
+func (r sdkReader) operation(operation apicheck.SDKOperation, operationID string) (operationShapes, bool) {
 	shapes := operationShapes{query: objectOf(map[string]field{})}
 	function := operation.Function
 	if results := function.Type.Results; results != nil && len(results.List) > 1 && types.ExprString(results.List[0].Type) != "*http.Response" {
-		shapes.response = r.shape(rootPackage, results.List[0].Type, "json", nil)
+		response := r
+		response.operationID = operationID
+		shapes.response = response.shape(rootPackage, results.List[0].Type, "json", nil)
 	}
 	if len(operation.Call.Args) < 4 || isPackage(operation.Call.Args[3], "nil") {
 		return shapes, true

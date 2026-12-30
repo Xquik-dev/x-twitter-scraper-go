@@ -160,7 +160,7 @@ func check(root fs.FS, baseURL option.RequestOption, source string, client *http
 		if !ok {
 			continue
 		}
-		got, readable := sdk.operation(operation)
+		got, readable := sdk.operation(operation, api.OperationID)
 		if !readable {
 			problems = append(problems, fmt.Sprintf("%s:%d passes request params whose type the field check cannot read. Pass the method's own params argument.", operation.Position.Filename, operation.Position.Line))
 			continue

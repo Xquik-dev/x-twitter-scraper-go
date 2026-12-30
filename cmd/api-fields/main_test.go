@@ -863,3 +863,13 @@ func TestUnreadableSpecShapesFail(t *testing.T) {
 	expectFailures(t, edgeTree(`[{"reason": 1, "differences": ["GET /x request extra y"]}]`), edgeSpec(),
 		"accepted-field-differences.json is not valid. It must be a JSON list of groups, each with only a reason string and a list of strings named differences.")
 }
+
+func TestSharedResponseFieldByOperation(t *testing.T) {
+	source := strings.Replace(sharedSource, "type UserProfile struct {", "type UserProfile struct {\nHiddenUsers int64 `json:\"hiddenUsers\" operation:\"getTweet\"`", 1)
+	root := sdkTree("[]", map[string]string{"shared/shared.go": source})
+	spec := baseSpec()
+	expectFailures(t, root, spec, "GET /api/v1/x/tweets/{tweetId} response extra author.hiddenUsers", nextStep)
+
+	path(spec, "components", "schemas", "UserProfile", "properties")["hiddenUsers"] = map[string]any{"type": "integer"}
+	expectFailures(t, root, spec, "POST /api/v1/x/media response missing hiddenUsers", nextStep)
+}

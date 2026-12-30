@@ -210,8 +210,8 @@ func (r *XTweetService) GetRetweeterIDs(ctx context.Context, id string, query XT
 	return res, err
 }
 
-// Lists reposting profiles. Optional timestamps come from the newest profile page.
-// Extra reads add latency. Missing or failed matches leave null timestamps.
+// Returns a post's reposters. The created field is the account's creation time.
+// Timestamp lookups make the request slower.
 func (r *XTweetService) GetRetweeters(ctx context.Context, id string, query XTweetGetRetweetersParams, opts ...option.RequestOption) (res *shared.PaginatedUsers, err error) {
 	opts = slices.Concat(r.options, opts)
 	if id == "" {
@@ -3489,12 +3489,16 @@ type XTweetGetRetweeterIDsResponse struct {
 	// What to do next. Only a page with more pages has it, and a final page leaves
 	// it out.
 	NextStep string `json:"next_step"`
+	// Number of accounts X counted on this page without returning their profiles.
+	// When X lists no accounts for the post, this equals the repost count X reported.
+	HiddenUsers int64 `json:"hiddenUsers"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		HasNextPage respjson.Field
 		IDs         respjson.Field
 		NextCursor  respjson.Field
 		NextStep    respjson.Field
+		HiddenUsers respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
