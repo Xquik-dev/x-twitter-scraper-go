@@ -13,8 +13,8 @@ import (
 
 func TestDmHistorySaysItLeavesOutEncryptedMessages(t *testing.T) {
 	for body, sent := range map[string]bool{
-		`{"messages":[],"has_next_page":false,"next_cursor":"","encrypted_messages_included":false}`: true,
-		`{"messages":[],"has_next_page":false,"next_cursor":""}`:                                     false,
+		`{"messages":[],"has_next_page":false,"next_cursor":"","encryptedMessagesIncluded":false}`: true,
+		`{"messages":[],"has_next_page":false,"next_cursor":""}`:                                   false,
 	} {
 		var history xtwitterscraper.XDmGetHistoryResponse
 		if err := json.Unmarshal([]byte(body), &history); err != nil {

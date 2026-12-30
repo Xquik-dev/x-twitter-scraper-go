@@ -98,7 +98,7 @@ func (r *XDmService) Send(ctx context.Context, userID string, params XDmSendPara
 type XDmGetHistoryResponse struct {
 	// Always false. Indicates that encrypted direct messages are excluded from this
 	// response and Xquik cannot tell whether any exist.
-	EncryptedMessagesIncluded bool                           `json:"encrypted_messages_included" api:"required"`
+	EncryptedMessagesIncluded bool                           `json:"encryptedMessagesIncluded" api:"required"`
 	HasNextPage               bool                           `json:"has_next_page" api:"required"`
 	Messages                  []XDmGetHistoryResponseMessage `json:"messages" api:"required"`
 	NextCursor                string                         `json:"next_cursor" api:"required"`
