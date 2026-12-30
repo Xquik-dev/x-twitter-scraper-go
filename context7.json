@@ -26,7 +26,7 @@
     "Read README.md and docs/CONTEXT7.md for installation, authentication, first requests, TwitterAPI.io migration, webhooks, and Go workflows.",
     "Read https://xquik.com/llms.txt and https://docs.xquik.com/llms.txt for the full Xquik product and documentation index.",
     "New users can sign up at https://dashboard.xquik.com/en/signup. Prepaid Guest Wallets (UUID v4 Idempotency-Key) cover eligible public reads including search at https://docs.xquik.com/guides/guest-wallets. Direct MPP HTTP 402 covers only the 21 fixed-price x-payment-info GET routes at https://docs.xquik.com/mpp/quickstart, never search or timelines.",
-    "Public reads and search run on Xquik's own infrastructure without a connected X account. Connected X accounts serve only posting and write actions.",
+    "Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.",
     "For Go pagination, pass Limit to client.X.Tweets.Search and pass PageSize to timeline, follower, following, and reply reads such as client.X.Users.GetTweets, client.X.Users.GetFollowers, client.X.Users.GetFollowing, and client.X.Tweets.GetReplies.",
     "For remote agent access, connect to https://xquik.com/mcp (Code Mode tools: docs, search, execute, whoami) per https://docs.xquik.com/mcp/overview. The MCP server is separate from this REST SDK and supports OAuth 2.1 or XQUIK_API_KEY.",
     "For TwitterAPI.io (discontinued 2026-12-19) migration in Go, follow https://docs.xquik.com/alternatives/twitterapi-io.",
