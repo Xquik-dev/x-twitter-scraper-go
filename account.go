@@ -161,7 +161,7 @@ type AccountGetResponseMonitorBilling struct {
 	UnlimitedSlots bool `json:"unlimitedSlots" api:"required"`
 	// Hourly credits charged for 1 active monitor of each kind. It is a monitor's only
 	// charge.
-	CreditsPerMonitorHour AccountGetResponseMonitorBillingCreditsPerMonitorHour `json:"creditsPerMonitorHour"`
+	CreditsPerMonitorHour AccountGetResponseMonitorBillingCreditsPerMonitorHour `json:"creditsPerMonitorHour" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ActiveDailyEstimate         respjson.Field
