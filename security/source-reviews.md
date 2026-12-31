@@ -557,7 +557,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `85fba9fcc9d5e8bca9d93f09cc06509944f56d48ede68dedfc96d688c11f2722`
+Source SHA-256: `9a39b135fd139335ea4dcab6d83a22e9703db6f980f63e39df4d40ebf0f6f257`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -571,7 +571,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `85fba9fcc9d5e8bca9d93f09cc06509944f56d48ede68dedfc96d688c11f2722`
+Source SHA-256: `9a39b135fd139335ea4dcab6d83a22e9703db6f980f63e39df4d40ebf0f6f257`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -585,7 +585,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `85fba9fcc9d5e8bca9d93f09cc06509944f56d48ede68dedfc96d688c11f2722`
+Source SHA-256: `9a39b135fd139335ea4dcab6d83a22e9703db6f980f63e39df4d40ebf0f6f257`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
@@ -599,7 +599,7 @@ Finding: Errors unhandled
 
 Generated best-effort As variant conversion, signature returns a value without an error channel. README response union contract and numeric/string/connection variant regressions preserve this behavior. Successful network JSON responses are parsed by encoding/json decoder before model conversion.
 
-Source SHA-256: `85fba9fcc9d5e8bca9d93f09cc06509944f56d48ede68dedfc96d688c11f2722`
+Source SHA-256: `9a39b135fd139335ea4dcab6d83a22e9703db6f980f63e39df4d40ebf0f6f257`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
