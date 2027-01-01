@@ -483,7 +483,7 @@ Each metered operation deducts from the same shared credit balance.
 | Active keyword monitor | Flat 60 credits per active monitor-hour (1,440 credits a day, regardless of monitor count). Keyword searches can take an hour or more between checks. Checks, stored events, SSE, and signed webhooks are included. | USD 0.0090 per hour (USD 0.216 a day PAYG, USD 0.0072 per hour on Business) |
 | Empty, failed, or filtered-out reads | 0 credits | USD 0 |
 
-Standard rate limits allow 500 reads per second, 6,000 Xquik changes per 60 seconds, and 120 connected X write actions per 60 seconds (follow and remove-follower actions cap at 20 per minute and 400 per day).
+Standard X (Twitter) API rate limits allow 500 reads per second and 6,000 changes per minute per account, including connected X write actions.
 Read [X (Twitter) API billing](https://docs.xquik.com/guides/billing), [rate limits](https://docs.xquik.com/guides/rate-limits), or [dashboard billing](https://dashboard.xquik.com/en/billing).
 
 ## Questions
