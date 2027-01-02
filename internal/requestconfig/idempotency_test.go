@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"regexp"
 	"strings"
 	"sync"
@@ -17,6 +18,31 @@ import (
 )
 
 var uuidV4Pattern = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`)
+
+func writeTestResponse(t *testing.T, w http.ResponseWriter, body string) {
+	t.Helper()
+	if _, err := io.WriteString(w, body); err != nil {
+		t.Errorf("write response: %v", err)
+	}
+}
+
+func mustParseBaseURL(t *testing.T, raw string) *url.URL {
+	t.Helper()
+	parsed, err := url.Parse(raw)
+	if err != nil {
+		t.Fatalf("parse base URL %q: %v", raw, err)
+	}
+	return parsed
+}
+
+func mustNewRequest(t *testing.T, method, target string, body io.Reader) *http.Request {
+	t.Helper()
+	req, err := http.NewRequestWithContext(context.Background(), method, target, body)
+	if err != nil {
+		t.Fatalf("new request %s %s: %v", method, target, err)
+	}
+	return req
+}
 
 func TestIdempotencyKeyGeneratedForWritesAndOmittedForSafeMethods(t *testing.T) {
 	var mu sync.Mutex
@@ -26,14 +52,11 @@ func TestIdempotencyKeyGeneratedForWritesAndOmittedForSafeMethods(t *testing.T) 
 		seen = append(seen, r.Header.Get("Idempotency-Key"))
 		mu.Unlock()
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = io.WriteString(w, `{}`)
+		writeTestResponse(t, w, `{}`)
 	}))
 	defer server.Close()
 
-	parsedBase, parseErr := http.NewRequest(http.MethodGet, server.URL+"/v1/", nil)
-	if parseErr != nil {
-		t.Fatalf("parse base URL: %v", parseErr)
-	}
+	baseURL := mustParseBaseURL(t, server.URL+"/v1/")
 
 	methods := []string{
 		http.MethodGet,
@@ -46,14 +69,11 @@ func TestIdempotencyKeyGeneratedForWritesAndOmittedForSafeMethods(t *testing.T) 
 		http.MethodDelete,
 	}
 	for _, method := range methods {
-		req, reqErr := http.NewRequestWithContext(context.Background(), method, "draws", nil)
-		if reqErr != nil {
-			t.Fatalf("new request %s: %v", method, reqErr)
-		}
+		req := mustNewRequest(t, method, "draws", nil)
 		cfg := RequestConfig{
 			Context:    context.Background(),
 			Request:    req,
-			BaseURL:    parsedBase.URL,
+			BaseURL:    baseURL,
 			HTTPClient: server.Client(),
 			MaxRetries: 0,
 		}
@@ -96,29 +116,23 @@ func TestIdempotencyKeyReusedAcrossRetries(t *testing.T) {
 			committed[key] = "draw_1"
 			w.Header().Set("Retry-After-Ms", "1")
 			w.WriteHeader(http.StatusServiceUnavailable)
-			_, _ = io.WriteString(w, `{"error":"service_unavailable"}`)
+			writeTestResponse(t, w, `{"error":"service_unavailable"}`)
 			return
 		}
 		if _, ok := committed[key]; !ok {
 			committed[key] = "draw_2"
 		}
-		_, _ = io.WriteString(w, `{"id":"`+committed[key]+`"}`)
+		writeTestResponse(t, w, `{"id":"`+committed[key]+`"}`)
 	}))
 	defer server.Close()
 
-	baseReq, err := http.NewRequest(http.MethodGet, server.URL+"/v1/", nil)
-	if err != nil {
-		t.Fatalf("parse base URL: %v", err)
-	}
-	req, err := http.NewRequestWithContext(context.Background(), http.MethodPost, "draws", strings.NewReader(`{"tweetUrl":"https://x.com/a/status/1"}`))
-	if err != nil {
-		t.Fatalf("new request: %v", err)
-	}
+	baseURL := mustParseBaseURL(t, server.URL+"/v1/")
+	req := mustNewRequest(t, http.MethodPost, "draws", strings.NewReader(`{"tweetUrl":"https://x.com/a/status/1"}`))
 	var res map[string]string
 	cfg := RequestConfig{
 		Context:          context.Background(),
 		Request:          req,
-		BaseURL:          baseReq.URL,
+		BaseURL:          baseURL,
 		HTTPClient:       server.Client(),
 		MaxRetries:       2,
 		ResponseBodyInto: &res,
@@ -147,22 +161,22 @@ func TestIdempotencyKeyPreservesCallerHeaderAndStopsOnConflict(t *testing.T) {
 			conflictAttempts++
 			w.Header().Set("x-should-retry", "false")
 			w.WriteHeader(http.StatusConflict)
-			_, _ = io.WriteString(w, `{"error":"idempotency_conflict"}`)
+			writeTestResponse(t, w, `{"error":"idempotency_conflict"}`)
 			return
 		}
 		seenKey = r.Header.Get("Idempotency-Key")
-		_, _ = io.WriteString(w, `{}`)
+		writeTestResponse(t, w, `{}`)
 	}))
 	defer server.Close()
 
-	baseReq, _ := http.NewRequest(http.MethodGet, server.URL+"/v1/", nil)
+	baseURL := mustParseBaseURL(t, server.URL+"/v1/")
 
-	req, _ := http.NewRequestWithContext(context.Background(), http.MethodPost, "draws", nil)
+	req := mustNewRequest(t, http.MethodPost, "draws", nil)
 	req.Header.Set("idempotency-key", "caller-key-1")
 	cfg := RequestConfig{
 		Context:    context.Background(),
 		Request:    req,
-		BaseURL:    baseReq.URL,
+		BaseURL:    baseURL,
 		HTTPClient: server.Client(),
 		MaxRetries: 2,
 	}
@@ -173,11 +187,11 @@ func TestIdempotencyKeyPreservesCallerHeaderAndStopsOnConflict(t *testing.T) {
 		t.Fatalf("expected caller-key-1, got %q", seenKey)
 	}
 
-	conflictReq, _ := http.NewRequestWithContext(context.Background(), http.MethodPost, "conflict", nil)
+	conflictReq := mustNewRequest(t, http.MethodPost, "conflict", nil)
 	conflictCfg := RequestConfig{
 		Context:    context.Background(),
 		Request:    conflictReq,
-		BaseURL:    baseReq.URL,
+		BaseURL:    baseURL,
 		HTTPClient: server.Client(),
 		MaxRetries: 2,
 	}
@@ -196,12 +210,12 @@ func TestIdempotencyKeyGenerationError(t *testing.T) {
 	}
 	defer func() { randRead = orig }()
 
-	baseReq, _ := http.NewRequest(http.MethodGet, "https://api.example.test/v1/", nil)
-	req, _ := http.NewRequestWithContext(context.Background(), http.MethodPost, "draws", nil)
+	baseURL := mustParseBaseURL(t, "https://api.example.test/v1/")
+	req := mustNewRequest(t, http.MethodPost, "draws", nil)
 	cfg := RequestConfig{
 		Context:    context.Background(),
 		Request:    req,
-		BaseURL:    baseReq.URL,
+		BaseURL:    baseURL,
 		HTTPClient: http.DefaultClient,
 		MaxRetries: 0,
 	}
