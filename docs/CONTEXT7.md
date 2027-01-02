@@ -103,7 +103,7 @@ Pro costs USD 99 for 770,000 credits at USD 0.000129 per result and saves 14% ve
 Business costs USD 199 for 1,670,000 credits at USD 0.00012 per result and saves 20% versus pay-as-you-go.
 Unused monthly credits carry over.
 Most reads cost 1 credit per delivered result, live trend reads cost 1 credit per request, analyzed posts cost 2 credits, and X Articles cost 5 credits.
-Tweets and replies cost 30 credits (plus 2 credits per started media MB), DMs and standard writes cost 10 credits, and X sign-in for writes costs 10 credits when needed.
+Tweets and replies cost 30 credits (plus 2 credits per started media MB), and DMs and standard writes cost 10 credits. When a write needs a fresh X sign-in, each sign-in costs 10 credits (up to 2 sign-ins per write, refunded if sign-in fails, and kept in `signInCredits` if sign-in succeeds before X refuses the write).
 Active account and post monitors cost 40 credits per active monitor-hour, and active keyword monitors cost 60 credits per active monitor-hour, with events and webhooks included.
 Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours.
 They check quieter accounts about every 10 seconds.
@@ -114,10 +114,7 @@ Compare X (Twitter) API pricing in the [billing guide](https://docs.xquik.com/gu
 
 Report bugs or request features through MCP or `POST /api/v1/support/tickets` (`client.Support.Tickets.New` and `client.Support.Tickets.Reply`) using 1 random UUID v4 `Idempotency-Key` per ticket or reply, reused only on identical retries. Check replies with `GET /api/v1/support/tickets/{id}` and follow up with `POST /api/v1/support/tickets/{id}/messages`.
 
-Xquik enforces 3 standard X (Twitter) API rate limit windows per user.
-Reads allow 500 requests per second.
-Xquik changes allow 6,000 requests per 60 seconds.
-Connected X (Twitter) write actions allow 120 requests per 60 seconds.
+Standard X (Twitter) API rate limits allow 500 reads per second and 6,000 changes per minute per account, including connected X write actions.
 Responses return `RateLimit-Policy`, `RateLimit`, and `Retry-After` on HTTP 429.
 Read the [rate limit guide](https://docs.xquik.com/guides/rate-limits) for recovery details.
 
