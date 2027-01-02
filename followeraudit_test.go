@@ -7,6 +7,7 @@ package xtwitterscraper_test
 import (
 	"context"
 	"net/http"
+	"slices"
 	"testing"
 
 	"github.com/Xquik-dev/x-twitter-scraper-go"
@@ -52,6 +53,34 @@ func TestXUserGetFollowerAuditFixture(t *testing.T) {
 			follower.PictureURL != "https://pbs.twimg.com/profile_images/1/photo.jpg" || follower.JSON.Owner.Valid() {
 			t.Fatalf("%s[0] = %s", name, follower.RawJSON())
 		}
+	}
+}
+
+func TestXUserGetFollowerAuditUnknownCounts(t *testing.T) {
+	client, _ := fixtureClient(t, "getUserFollowerAuditUnknownCounts.json")
+	res, err := client.X.Users.GetFollowerAudit(context.Background(), "nasa", xtwitterscraper.XUserGetFollowerAuditParams{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	expectDecoded(t, res)
+	audit := res.Audit
+	if !slices.Equal(audit.CopiedCounts, []string{"likes"}) ||
+		len(audit.Signals) != 1 || !slices.Equal(audit.Signals[0].UnknownCounts, []string{"likes"}) ||
+		len(audit.Followers) != 1 || !slices.Equal(audit.Followers[0].UnknownCounts, []string{"likes"}) ||
+		len(audit.TopFollowers) != 1 || audit.TopFollowers[0].JSON.UnknownCounts.Valid() {
+		t.Fatalf("decoded %s", res.RawJSON())
+	}
+}
+
+func TestXUserGetFollowerAuditWithoutFollowersHasNoQuality(t *testing.T) {
+	client, _ := fixtureClient(t, "getUserFollowerAuditNoFollowers.json")
+	res, err := client.X.Users.GetFollowerAudit(context.Background(), "nasa", xtwitterscraper.XUserGetFollowerAuditParams{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	expectDecoded(t, res)
+	if res.Audit.JSON.Quality.Valid() || res.Audit.JSON.CopiedCounts.Valid() || len(res.Audit.Followers) != 0 {
+		t.Fatalf("decoded %s", res.RawJSON())
 	}
 }
 
