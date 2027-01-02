@@ -453,5 +453,11 @@
       "POST /api/v1/x/analysis/viral-score response extra results[].tweet.quoted_tweet.isCopy",
       "POST /api/v1/x/analysis/viral-score response extra results[].tweet.retweeted_tweet.isCopy"
     ]
+  },
+  {
+    "reason": "Live GET /api/v1/x/articles/{tweetId} serves optional article.failedFields, which the pinned .spec-sha predates. Temporary until .spec-sha advances; cmd/api-fields will require removing this entry once .spec-sha updates.",
+    "differences": [
+      "GET /api/v1/x/articles/{tweetId} response extra article.failedFields"
+    ]
   }
 ]
