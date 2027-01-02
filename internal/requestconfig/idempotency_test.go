@@ -30,9 +30,7 @@ func TestIdempotencyKeyGeneratedForWritesAndOmittedForSafeMethods(t *testing.T) 
 	}))
 	defer server.Close()
 
-	baseURL, err := server.URL, error(nil)
-	_ = err
-	parsedBase, parseErr := http.NewRequest(http.MethodGet, baseURL+"/v1/", nil)
+	parsedBase, parseErr := http.NewRequest(http.MethodGet, server.URL+"/v1/", nil)
 	if parseErr != nil {
 		t.Fatalf("parse base URL: %v", parseErr)
 	}
