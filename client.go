@@ -34,7 +34,7 @@ type Client struct {
 	Styles StyleService
 	// AI tweet composition, drafts, writing styles, and radar
 	Radar RadarService
-	// X account monitoring with 1-second checks
+	// X account, keyword, and post monitoring
 	Monitors MonitorService
 	// Activity events from monitored accounts
 	Events EventService

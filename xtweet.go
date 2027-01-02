@@ -297,11 +297,11 @@ func (r *XTweetService) Translate(ctx context.Context, id string, query XTweetTr
 	return res, err
 }
 
-// Tweet author profile. The lookup route always includes follower count and
-// verification state. Other profile fields appear when available.
+// Author profile. Lookups fill a missing follower count from the author's profile
+// when available, and omit fields X does not send.
 type TweetAuthor struct {
-	Followers int64 `json:"followers" api:"required"`
-	Verified  bool  `json:"verified" api:"required"`
+	Followers int64 `json:"followers"`
+	Verified  bool  `json:"verified"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Followers   respjson.Field
@@ -331,8 +331,8 @@ type TweetDetail struct {
 	ViewCount     int64  `json:"viewCount" api:"required"`
 	// Describes an X Article preview and its lifecycle metadata.
 	Article TweetDetailArticle `json:"article"`
-	// Tweet author profile. The lookup route always includes follower count and
-	// verification state. Other profile fields appear when available.
+	// Author profile. Lookups fill a missing follower count from the author's profile
+	// when available, and omit fields X does not send.
 	Author TweetAuthor `json:"author"`
 	// Why the tweet has no author. X serves a suspended or deleted account as an
 	// unavailable user with a reason such as Suspended or NotFound. Omitted when the
@@ -2526,8 +2526,8 @@ type XTweetGetResponse struct {
 	// Full tweet with text, engagement metrics, media, and metadata. A zero metric can
 	// mean X did not report the count.
 	Tweet TweetDetail `json:"tweet" api:"required"`
-	// Tweet author profile. The lookup route always includes follower count and
-	// verification state. Other profile fields appear when available.
+	// Author profile. Lookups fill a missing follower count from the author's profile
+	// when available, and omit fields X does not send.
 	Author TweetAuthor `json:"author"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
