@@ -14,6 +14,7 @@ import (
 var (
 	tweetPages = map[string]string{"PaginatedTweets.json": "", "PaginatedTweetsStalled.json": "stalled"}
 	userPages  = map[string]string{"PaginatedUsers.json": "", "PaginatedUsersStalled.json": "stalled"}
+	idPages    = map[string]string{"PaginatedUserIds.json": "", "PaginatedUserIdsStalled.json": "stalled"}
 )
 
 var endedReads = map[string]struct {
@@ -47,6 +48,27 @@ var endedReads = map[string]struct {
 			return "", nil, err
 		}
 		return res.EndReason, res.AsPaginatedUsers(), nil
+	}},
+	"X.Tweets.GetRetweeterIDs": {idPages, func(client xtwitterscraper.Client) (string, any, error) {
+		res, err := client.X.Tweets.GetRetweeterIDs(context.Background(), "44", xtwitterscraper.XTweetGetRetweeterIDsParams{})
+		if err != nil {
+			return "", nil, err
+		}
+		return res.EndReason, res, nil
+	}},
+	"X.Users.GetFollowerIDs": {idPages, func(client xtwitterscraper.Client) (string, any, error) {
+		res, err := client.X.Users.GetFollowerIDs(context.Background(), "44", xtwitterscraper.XUserGetFollowerIDsParams{})
+		if err != nil {
+			return "", nil, err
+		}
+		return res.EndReason, res, nil
+	}},
+	"X.Users.GetFollowingIDs": {idPages, func(client xtwitterscraper.Client) (string, any, error) {
+		res, err := client.X.Users.GetFollowingIDs(context.Background(), "44", xtwitterscraper.XUserGetFollowingIDsParams{})
+		if err != nil {
+			return "", nil, err
+		}
+		return res.EndReason, res, nil
 	}},
 }
 
