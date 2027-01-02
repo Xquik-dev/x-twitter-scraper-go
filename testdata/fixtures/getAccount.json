@@ -9,10 +9,15 @@
   "monitorsUsed": 3,
   "monitorsAllowed": 9007199254740991,
   "monitorBilling": {
-    "activeDailyEstimate": "2160",
-    "activeHourlyBurn": "90",
-    "creditsPerActiveMonitorDay": "720",
-    "creditsPerActiveMonitorHour": "30",
+    "activeDailyEstimate": "3360",
+    "activeHourlyBurn": "140",
+    "creditsPerActiveMonitorDay": "1440",
+    "creditsPerActiveMonitorHour": "60",
+    "creditsPerMonitorHour": {
+      "account": "40",
+      "keyword": "60",
+      "post": "40"
+    },
     "eventsIncluded": true,
     "instantCheckIntervalSeconds": 1,
     "unlimitedSlots": true

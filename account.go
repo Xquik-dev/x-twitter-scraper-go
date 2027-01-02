@@ -147,9 +147,11 @@ type AccountGetResponseMonitorBilling struct {
 	ActiveDailyEstimate string `json:"activeDailyEstimate" api:"required"`
 	// Credits charged each hour for currently active monitors.
 	ActiveHourlyBurn string `json:"activeHourlyBurn" api:"required"`
-	// Rounded daily estimate for 1 active monitor.
+	// Highest daily credit rate across monitor kinds. Use CreditsPerMonitorHour for
+	// each kind.
 	CreditsPerActiveMonitorDay string `json:"creditsPerActiveMonitorDay" api:"required"`
-	// Hourly credits charged for 1 active monitor.
+	// Highest hourly credit rate across monitor kinds. Use CreditsPerMonitorHour for
+	// each kind.
 	CreditsPerActiveMonitorHour string `json:"creditsPerActiveMonitorHour" api:"required"`
 	// Webhook and event deliveries are included in monitor billing.
 	EventsIncluded bool `json:"eventsIncluded" api:"required"`
@@ -157,6 +159,9 @@ type AccountGetResponseMonitorBilling struct {
 	InstantCheckIntervalSeconds int64 `json:"instantCheckIntervalSeconds" api:"required"`
 	// Monitor slot count is unlimited.
 	UnlimitedSlots bool `json:"unlimitedSlots" api:"required"`
+	// Hourly credits charged for 1 active monitor of each kind. It is a monitor's only
+	// charge.
+	CreditsPerMonitorHour AccountGetResponseMonitorBillingCreditsPerMonitorHour `json:"creditsPerMonitorHour" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ActiveDailyEstimate         respjson.Field
@@ -166,6 +171,7 @@ type AccountGetResponseMonitorBilling struct {
 		EventsIncluded              respjson.Field
 		InstantCheckIntervalSeconds respjson.Field
 		UnlimitedSlots              respjson.Field
+		CreditsPerMonitorHour       respjson.Field
 		ExtraFields                 map[string]respjson.Field
 		raw                         string
 	} `json:"-"`
@@ -174,6 +180,29 @@ type AccountGetResponseMonitorBilling struct {
 // Returns the unmodified JSON received from the API
 func (r AccountGetResponseMonitorBilling) RawJSON() string { return r.JSON.raw }
 func (r *AccountGetResponseMonitorBilling) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type AccountGetResponseMonitorBillingCreditsPerMonitorHour struct {
+	// Hourly credits charged for 1 active account monitor.
+	Account string `json:"account" api:"required"`
+	// Hourly credits charged for 1 active keyword monitor.
+	Keyword string `json:"keyword" api:"required"`
+	// Hourly credits charged for 1 active post monitor.
+	Post string `json:"post" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Account     respjson.Field
+		Keyword     respjson.Field
+		Post        respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r AccountGetResponseMonitorBillingCreditsPerMonitorHour) RawJSON() string { return r.JSON.raw }
+func (r *AccountGetResponseMonitorBillingCreditsPerMonitorHour) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
