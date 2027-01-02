@@ -153,26 +153,40 @@ func (r *WebhookService) Test(ctx context.Context, id string, opts ...option.Req
 
 // Webhook delivery attempt record with status and retry count.
 type Delivery struct {
-	ID             string    `json:"id" api:"required"`
-	Attempts       int64     `json:"attempts" api:"required"`
-	CreatedAt      time.Time `json:"createdAt" api:"required" format:"date-time"`
-	Status         string    `json:"status" api:"required"`
-	StreamEventID  string    `json:"streamEventId" api:"required"`
-	DeliveredAt    time.Time `json:"deliveredAt" format:"date-time"`
-	LastError      string    `json:"lastError"`
-	LastStatusCode int64     `json:"lastStatusCode"`
+	ID            string    `json:"id" api:"required"`
+	Attempts      int64     `json:"attempts" api:"required"`
+	CreatedAt     time.Time `json:"createdAt" api:"required" format:"date-time"`
+	Status        string    `json:"status" api:"required"`
+	StreamEventID string    `json:"streamEventId" api:"required"`
+	DeliveredAt   time.Time `json:"deliveredAt" format:"date-time"`
+	// UTC time when webhook delivery ended undelivered after the 30-day window,
+	// whether after failed attempts or before any attempt.
+	ExhaustedAt time.Time `json:"exhaustedAt" format:"date-time"`
+	// UTC time of the first delivery attempt.
+	FirstAttemptedAt time.Time `json:"firstAttemptedAt" format:"date-time"`
+	LastError        string    `json:"lastError"`
+	LastStatusCode   int64     `json:"lastStatusCode"`
+	// UTC time of the next scheduled retry. Omitted while an attempt is in progress or
+	// after delivery ends.
+	NextRetryAt time.Time `json:"nextRetryAt" format:"date-time"`
+	// True when this delivery came from a manual webhook replay.
+	Replay bool `json:"replay"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID             respjson.Field
-		Attempts       respjson.Field
-		CreatedAt      respjson.Field
-		Status         respjson.Field
-		StreamEventID  respjson.Field
-		DeliveredAt    respjson.Field
-		LastError      respjson.Field
-		LastStatusCode respjson.Field
-		ExtraFields    map[string]respjson.Field
-		raw            string
+		ID               respjson.Field
+		Attempts         respjson.Field
+		CreatedAt        respjson.Field
+		Status           respjson.Field
+		StreamEventID    respjson.Field
+		DeliveredAt      respjson.Field
+		ExhaustedAt      respjson.Field
+		FirstAttemptedAt respjson.Field
+		LastError        respjson.Field
+		LastStatusCode   respjson.Field
+		NextRetryAt      respjson.Field
+		Replay           respjson.Field
+		ExtraFields      map[string]respjson.Field
+		raw              string
 	} `json:"-"`
 }
 
