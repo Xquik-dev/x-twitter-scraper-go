@@ -7,6 +7,7 @@ package requestconfig
 import (
 	"bytes"
 	"context"
+	cryptorand "crypto/rand"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -251,6 +252,28 @@ func applyMiddleware(middleware middleware, next middlewareNext) middlewareNext 
 	}
 }
 
+var randRead = cryptorand.Read
+
+func isIdempotentSafeMethod(method string) bool {
+	switch strings.ToUpper(method) {
+	case http.MethodGet, http.MethodHead, http.MethodOptions, http.MethodTrace:
+		return true
+	default:
+		return false
+	}
+}
+
+func generateIdempotencyKey() (string, error) {
+	var b [16]byte
+	if _, err := randRead(b[:]); err != nil {
+		return "", fmt.Errorf("requestconfig: failed to generate idempotency key: %w", err)
+	}
+	b[6] = (b[6] & 0x0f) | 0x40
+	b[8] = (b[8] & 0x3f) | 0x80
+	return fmt.Sprintf("%08x-%04x-%04x-%04x-%012x",
+		b[0:4], b[4:6], b[6:8], b[8:10], b[10:16]), nil
+}
+
 func shouldRetry(req *http.Request, res *http.Response) bool {
 	if req.Body != nil && req.GetBody == nil {
 		return false
@@ -362,6 +385,14 @@ func (cfg *RequestConfig) Execute() (err error) {
 	}
 	for i := len(cfg.Middlewares) - 1; i >= 0; i -= 1 {
 		handler = applyMiddleware(cfg.Middlewares[i], handler)
+	}
+
+	if !isIdempotentSafeMethod(cfg.Request.Method) && cfg.Request.Header.Get("Idempotency-Key") == "" {
+		key, err := generateIdempotencyKey()
+		if err != nil {
+			return err
+		}
+		cfg.Request.Header.Set("Idempotency-Key", key)
 	}
 
 	shouldSendRetryCount := cfg.Request.Header.Get("X-Stainless-Retry-Count") == "0"
