@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `ExtractionGetResponse.Job` is now `ExtractionJobDetail`, adding `SearchQuery`, `TargetCommunityID`, `TargetTweetID`, `TargetUserID` and `TargetUsername` on an extraction read by ID.
 - `CreditTopupBalanceResponse` adds optional `GrantVisible`, `MaxPollAttempts`, `PollAfterSeconds`, `Status`, and `StatusURL` fields, and `CreditGetTopupStatusResponse` adds optional `GrantVisible`, `MaxPollAttempts`, and `PollAfterSeconds` fields. Call `Valid()` and `Raw()` on the matching `JSON` field metadata to distinguish present values, `null`, and omitted fields.
 - Automatically generate a plain 36-character lowercase UUID v4 `Idempotency-Key` header on non-GET/HEAD/OPTIONS/TRACE requests when omitted, reused across automatic retries while preserving any caller-supplied key.
 - Request URLs that resolve to another scheme, host, or effective port return an error before authentication headers are added or the request is sent. Same-origin protocol-relative URLs now resolve with the configured base URL scheme, while relative paths under the configured base prefix and same-origin absolute URLs continue working as before.
