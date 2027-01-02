@@ -1,7 +1,7 @@
 # X (Twitter) API Golang SDK and scraper by Xquik
 
 Use this typed X (Twitter) API Golang SDK and Golang Twitter scraper (`v0.26.0` on [pkg.go.dev](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go)) as an X (Twitter) API Go client to search tweets and posts, scrape profiles, export followers, stream SSE monitor events, and call 26 write endpoints with `context.Context`.
-Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
+Reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 Pay-as-you-go reads cost USD 0.15 per 1,000 delivered results (USD 0.00015 per credit, USD 10 minimum top-up), Business drops that rate to USD 0.120 per 1,000, empty or failed reads cost 0 credits, and there is no free tier.
 
 ## Install the Twitter API Go SDK
@@ -123,7 +123,7 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 | Read an X profile timeline | `GET /x/users/{id}/tweets` | Pass `PageSize` and `Cursor` to read each page. |
 | Scrape Twitter followers | `GET /x/users/{id}/followers` | Pass `PageSize` or use an extraction for complete datasets. |
 | Scrape following accounts | `GET /x/users/{id}/following` | Pass `PageSize` or use an extraction for complete datasets. |
-| Read tweet replies or threads | `GET /x/tweets/{id}/replies`, `GET /x/tweets/{id}/thread` | Collect public conversations by post ID. |
+| Read tweet replies or threads | `GET /x/tweets/{id}/replies`, `GET /x/tweets/{id}/thread` | Collect conversations by post ID. |
 | Export large X datasets | `POST /extractions` | Poll status, then download CSV, HTML, JSON, Markdown, PDF, TXT, or XLSX results. |
 | Download or upload media | `/x/media/*` | Use typed file helpers. Uploads require a connected X account and `IdempotencyKey`. |
 | Monitor an account or keyword | `POST /monitors`, `POST /monitors/keywords` | Deliver events through [signed HMAC webhooks](https://docs.xquik.com/webhooks/overview) or SSE streams. |
@@ -191,13 +191,13 @@ codex mcp add xquik --url https://xquik.com/mcp --bearer-token-env-var XQUIK_API
 ```
 
 Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for Cursor and Windsurf setup.
-Use `https://xquik.com/mcp?app=claude` for Claude OAuth 2.1, `https://xquik.com/mcp?app=chatgpt` for ChatGPT OAuth 2.1, and `https://docs.xquik.com/mcp` for public docs search.
+Use `https://xquik.com/mcp?app=claude` for Claude OAuth 2.1, `https://xquik.com/mcp?app=chatgpt` for ChatGPT OAuth 2.1, and `https://docs.xquik.com/mcp` for docs search.
 Build on the [OpenAPI spec](https://xquik.com/openapi.json) and [webhooks overview](https://docs.xquik.com/webhooks/overview).
 AI coding tools can read this SDK through [Context7](https://context7.com/xquik-dev/x-twitter-scraper-go), [Xquik llms.txt](https://xquik.com/llms.txt), and [docs llms.txt](https://docs.xquik.com/llms.txt).
 
 ### Prepaid guest wallets
 
-Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund USD 10 to USD 250 with no signup or Xquik account and cover eligible public reads and AI analysis at USD 0.00015 per credit on top-ups.
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund USD 10 to USD 250 with no signup or Xquik account and cover eligible reads and AI analysis at USD 0.00015 per credit on top-ups.
 Confirm the amount with the user before creating a checkout. A `401` or `402` response never starts a checkout.
 Store both the returned `APIKey` and the creation UUID v4 `Idempotency-Key` in a secret manager, and share only `CheckoutURL` with the user.
 
@@ -491,7 +491,7 @@ Read [X (Twitter) API billing](https://docs.xquik.com/guides/billing), [rate lim
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key or a prepaid guest wallet.
+No. Reads need only an Xquik API key or a prepaid guest wallet.
 Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 

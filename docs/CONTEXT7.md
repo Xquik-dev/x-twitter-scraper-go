@@ -40,7 +40,7 @@ client := xtwitterscraper.NewClient(
 
 Keep API keys, bearer tokens, webhook secrets, user credentials, and local runtime secrets private. Never put them in source files or examples. Never commit, log, or post them in issues.
 
-Public reads need no X developer account and no connected X account.
+Reads need no X developer account and no connected X account.
 For prepaid accountless access from USD 10 to USD 250 with no signup, generate a UUID v4 `Idempotency-Key` with `uuidgen` and pass the returned guest key through `option.WithAPIKey` per the [Guest Wallets guide](https://docs.xquik.com/guides/guest-wallets).
 For per-call HTTP 402 reads with Tempo USDC on the 21 fixed-price `x-payment-info` GET routes only (excluding search and timelines), follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
 Posting and other writes need a connected X account.
