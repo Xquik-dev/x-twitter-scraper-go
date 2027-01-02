@@ -69,6 +69,8 @@ func TestNewBodyParamsReachTheBody(t *testing.T) {
 		"MonitorUpdateParams":          {xtwitterscraper.MonitorUpdateParams{Name: xtwitterscraper.String("name")}, map[string]any{"name": "name"}},
 		"MonitorKeywordNewParams":      {xtwitterscraper.MonitorKeywordNewParams{Name: xtwitterscraper.String("name")}, map[string]any{"name": "name"}},
 		"MonitorKeywordUpdateParams":   {xtwitterscraper.MonitorKeywordUpdateParams{Name: xtwitterscraper.String("name")}, map[string]any{"name": "name"}},
+		"XMediaUploadParams":           {xtwitterscraper.XMediaUploadParams{Account: "@elonmusk", URL: xtwitterscraper.String("https://example.com/image.png"), AltText: "A chart of daily active users"}, map[string]any{"alt_text": "A chart of daily active users"}},
+		"XTweetNewParams":              {xtwitterscraper.XTweetNewParams{Account: "@elonmusk", Media: []string{"https://example.com/image.png"}, AltText: "A chart of daily active users"}, map[string]any{"alt_text": "A chart of daily active users"}},
 	}
 	for name, test := range cases {
 		t.Run(name, func(t *testing.T) {

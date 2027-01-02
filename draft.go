@@ -6,6 +6,7 @@ package xtwitterscraper
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -107,15 +108,108 @@ func (r *Draft) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
+type DraftComposer struct {
+	Mode          DraftComposerMode     `json:"mode" api:"required"`
+	Target        string                `json:"target" api:"required"`
+	MediaURLs     []string              `json:"mediaUrls" api:"required"`
+	AccountID     string                `json:"accountId,omitempty"`
+	Audience      DraftComposerAudience `json:"audience,omitempty"`
+	Image         *DraftComposerImage   `json:"image,omitempty"`
+	Length        DraftComposerLength   `json:"length,omitempty"`
+	Opening       string                `json:"opening,omitempty"`
+	StyleUsername string                `json:"styleUsername,omitempty"`
+	Tone          DraftComposerTone     `json:"tone,omitempty"`
+	JSON          struct {
+		Mode          respjson.Field
+		Target        respjson.Field
+		MediaURLs     respjson.Field
+		AccountID     respjson.Field
+		Audience      respjson.Field
+		Image         respjson.Field
+		Length        respjson.Field
+		Opening       respjson.Field
+		StyleUsername respjson.Field
+		Tone          respjson.Field
+		ExtraFields   map[string]respjson.Field
+		raw           string
+	} `json:"-"`
+}
+
+func (r DraftComposer) RawJSON() string { return r.JSON.raw }
+func (r *DraftComposer) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r DraftComposer) MarshalJSON() ([]byte, error) {
+	type shadow DraftComposer
+	if r.MediaURLs == nil {
+		r.MediaURLs = []string{}
+	}
+	return json.Marshal(shadow(r))
+}
+
+type DraftComposerImage struct {
+	Alt     string `json:"alt" api:"required"`
+	DataURL string `json:"dataUrl" api:"required"`
+	Name    string `json:"name" api:"required"`
+	JSON    struct {
+		Alt         respjson.Field
+		DataURL     respjson.Field
+		Name        respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+func (r DraftComposerImage) RawJSON() string { return r.JSON.raw }
+func (r *DraftComposerImage) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type DraftComposerMode string
+
+const (
+	DraftComposerModeTweet DraftComposerMode = "Tweet"
+	DraftComposerModeReply DraftComposerMode = "Reply"
+	DraftComposerModeQuote DraftComposerMode = "Quote"
+)
+
+type DraftComposerAudience string
+
+const (
+	DraftComposerAudienceGeneral    DraftComposerAudience = "general"
+	DraftComposerAudienceDevelopers DraftComposerAudience = "developers"
+	DraftComposerAudienceFounders   DraftComposerAudience = "founders"
+)
+
+type DraftComposerLength string
+
+const (
+	DraftComposerLengthStandard DraftComposerLength = "standard"
+	DraftComposerLengthShort    DraftComposerLength = "short"
+)
+
+type DraftComposerTone string
+
+const (
+	DraftComposerToneDefault DraftComposerTone = "default"
+	DraftComposerToneDirect  DraftComposerTone = "direct"
+	DraftComposerToneCurious DraftComposerTone = "curious"
+)
+
 // Full tweet draft including update timestamp.
 type DraftDetail struct {
-	UpdatedAt time.Time `json:"updatedAt" api:"required" format:"date-time"`
+	UpdatedAt   time.Time      `json:"updatedAt" api:"required" format:"date-time"`
+	Composer    *DraftComposer `json:"composer,omitempty"`
+	HasComposer bool           `json:"hasComposer"`
 	// Fields the request sent that this route does not read, in the order sent. They
 	// changed nothing. The answer leaves this out when the route read every field.
 	IgnoredFields []string `json:"ignoredFields"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		UpdatedAt     respjson.Field
+		Composer      respjson.Field
+		HasComposer   respjson.Field
 		IgnoredFields respjson.Field
 		ExtraFields   map[string]respjson.Field
 		raw           string
@@ -150,8 +244,9 @@ func (r *DraftListResponse) UnmarshalJSON(data []byte) error {
 }
 
 type DraftNewParams struct {
-	Text  string            `json:"text" api:"required"`
-	Topic param.Opt[string] `json:"topic,omitzero"`
+	Text     string            `json:"text" api:"required"`
+	Composer *DraftComposer    `json:"composer,omitzero"`
+	Topic    param.Opt[string] `json:"topic,omitzero"`
 	// Any of "engagement", "followers", "authority", "conversation".
 	Goal DraftNewParamsGoal `json:"goal,omitzero"`
 	paramObj
