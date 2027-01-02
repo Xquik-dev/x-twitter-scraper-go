@@ -1,6 +1,6 @@
 # X (Twitter) API Golang SDK and scraper by Xquik
 
-Use this typed X (Twitter) API Golang SDK and Golang Twitter scraper (`v0.26.0` on [pkg.go.dev](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go)) as an X (Twitter) API Go client to search tweets and posts, scrape profiles, export followers, stream SSE monitor events, and call 26 write endpoints with `context.Context`.
+Use this typed X (Twitter) API Golang SDK and Golang Twitter scraper (`v0.27.0` on [pkg.go.dev](https://pkg.go.dev/github.com/Xquik-dev/x-twitter-scraper-go)) as an X (Twitter) API Go client to search tweets and posts, scrape profiles, export followers, stream SSE monitor events, and call 26 write endpoints with `context.Context`.
 Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 Pay-as-you-go reads cost USD 0.15 per 1,000 delivered results (USD 0.00015 per credit, USD 10 minimum top-up), Business drops that rate to USD 0.120 per 1,000, empty or failed reads cost 0 credits, and there is no free tier.
 
@@ -9,7 +9,7 @@ Pay-as-you-go reads cost USD 0.15 per 1,000 delivered results (USD 0.00015 per c
 Requires Go 1.27.5 or later.
 
 ```sh
-go get 'github.com/Xquik-dev/x-twitter-scraper-go@v0.26.0'
+go get 'github.com/Xquik-dev/x-twitter-scraper-go@v0.27.0'
 ```
 
 ## Scrape tweets with the Golang Twitter scraper
@@ -448,7 +448,7 @@ client := xtwitterscraper.NewClient(option.WithMiddleware(logger))
 Go checks every module download against the public checksum database. Inspect `Origin.Hash` for the tagged commit.
 
 ```sh
-go mod download -json github.com/Xquik-dev/x-twitter-scraper-go@v0.26.0
+go mod download -json github.com/Xquik-dev/x-twitter-scraper-go@v0.27.0
 ```
 
 Releases through `v0.18.1` also attach a signed source archive verifiable with `gh attestation verify`.
@@ -497,7 +497,7 @@ Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/e
 
 ### What Go version and dependencies does this SDK require?
 
-The module requires Go 1.27.5 or later (`go get 'github.com/Xquik-dev/x-twitter-scraper-go@v0.26.0'`).
+The module requires Go 1.27.5 or later (`go get 'github.com/Xquik-dev/x-twitter-scraper-go@v0.27.0'`).
 It uses the standard `net/http` client with `context.Context` on every call and exposes typed structs, `param.Opt[T]` helpers, SSE streaming, and middleware options.
 
 ### How does X (Twitter) API pricing and zero-credit failed reads work?
