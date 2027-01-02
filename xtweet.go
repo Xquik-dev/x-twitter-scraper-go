@@ -3515,6 +3515,11 @@ type XTweetGetRetweeterIDsResponse struct {
 	// X user IDs, newest relationship first.
 	IDs        []string `json:"ids" api:"required"`
 	NextCursor string   `json:"next_cursor" api:"required"`
+	// On the last page, `stalled` means the read stopped without finding more results.
+	// The list may hold more. Read it again later without cursor.
+	//
+	// Any of "stalled".
+	EndReason string `json:"endReason"`
 	// What to do next. Only a page with more pages has it, and a final page leaves
 	// it out.
 	NextStep string `json:"next_step"`
@@ -3523,6 +3528,7 @@ type XTweetGetRetweeterIDsResponse struct {
 		HasNextPage respjson.Field
 		IDs         respjson.Field
 		NextCursor  respjson.Field
+		EndReason   respjson.Field
 		NextStep    respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
