@@ -1,12 +1,12 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
 Security fixes target the latest published release.
 
 Upgrade before reporting behavior from an older release.
 
-## Report A Vulnerability
+## Report a vulnerability
 
 Use [GitHub private vulnerability reporting][private-report].
 
@@ -22,7 +22,7 @@ Maintainers acknowledge reports within 3 business days.
 Maintainers send status updates within 7 business days.
 Disclosure follows confirmation and a fix.
 
-## Security Boundaries
+## Security boundaries
 
 This SDK builds requests and parses documented API responses.
 
@@ -36,7 +36,7 @@ The hosted Xquik service has a separate operational boundary.
 
 This repository excludes private infrastructure and service implementation details.
 
-## Threat Model
+## Threat model
 
 These threats are in scope.
 
@@ -50,7 +50,7 @@ Security controls include redaction tests, CodeQL, race detection, and fuzzing.
 
 `bin/check-local` also verifies dependencies, licenses, and reproducible archives, and measures coverage.
 
-## Response Process
+## Response process
 
 Maintainers triage reports privately.
 

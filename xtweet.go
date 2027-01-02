@@ -254,6 +254,9 @@ func (r *XTweetService) GetThread(ctx context.Context, id string, query XTweetGe
 // country or a language. Pages hold up to 20 tweets, and the list ends at 100.
 // Each tweet costs 1 credit.
 func (r *XTweetService) ListTop(ctx context.Context, query XTweetListTopParams, opts ...option.RequestOption) (res *shared.PaginatedTweets, err error) {
+	if query.PageBudgetMs.Valid() {
+		opts = append(opts, option.WithHeader("X-Xquik-Page-Budget-Ms", query.PageBudgetMs.String()))
+	}
 	opts = slices.Concat(r.options, opts)
 	path := "x/tweets/top"
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, query, &res, opts...)
@@ -294,11 +297,11 @@ func (r *XTweetService) Translate(ctx context.Context, id string, query XTweetTr
 	return res, err
 }
 
-// Tweet author profile. The lookup route always includes follower count and
-// verification state. Other profile fields appear when available.
+// Author profile. Lookups fill a missing follower count from the author's profile
+// when available, and omit fields X does not send.
 type TweetAuthor struct {
-	Followers int64 `json:"followers" api:"required"`
-	Verified  bool  `json:"verified" api:"required"`
+	Followers int64 `json:"followers"`
+	Verified  bool  `json:"verified"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Followers   respjson.Field
@@ -328,8 +331,8 @@ type TweetDetail struct {
 	ViewCount     int64  `json:"viewCount" api:"required"`
 	// Describes an X Article preview and its lifecycle metadata.
 	Article TweetDetailArticle `json:"article"`
-	// Tweet author profile. The lookup route always includes follower count and
-	// verification state. Other profile fields appear when available.
+	// Author profile. Lookups fill a missing follower count from the author's profile
+	// when available, and omit fields X does not send.
 	Author TweetAuthor `json:"author"`
 	// Why the tweet has no author. X serves a suspended or deleted account as an
 	// unavailable user with a reason such as Suspended or NotFound. Omitted when the
@@ -366,6 +369,21 @@ type TweetDetail struct {
 	// Non-subscribers get the preview text & the subscribe link. Omitted on public
 	// posts.
 	ExclusiveContent TweetDetailExclusiveContent `json:"exclusiveContent"`
+	// Present only when Xquik could not return one or more fields on the author or
+	// an embedded post that X has for that account, naming paths such as
+	// author.followers or quoted_tweet.author.createdAt. Omitted on complete rows,
+	// and never lists fields the account does not have or that X withholds.
+	// Optional author fields such as description, location, or pinnedTweetIds may
+	// also be missing without appearing here. A row with failedFields costs 0
+	// credits only when its lookup was sent and failed, or received no answer from
+	// X in time. If the page ran out of time before the lookup finished, or Xquik
+	// was too busy to send the lookup, the row still lists failedFields and is
+	// charged as usual. On a charged row, failedFields means only part of the
+	// profile was returned, and the row costs the same as a basic row. A smaller
+	// page size, a longer page budget, or fewer requests at the same time makes
+	// either case less likely. Every returned row still counts toward page size and
+	// limit.
+	FailedFields []string `json:"failedFields"`
 	// Author-published point, with latitude before longitude.
 	Geo TweetDetailGeo `json:"geo"`
 	// Public metadata whose fields are defined by X.
@@ -482,6 +500,7 @@ type TweetDetail struct {
 		Edit                   respjson.Field
 		Entities               respjson.Field
 		ExclusiveContent       respjson.Field
+		FailedFields           respjson.Field
 		Geo                    respjson.Field
 		GrokShareAttachment    respjson.Field
 		GrokTranslatedPost     respjson.Field
@@ -2463,12 +2482,26 @@ type XTweetNewResponseTarget struct {
 	ID string `json:"id" api:"required"`
 	// Any of "tweet", "user", "community".
 	Type string `json:"type" api:"required"`
+	// Organization affiliation label shown on an X profile.
+	AffiliatesHighlightedLabel shared.UserProfileAffiliatesHighlightedLabel `json:"affiliatesHighlightedLabel"`
+	// Whether X shows a blue verification badge
+	IsBlueVerified bool   `json:"isBlueVerified"`
+	Name           string `json:"name"`
+	ProfilePicture string `json:"profilePicture"`
+	Username       string `json:"username"`
+	VerifiedType   string `json:"verifiedType"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID          respjson.Field
-		Type        respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		ID                         respjson.Field
+		Type                       respjson.Field
+		AffiliatesHighlightedLabel respjson.Field
+		IsBlueVerified             respjson.Field
+		Name                       respjson.Field
+		ProfilePicture             respjson.Field
+		Username                   respjson.Field
+		VerifiedType               respjson.Field
+		ExtraFields                map[string]respjson.Field
+		raw                        string
 	} `json:"-"`
 }
 
@@ -2482,8 +2515,8 @@ type XTweetGetResponse struct {
 	// Full tweet with text, engagement metrics, media, and metadata. A zero metric can
 	// mean X did not report the count.
 	Tweet TweetDetail `json:"tweet" api:"required"`
-	// Tweet author profile. The lookup route always includes follower count and
-	// verification state. Other profile fields appear when available.
+	// Author profile. Lookups fill a missing follower count from the author's profile
+	// when available, and omit fields X does not send.
 	Author TweetAuthor `json:"author"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -2788,12 +2821,26 @@ type XTweetDeleteResponseTarget struct {
 	ID string `json:"id" api:"required"`
 	// Any of "tweet", "user", "community".
 	Type string `json:"type" api:"required"`
+	// Organization affiliation label shown on an X profile.
+	AffiliatesHighlightedLabel shared.UserProfileAffiliatesHighlightedLabel `json:"affiliatesHighlightedLabel"`
+	// Whether X shows a blue verification badge
+	IsBlueVerified bool   `json:"isBlueVerified"`
+	Name           string `json:"name"`
+	ProfilePicture string `json:"profilePicture"`
+	Username       string `json:"username"`
+	VerifiedType   string `json:"verifiedType"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID          respjson.Field
-		Type        respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		ID                         respjson.Field
+		Type                       respjson.Field
+		AffiliatesHighlightedLabel respjson.Field
+		IsBlueVerified             respjson.Field
+		Name                       respjson.Field
+		ProfilePicture             respjson.Field
+		Username                   respjson.Field
+		VerifiedType               respjson.Field
+		ExtraFields                map[string]respjson.Field
+		raw                        string
 	} `json:"-"`
 }
 
@@ -3038,6 +3085,11 @@ type XTweetSearchResponseUnion struct {
 	// This field is from variant [shared.PaginatedTweets],
 	// [XTweetSearchResponseTweetSearchCoverageResponse].
 	FilteredCount int64 `json:"filtered_count"`
+	// This field is from variant [shared.PaginatedTweets]. Present as false only on
+	// cursor pages when X search was busy and the page ended early. Returned posts are
+	// complete to that point, and older matches may follow. Follow the included
+	// next_cursor to continue without duplicate posts or charges. Omitted otherwise.
+	Complete bool `json:"complete"`
 	// This field is from variant [XTweetSearchResponseTweetSearchCoverageResponse].
 	Diagnostic XTweetSearchResponseTweetSearchCoverageResponseDiagnostic `json:"diagnostic"`
 	// This field is from variant [shared.PaginatedTweets],
@@ -3072,6 +3124,7 @@ type XTweetSearchResponseUnion struct {
 		NextCursor     respjson.Field
 		Tweets         respjson.Field
 		FilteredCount  respjson.Field
+		Complete       respjson.Field
 		Diagnostic     respjson.Field
 		EndReason      respjson.Field
 		HiddenTimeline respjson.Field
@@ -3597,13 +3650,15 @@ func (r *XTweetResolveLinksResponseLink) UnmarshalJSON(data []byte) error {
 }
 
 type XTweetTranslateResponse struct {
-	// Holds X's translation of 1 tweet into the requested language. `entities` holds
-	// the links, mentions, and tags with their offsets in the translated text, and is
-	// empty when the text has none.
+	// Null when X has no translation for the post or it is already in the requested
+	// language.
 	Translation XTweetTranslateResponseTranslation `json:"translation" api:"required"`
+	// Explains why this post returned a null translation.
+	Message string `json:"message"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Translation respjson.Field
+		Message     respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
@@ -5383,6 +5438,8 @@ func (r XTweetGetSubtitlesParams) URLQuery() (v url.Values, err error) {
 }
 
 type XTweetListTopParams struct {
+	// Milliseconds to wait for this page. Zero asks for an immediate answer.
+	PageBudgetMs param.Opt[int64] `header:"X-Xquik-Page-Budget-Ms,omitzero" json:"-"`
 	// Only tweets from 1 country, as a 2- or 3-letter ISO 3166 code, such as US or
 	// USA. Send country or language, not both.
 	Country param.Opt[string] `query:"country,omitzero" json:"-"`

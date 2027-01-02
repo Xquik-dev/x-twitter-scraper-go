@@ -529,7 +529,7 @@ func (r ActivityListParams) URLQuery() (v url.Values, err error) {
 type ActivityExportParams struct {
 	// File format of the export.
 	//
-	// Any of "json", "csv", "xlsx", "md", "md-document", "pdf", "txt".
+	// Any of "json", "csv", "html", "xlsx", "md", "md-document", "pdf", "txt".
 	Format ActivityExportParamsFormat `query:"format,omitzero" api:"required" json:"-"`
 	// Most rows to return, 100 by default. PDF stops at 10,000 rows.
 	Limit param.Opt[int64] `query:"limit,omitzero" json:"-"`
@@ -561,6 +561,7 @@ type ActivityExportParamsFormat string
 const (
 	ActivityExportParamsFormatJson       ActivityExportParamsFormat = "json"
 	ActivityExportParamsFormatCsv        ActivityExportParamsFormat = "csv"
+	ActivityExportParamsFormatHtml       ActivityExportParamsFormat = "html"
 	ActivityExportParamsFormatXlsx       ActivityExportParamsFormat = "xlsx"
 	ActivityExportParamsFormatMd         ActivityExportParamsFormat = "md"
 	ActivityExportParamsFormatMdDocument ActivityExportParamsFormat = "md-document"

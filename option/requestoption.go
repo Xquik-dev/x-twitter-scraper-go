@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 	"time"
 
@@ -131,6 +132,26 @@ func WithHeaderDel(key string) RequestOption {
 		r.Request.Header.Del(key)
 		return nil
 	})
+}
+
+// WithFields selects response fields on reads that support field selection.
+func WithFields(fields ...string) RequestOption {
+	return WithQuery("fields", strings.Join(fields, ","))
+}
+
+// WithOmit leaves these fields out of responses that support field selection.
+func WithOmit(fields ...string) RequestOption {
+	return WithQuery("omit", strings.Join(fields, ","))
+}
+
+// WithCursor resumes a list at the cursor returned by the previous page.
+func WithCursor(cursor string) RequestOption {
+	return WithQuery("cursor", cursor)
+}
+
+// WithLimit sets the page size on lists that accept limit.
+func WithLimit(limit int64) RequestOption {
+	return WithQuery("limit", strconv.FormatInt(limit, 10))
 }
 
 // WithQuery returns a RequestOption that sets the query value to the associated key. It overwrites

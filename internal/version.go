@@ -4,4 +4,4 @@
 
 package internal
 
-const PackageVersion = "0.25.0"
+const PackageVersion = "0.26.0"

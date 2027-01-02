@@ -51,7 +51,7 @@
     ]
   },
   {
-    "reason": "The method takes no params struct, and adding 1 would change its signature and break callers. Send fields and omit with option.WithQuery.",
+    "reason": "The method takes no params struct, and adding 1 would change its signature and break callers. Use option.WithFields and option.WithOmit.",
     "differences": [
       "GET /api/v1/x/articles/{tweetId} request missing fields",
       "GET /api/v1/x/articles/{tweetId} request missing omit",
@@ -64,7 +64,7 @@
     ]
   },
   {
-    "reason": "The method takes no params struct, and adding 1 would change its signature and break callers. Send cursor and limit with option.WithQuery.",
+    "reason": "The method takes no params struct, and adding 1 would change its signature and break callers. Use option.WithCursor and option.WithLimit.",
     "differences": [
       "GET /api/v1/monitors request missing cursor",
       "GET /api/v1/monitors request missing limit",
@@ -97,9 +97,11 @@
     ]
   },
   {
-    "reason": "The API adds this field to a shared model on this route only. The SDK returns the shared model, so read the field from JSON.ExtraFields.",
+    "reason": "These fields belong to specific routes that return shared models. PaginatedTweets.FailedIDs, PaginatedTweets.Skipped, PaginatedTweets.UnprocessedIDs and SearchTweet.HiddenByAuthor read them from JSON.ExtraFields.",
     "differences": [
+      "GET /api/v1/x/tweets response missing failed_ids",
       "GET /api/v1/x/tweets response missing skipped",
+      "GET /api/v1/x/tweets response missing unprocessed_ids",
       "GET /api/v1/x/tweets/{id}/replies response missing nested_replies[].hiddenByAuthor",
       "GET /api/v1/x/tweets/{id}/replies response missing tweets[].hiddenByAuthor"
     ]
@@ -140,6 +142,7 @@
       "PATCH /api/v1/webhooks/{id} response enum eventTypes[]",
       "POST /api/v1/webhooks request enum eventTypes[]",
       "POST /api/v1/webhooks response enum eventTypes[]",
+      "POST /api/v1/webhooks/{id}/replay request enum eventTypes[]",
       "POST /api/v1/webhooks/{id}/resume response enum webhook.eventTypes[]"
     ]
   },
@@ -250,6 +253,44 @@
       "POST /api/v1/x/analysis/sentiment response extra results[].tweet.topicScore",
       "POST /api/v1/x/analysis/viral-score response extra results[].tweet.imageScore",
       "POST /api/v1/x/analysis/viral-score response extra results[].tweet.topicScore"
+    ]
+  },
+  {
+    "reason": "Live GET /api/v1/extractions/{id} returns searchQuery, targetCommunityId, targetTweetId, targetUserId, and targetUsername on job, while the pinned OpenAPI spec still types job as ExtractionJob. Temporary until the published spec lists ExtractionJobDetail; cmd/api-fields will require removing these entries once it does.",
+    "differences": [
+      "GET /api/v1/extractions/{id} response extra job.searchQuery",
+      "GET /api/v1/extractions/{id} response extra job.targetCommunityId",
+      "GET /api/v1/extractions/{id} response extra job.targetTweetId",
+      "GET /api/v1/extractions/{id} response extra job.targetUserId",
+      "GET /api/v1/extractions/{id} response extra job.targetUsername"
+    ]
+  },
+  {
+    "reason": "Live GET /api/v1/account serves monitorBilling.creditsPerMonitorHour, which the pinned .spec-sha predates. Temporary until .spec-sha advances; cmd/api-fields will require removing this entry once .spec-sha updates.",
+    "differences": [
+      "GET /api/v1/account response extra monitorBilling.creditsPerMonitorHour"
+    ]
+  },
+  {
+    "reason": "Live GET /api/v1/x/tweets/{id} omits TweetAuthor followers and verified when unavailable, which the pinned .spec-sha predates. Temporary until .spec-sha advances; cmd/api-fields will require removing these entries once .spec-sha updates.",
+    "differences": [
+      "GET /api/v1/x/tweets/{id} response required author.followers",
+      "GET /api/v1/x/tweets/{id} response required author.verified",
+      "GET /api/v1/x/tweets/{id} response required tweet.author.followers",
+      "GET /api/v1/x/tweets/{id} response required tweet.author.verified"
+    ]
+  },
+  {
+    "reason": "Live POST /api/v1/credits/topup and GET /api/v1/credits/topup/status serve optional top-up polling and grant recovery fields, which the pinned .spec-sha predates. Temporary until .spec-sha advances; cmd/api-fields will require removing these entries once .spec-sha updates.",
+    "differences": [
+      "GET /api/v1/credits/topup/status response extra grantVisible",
+      "GET /api/v1/credits/topup/status response extra maxPollAttempts",
+      "GET /api/v1/credits/topup/status response extra poll_after_seconds",
+      "POST /api/v1/credits/topup response extra grantVisible",
+      "POST /api/v1/credits/topup response extra maxPollAttempts",
+      "POST /api/v1/credits/topup response extra poll_after_seconds",
+      "POST /api/v1/credits/topup response extra status",
+      "POST /api/v1/credits/topup response extra status_url"
     ]
   }
 ]

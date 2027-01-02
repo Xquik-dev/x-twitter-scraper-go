@@ -55,9 +55,10 @@ func (r *XAccountConnectionChallengeService) Submit(ctx context.Context, id stri
 
 // Sanitized X account summary returned by connect and reauth.
 type XAccountConnectionChallengeSubmitResponse struct {
-	ID        string    `json:"id" api:"required"`
-	CreatedAt time.Time `json:"createdAt" format:"date-time"`
-	ExpiresAt time.Time `json:"expiresAt" format:"date-time"`
+	ID          string    `json:"id" api:"required"`
+	ChallengeID string    `json:"challengeId"`
+	CreatedAt   time.Time `json:"createdAt" format:"date-time"`
+	ExpiresAt   time.Time `json:"expiresAt" format:"date-time"`
 	// Any of "healthy", "locked", "needsReauth", "recovering", "suspended",
 	// "temporaryIssue".
 	Health    XAccountConnectionChallengeSubmitResponseHealth `json:"health"`
@@ -70,6 +71,7 @@ type XAccountConnectionChallengeSubmitResponse struct {
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID          respjson.Field
+		ChallengeID respjson.Field
 		CreatedAt   respjson.Field
 		ExpiresAt   respjson.Field
 		Health      respjson.Field

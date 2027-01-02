@@ -27,6 +27,10 @@ func TestResponsesDecodeTheNewFields(t *testing.T) {
 				{"Subscription.Status", "active"},
 				{"Subscription.Tier", "pro"},
 				{"CreditInfo.AutoTopupStopped", false},
+				{"MonitorBilling.CreditsPerActiveMonitorHour", "60"},
+				{"MonitorBilling.CreditsPerMonitorHour.Account", "40"},
+				{"MonitorBilling.CreditsPerMonitorHour.Keyword", "60"},
+				{"MonitorBilling.CreditsPerMonitorHour.Post", "40"},
 			},
 		},
 		{
@@ -400,5 +404,30 @@ func TestArticleDecodesTheCountsXDidNotSend(t *testing.T) {
 	}
 	if len(res.UnknownCounts) != 1 || res.UnknownCounts[0] != xtwitterscraper.TweetUnknownCountViewCount {
 		t.Fatalf("decoded %s", res.RawJSON())
+	}
+}
+
+func TestAccountMonitorBillingCreditsPerMonitorHour(t *testing.T) {
+	var present xtwitterscraper.AccountGetResponseMonitorBilling
+	if err := present.UnmarshalJSON([]byte(`{"activeDailyEstimate":"3360","activeHourlyBurn":"140","creditsPerActiveMonitorDay":"1440","creditsPerActiveMonitorHour":"60","creditsPerMonitorHour":{"account":"40","keyword":"60","post":"40"},"eventsIncluded":true,"instantCheckIntervalSeconds":1,"unlimitedSlots":true}`)); err != nil {
+		t.Fatal(err)
+	}
+	if !present.JSON.CreditsPerMonitorHour.Valid() {
+		t.Fatal("expected CreditsPerMonitorHour to be valid")
+	}
+	rates := present.CreditsPerMonitorHour
+	if rates.Account != "40" || rates.Keyword != "60" || rates.Post != "40" {
+		t.Fatalf("unexpected rates: %+v", rates)
+	}
+	if rates.RawJSON() == "" {
+		t.Fatal("expected non-empty RawJSON on CreditsPerMonitorHour")
+	}
+
+	var absent xtwitterscraper.AccountGetResponseMonitorBilling
+	if err := absent.UnmarshalJSON([]byte(`{"activeDailyEstimate":"3360","activeHourlyBurn":"140","creditsPerActiveMonitorDay":"1440","creditsPerActiveMonitorHour":"60","eventsIncluded":true,"instantCheckIntervalSeconds":1,"unlimitedSlots":true}`)); err != nil {
+		t.Fatal(err)
+	}
+	if absent.JSON.CreditsPerMonitorHour.Valid() {
+		t.Fatal("expected CreditsPerMonitorHour to be absent")
 	}
 }

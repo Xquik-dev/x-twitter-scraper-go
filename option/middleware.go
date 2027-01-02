@@ -12,7 +12,7 @@ import (
 	"github.com/Xquik-dev/x-twitter-scraper-go/internal/httpdebug"
 )
 
-// WithDebugLog logs the HTTP request and response content.
+// WithDebugLog logs HTTP request and response metadata without reading bodies.
 // If the logger parameter is nil, it uses the default logger.
 //
 // WithDebugLog is for debugging and development purposes only.
@@ -42,17 +42,17 @@ func WithDebugLog(logger *log.Logger) RequestOption {
 }
 
 func dumpRedactedRequest(req *http.Request) ([]byte, error) {
-	origHeaders := req.Header
-	req.Header = redactDebugHeaders(origHeaders)
-	defer func() { req.Header = origHeaders }()
-	return httputil.DumpRequest(req, true)
+	redacted := *req
+	redacted.RequestURI = ""
+	redacted.URL = httpdebug.RedactURL(req.URL)
+	redacted.Header = redactDebugHeaders(req.Header)
+	return httputil.DumpRequest(&redacted, false)
 }
 
 func dumpRedactedResponse(resp *http.Response) ([]byte, error) {
-	origHeaders := resp.Header
-	resp.Header = redactDebugHeaders(origHeaders)
-	defer func() { resp.Header = origHeaders }()
-	return httputil.DumpResponse(resp, true)
+	redacted := *resp
+	redacted.Header = redactDebugHeaders(resp.Header)
+	return httputil.DumpResponse(&redacted, false)
 }
 
 func redactDebugHeaders(headers http.Header) http.Header {

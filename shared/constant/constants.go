@@ -25,6 +25,15 @@ type Active string
 type Activity string
 type Canceled string
 type Compose string
+
+const (
+	ComposePlan     Compose = "compose"
+	ComposeGenerate Compose = "generate"
+)
+
+type Hooks string
+type Humanize string
+type Thread string
 type Deleting string
 type Failed string
 type HTTPSXquikComAPIV1GuestWalletsStatus string
@@ -52,7 +61,10 @@ func (c APIV1GuestWalletsTopups) Default() APIV1GuestWalletsTopups {
 func (c Active) Default() Active     { return "active" }
 func (c Activity) Default() Activity { return "activity" }
 func (c Canceled) Default() Canceled { return "canceled" }
-func (c Compose) Default() Compose   { return "compose" }
+func (c Compose) Default() Compose   { return ComposePlan }
+func (c Hooks) Default() Hooks       { return "hooks" }
+func (c Humanize) Default() Humanize { return "humanize" }
+func (c Thread) Default() Thread     { return "thread" }
 func (c Deleting) Default() Deleting { return "deleting" }
 func (c Failed) Default() Failed     { return "failed" }
 func (c HTTPSXquikComAPIV1GuestWalletsStatus) Default() HTTPSXquikComAPIV1GuestWalletsStatus {
@@ -91,6 +103,9 @@ func (c Active) MarshalJSON() ([]byte, error)                               { re
 func (c Activity) MarshalJSON() ([]byte, error)                             { return marshalString(c) }
 func (c Canceled) MarshalJSON() ([]byte, error)                             { return marshalString(c) }
 func (c Compose) MarshalJSON() ([]byte, error)                              { return marshalString(c) }
+func (c Hooks) MarshalJSON() ([]byte, error)                                { return marshalString(c) }
+func (c Humanize) MarshalJSON() ([]byte, error)                             { return marshalString(c) }
+func (c Thread) MarshalJSON() ([]byte, error)                               { return marshalString(c) }
 func (c Deleting) MarshalJSON() ([]byte, error)                             { return marshalString(c) }
 func (c Failed) MarshalJSON() ([]byte, error)                               { return marshalString(c) }
 func (c HTTPSXquikComAPIV1GuestWalletsStatus) MarshalJSON() ([]byte, error) { return marshalString(c) }

@@ -2,6 +2,33 @@
 
 ## Unreleased
 
+- `ExtractionGetResponse.Job` is now `ExtractionJobDetail`, adding `SearchQuery`, `TargetCommunityID`, `TargetTweetID`, `TargetUserID` and `TargetUsername` on an extraction read by ID.
+- `CreditTopupBalanceResponse` adds optional `GrantVisible`, `MaxPollAttempts`, `PollAfterSeconds`, `Status`, and `StatusURL` fields, and `CreditGetTopupStatusResponse` adds optional `GrantVisible`, `MaxPollAttempts`, and `PollAfterSeconds` fields. Call `Valid()` and `Raw()` on the matching `JSON` field metadata to distinguish present values, `null`, and omitted fields.
+- Automatically generate a plain 36-character lowercase UUID v4 `Idempotency-Key` header on non-GET/HEAD/OPTIONS/TRACE requests when omitted, reused across automatic retries while preserving any caller-supplied key.
+- Request URLs that resolve to another scheme, host, or effective port return an error before authentication headers are added or the request is sent. Same-origin protocol-relative URLs now resolve with the configured base URL scheme, while relative paths under the configured base prefix and same-origin absolute URLs continue working as before.
+- To export an offline HTML table, set `Format` to `DrawExportParamsFormatHtml` for draws, `ExtractionExportResultsParamsFormatHtml` for extraction results, or `ActivityExportParamsFormatHtml` for activity logs.
+- `client.X.Tweets.Translate` now returns a null `Translation` when X has no translation or the post is already in that language. The new `Message` says which, and both cost nothing. Existing code still compiles, with `Translation` empty and `res.JSON.Translation.Valid()` false.
+- Added optional `ManualUnlockConfirmed` (`manual_unlock_confirmed`) to `XAccountReauthParams` for `client.X.Accounts.Reauth`, set with `xtwitterscraper.Bool(true)`. Send it on each attempt after resolving a `locked` or `challenge` hold on x.com. Reconnects still observe the 1-hour minimum cooldown (`429` with `retryAfterMs`), suspended accounts are unaffected, and omitting the field keeps existing behavior.
+
+## 0.26.0 (2026-12-24)
+
+This release adds compose writing and draft generation steps, batch lookup gap helpers, structured error details, and updated HTTP redirect handling alongside the latest X (Twitter) API fields. It requires Go 1.27.5 or later. Keyword monitor `EventTypes` now use `[]KeywordEventType`, listed drafts return `[]DraftDetail`, and custom base URLs starting with `http://xquik.com` or `https://www.xquik.com` must switch to `https://xquik.com/api/v1`.
+
+- Clients configured with a custom base URL starting with `http://xquik.com` or `https://www.xquik.com` must use `https://xquik.com/api/v1`. Requests sent to those addresses return an error with HTTP status 401. The default base URL is not affected.
+- When following a redirect to another scheme, host, or port, the client sends the redirected request without the headers tied to the configured address, while same-address redirects work as before. The default 10-redirect limit and any custom `http.Client.CheckRedirect` policy still apply.
+- `Webhooks.Replay` replays past deliveries for an active signed HTTPS webhook within a 30-day window. Pass `From`, `To`, `Status` as `exhausted`, `delivered` or `all`, and optional `EventTypes` through `WebhookReplayParams`. It returns `WebhookReplayResponse`.
+- `option.WithDebugLog` now logs HTTP metadata including method, path, query parameter names, status, and header names, masks unallowlisted header and query values as `***`, and leaves response bodies unread for streaming. `Error.DumpRequest` and `Error.DumpResponse` use the same header value list.
+- Path parameters and raw client methods such as `client.Get` now return an error before sending when a path segment is `.` or `..`.
+- HTTP 307 and 308 redirects that resend a request body to another scheme, host, or port return an error without sending the redirected request, while same-origin redirects, bodyless redirects, and 301, 302, and 303 redirects continue working as before.
+- Call `HasGap()` on pages from `X.Lists.GetSearch`, `X.Users.GetLists` and `X.Users.GetListMemberships` to read the optional `hasGap` flag. The second result distinguishes an explicit `false` from a missing flag.
+- Read the posts a batch lookup failed to read with `PaginatedTweets.FailedIDs()`. They cost nothing, so retry them. It returns nil when every post was read.
+- `Compose.New` accepts `generate`, `reply`, `quote`, `humanize`, `thread` and `hooks`. Set `Generate` on a `compose` or `refine` request to get drafts. Each draft includes detector scores and a voice check. Read `CreditsCharged` for the cost and `FallbackReason` when generation fails.
+- Use `option.WithFields`, `option.WithOmit`, `option.WithCursor` and `option.WithLimit` for reads without a params struct.
+- Set `XTweetListTopParams.PageBudgetMs` to limit the wait for a page of top posts. Zero asks for an immediate answer.
+- `Error.Code()` reads both error formats. `Error` exposes retry delays, missing permissions, rejected query parameters and field suggestions. `Error.Detail` holds the structured error.
+- Read skipped batch inputs with `PaginatedTweets.Skipped()` or `Error.Skipped`. Call `SearchTweet.HiddenByAuthor()` to check reply visibility.
+- `PaginatedTweets.UnprocessedIDs()` returns the post IDs your credits did not cover, in request order. Retry those IDs after adding credits. Both `UnprocessedIDs()` and `FailedIDs()` return an error for malformed ID lists.
+- Email challenges now expose `ChallengeID` alongside `ID`. Failed connection attempts include `RetryAfterMs` when the API specifies a wait.
 - Keyword monitor requests and responses now use `[]KeywordEventType` for `EventTypes`. Switch from `[]shared.EventType` to `[]KeywordEventType` when you set or read this field.
 - The SDK requires Go 1.27.5 or later. Go 1.27.5 fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052 in the standard library.
 - `DraftListResponse.Drafts` reads `UpdatedAt` on each draft, as `Drafts.Get` does. Each listed draft is now a `DraftDetail`, which embeds `Draft`, so its other fields read as before. Code that builds a `DraftListResponse` by hand must switch its `Drafts` to `[]DraftDetail`.
@@ -9,7 +36,6 @@
 - `UserProfile` adds `WorkExperience`, listing public work history entries shown on an X profile with role details, dates, `CompanyImage`, and `CompanyUser`.
 - Every page with a next page adds `NextStep`, which says how to get that page. A last page leaves it out. This covers the 59 page reads, such as `shared.PaginatedTweets`, `shared.PaginatedUsers`, `shared.CommunityPage` and the 6 analysis answers.
 - `EventDetail` adds `AuthorID`, `AuthorUsername`, `PostID` and `PostURL` on post monitor events, as `Event` does. Its `MonitorType` docs now list `post`.
-- `ExtractionGetResponse.Job` is now `ExtractionJobDetail`, adding `SearchQuery`, `TargetCommunityID`, `TargetTweetID`, `TargetUserID` and `TargetUsername` on an extraction read by ID.
 
 ## 0.25.0 (2026-11-24)
 

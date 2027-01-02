@@ -1,5 +1,6 @@
 {
-  "id": "xatt_0123456789abcdef0123456789abcdef",
+  "id": "xch_8vGd8Y9JvH6dV0xA",
+  "challengeId": "xch_8vGd8Y9JvH6dV0xA",
   "expiresAt": "2026-11-08T12:30:00Z",
   "message": "Enter the code X sent to your email.",
   "object": "x_account_connection_challenge",

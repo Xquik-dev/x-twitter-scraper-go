@@ -6,7 +6,9 @@ package xtwitterscraper_test
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
+	"slices"
 	"testing"
 	"time"
 
@@ -193,6 +195,26 @@ func TestXTweetGetSubtitlesFixture(t *testing.T) {
 	}
 }
 
+func TestXTweetListTopPageBudget(t *testing.T) {
+	client, request := fixtureClient(t, "PaginatedTweets.json")
+	for _, test := range []struct {
+		params xtwitterscraper.XTweetListTopParams
+		want   []string
+	}{
+		{xtwitterscraper.XTweetListTopParams{PageBudgetMs: xtwitterscraper.Int(9000)}, []string{"9000"}},
+		{xtwitterscraper.XTweetListTopParams{PageBudgetMs: xtwitterscraper.Int(0)}, []string{"0"}},
+		{xtwitterscraper.XTweetListTopParams{}, nil},
+	} {
+		if _, err := client.X.Tweets.ListTop(context.Background(), test.params); err != nil {
+			t.Fatal(err)
+		}
+		request.expect(t, http.MethodGet, "/api/v1/x/tweets/top", "")
+		if got := request.header.Values("X-Xquik-Page-Budget-Ms"); !slices.Equal(got, test.want) {
+			t.Fatalf("page budget header = %q, want %q", got, test.want)
+		}
+	}
+}
+
 func TestXTweetListTopFixture(t *testing.T) {
 	client, request := fixtureClient(t, "PaginatedTweets.json")
 	res, err := client.X.Tweets.ListTop(context.Background(), xtwitterscraper.XTweetListTopParams{
@@ -266,6 +288,17 @@ func TestXTweetTranslateFixture(t *testing.T) {
 	}
 }
 
+func TestXTweetTranslateResponseReadsTheMessageOfANullTranslation(t *testing.T) {
+	var res xtwitterscraper.XTweetTranslateResponse
+	body := `{"message":"X returned no translation for this post.","translation":null}`
+	if err := json.Unmarshal([]byte(body), &res); err != nil {
+		t.Fatal(err)
+	}
+	if res.JSON.Translation.Valid() || res.Message != "X returned no translation for this post." {
+		t.Fatalf("decoded %s", res.RawJSON())
+	}
+}
+
 func TestXTweetSearchSendsNoQWhenAnotherFieldFormsTheSearch(t *testing.T) {
 	client, request := fixtureClient(t, "PaginatedTweets.json")
 	res, err := client.X.Tweets.Search(context.Background(), xtwitterscraper.XTweetSearchParams{
@@ -277,5 +310,140 @@ func TestXTweetSearchSendsNoQWhenAnotherFieldFormsTheSearch(t *testing.T) {
 	request.expect(t, http.MethodGet, "/api/v1/x/tweets/search", "fromUser=nasa")
 	if len(res.Tweets) == 0 {
 		t.Fatalf("decoded %s", res.RawJSON())
+	}
+}
+
+func TestTweetBatchSkippedEntries(t *testing.T) {
+	client, request := fixtureClient(t, "PaginatedTweets.json")
+	res, err := client.X.Tweets.List(context.Background(), xtwitterscraper.XTweetListParams{
+		IDs: "2102761519985332442,2102882545427714266",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.expect(t, http.MethodGet, "/api/v1/x/tweets", "ids=2102761519985332442%2C2102882545427714266")
+	if skipped, err := res.Skipped(); err != nil || skipped != nil {
+		t.Fatalf("unexpected skipped entries for valid IDs, got %v, %v", skipped, err)
+	}
+
+	var page xtwitterscraper.PaginatedTweets
+	if err := page.UnmarshalJSON([]byte(`{"tweets":[{"id":"20"}],"skipped":[{"entry":"x.com/nasa","reason":"Profile URL"}]}`)); err != nil {
+		t.Fatal(err)
+	}
+	skipped, err := page.Skipped()
+	if err != nil || len(skipped) != 1 || skipped[0].Entry != "x.com/nasa" || skipped[0].Reason != "Profile URL" || len(page.Tweets) != 1 || page.Tweets[0].ID != "20" {
+		t.Fatalf("batch = %s, skipped = %v, error = %v", page.RawJSON(), skipped, err)
+	}
+	var invalid xtwitterscraper.PaginatedTweets
+	if err := invalid.UnmarshalJSON([]byte(`{"skipped":[{"entry":42}]}`)); err != nil {
+		t.Fatal(err)
+	}
+	if skipped, err := invalid.Skipped(); err == nil || skipped != nil {
+		t.Fatalf("expected a decode error without partial results, got %v, %v", skipped, err)
+	}
+}
+
+func TestTweetBatchFailedIDs(t *testing.T) {
+	for _, test := range []struct {
+		body string
+		want []string
+	}{
+		{`{"tweets":[{"id":"20"}]}`, nil},
+		{`{"tweets":[{"id":"20"}],"failed_ids":["21","22"]}`, []string{"21", "22"}},
+	} {
+		var page xtwitterscraper.PaginatedTweets
+		if err := page.UnmarshalJSON([]byte(test.body)); err != nil {
+			t.Fatal(err)
+		}
+		failed, err := page.FailedIDs()
+		if err != nil || !slices.Equal(failed, test.want) || len(page.Tweets) != 1 || page.Tweets[0].ID != "20" {
+			t.Fatalf("batch = %s, failed = %v, error = %v", page.RawJSON(), failed, err)
+		}
+	}
+	var invalid xtwitterscraper.PaginatedTweets
+	if err := invalid.UnmarshalJSON([]byte(`{"failed_ids":[21]}`)); err != nil {
+		t.Fatal(err)
+	}
+	if failed, err := invalid.FailedIDs(); err == nil || failed != nil {
+		t.Fatalf("expected a decode error without partial results, got %v, %v", failed, err)
+	}
+}
+
+func TestTweetReplyVisibility(t *testing.T) {
+	var page xtwitterscraper.XTweetGetRepliesResponse
+	if err := page.UnmarshalJSON([]byte(`{"tweets":[{"hiddenByAuthor":true},{}],"nested_replies":[{"hiddenByAuthor":false}]}`)); err != nil {
+		t.Fatal(err)
+	}
+	if len(page.Tweets) != 2 || len(page.NestedReplies) != 1 {
+		t.Fatalf("decoded %s", page.RawJSON())
+	}
+	if hidden, present := page.Tweets[0].HiddenByAuthor(); !present || !hidden {
+		t.Fatal("lost the hidden reply flag")
+	}
+	if _, present := page.Tweets[1].HiddenByAuthor(); present {
+		t.Fatal("a missing flag should leave visibility unknown")
+	}
+	if hidden, present := page.NestedReplies[0].HiddenByAuthor(); !present || hidden {
+		t.Fatal("lost the visible nested reply flag")
+	}
+}
+
+func TestTweetBatchUnprocessedIDs(t *testing.T) {
+	client, request := fixtureClient(t, "TweetBatchPartial.json")
+	page, err := client.X.Tweets.List(context.Background(), xtwitterscraper.XTweetListParams{
+		IDs: "20,x.com/nasa,21,2102882545427714266,22",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.expect(t, http.MethodGet, "/api/v1/x/tweets", "ids=20%2Cx.com%2Fnasa%2C21%2C2102882545427714266%2C22")
+	ids, err := page.UnprocessedIDs()
+	if err != nil || !slices.Equal(ids, []string{"2102882545427714266", "22"}) {
+		t.Fatalf("UnprocessedIDs() = %v, %v", ids, err)
+	}
+	if failed, err := page.FailedIDs(); err != nil || !slices.Equal(failed, []string{"21"}) {
+		t.Fatalf("FailedIDs() = %v, %v", failed, err)
+	}
+	if skipped, err := page.Skipped(); err != nil || len(skipped) != 1 || skipped[0].Entry != "x.com/nasa" {
+		t.Fatalf("Skipped() = %v, %v", skipped, err)
+	}
+	if len(page.Tweets) != 1 || page.Tweets[0].ID != "20" ||
+		page.Tweets[0].Text != "Launch day" || page.Tweets[0].ViewCount != 123 {
+		t.Fatalf("lost the returned post in %s", page.RawJSON())
+	}
+}
+
+func TestTweetBatchUnprocessedIDsAbsentOrEmpty(t *testing.T) {
+	for _, test := range []struct {
+		body   string
+		absent bool
+	}{
+		{`{"tweets":[],"failed_ids":["21"]}`, true},
+		{`{"tweets":[],"unprocessed_ids":[]}`, false},
+	} {
+		var page xtwitterscraper.PaginatedTweets
+		if err := page.UnmarshalJSON([]byte(test.body)); err != nil {
+			t.Fatal(err)
+		}
+		ids, err := page.UnprocessedIDs()
+		if err != nil || len(ids) != 0 || (ids == nil) != test.absent {
+			t.Errorf("%s UnprocessedIDs() = %#v, %v", test.body, ids, err)
+		}
+	}
+}
+
+func TestTweetBatchRejectsMalformedIDs(t *testing.T) {
+	for _, raw := range []string{`null`, `"21"`, `["21",22]`, `["21",null]`, `[""]`, `["23x"]`} {
+		var page xtwitterscraper.PaginatedTweets
+		body := `{"failed_ids":` + raw + `,"unprocessed_ids":` + raw + `}`
+		if err := page.UnmarshalJSON([]byte(body)); err != nil {
+			t.Fatal(err)
+		}
+		if ids, err := page.UnprocessedIDs(); err == nil || ids != nil {
+			t.Errorf("%s UnprocessedIDs() = %v, %v, want nil and an error", raw, ids, err)
+		}
+		if ids, err := page.FailedIDs(); err == nil || ids != nil {
+			t.Errorf("%s FailedIDs() = %v, %v, want nil and an error", raw, ids, err)
+		}
 	}
 }

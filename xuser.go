@@ -705,12 +705,26 @@ type XUserRemoveFollowerResponseTarget struct {
 	ID string `json:"id" api:"required"`
 	// Any of "tweet", "user", "community".
 	Type string `json:"type" api:"required"`
+	// Organization affiliation label shown on an X profile.
+	AffiliatesHighlightedLabel shared.UserProfileAffiliatesHighlightedLabel `json:"affiliatesHighlightedLabel"`
+	// Whether X shows a blue verification badge
+	IsBlueVerified bool   `json:"isBlueVerified"`
+	Name           string `json:"name"`
+	ProfilePicture string `json:"profilePicture"`
+	Username       string `json:"username"`
+	VerifiedType   string `json:"verifiedType"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID          respjson.Field
-		Type        respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		ID                         respjson.Field
+		Type                       respjson.Field
+		AffiliatesHighlightedLabel respjson.Field
+		IsBlueVerified             respjson.Field
+		Name                       respjson.Field
+		ProfilePicture             respjson.Field
+		Username                   respjson.Field
+		VerifiedType               respjson.Field
+		ExtraFields                map[string]respjson.Field
+		raw                        string
 	} `json:"-"`
 }
 
@@ -3389,7 +3403,7 @@ func (r *XUserGetLiveResponseBroadcastPeriscopeUser) UnmarshalJSON(data []byte) 
 }
 
 type XUserTranslateBioResponse struct {
-	// Null when the profile has no bio.
+	// Null when the profile has no bio or X has no translation for it.
 	Translation XUserTranslateBioResponseTranslation `json:"translation" api:"required"`
 	// Says why translation is null.
 	Message string `json:"message"`

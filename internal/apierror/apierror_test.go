@@ -115,3 +115,32 @@ func TestErrorDebuggingHelpersAreConcurrencySafe(t *testing.T) {
 		t.Fatalf("concurrent dumps modified live bodies: request=%q response=%q", requestBody, responseBody)
 	}
 }
+
+func TestErrorDumpsPreserveUnreplayableBodies(t *testing.T) {
+	const payload = "one-time body"
+	for _, replay := range []func() (io.ReadCloser, error){
+		nil,
+		func() (io.ReadCloser, error) { return nil, io.ErrUnexpectedEOF },
+	} {
+		req, err := http.NewRequest(http.MethodPost, "https://example.com/tweets", strings.NewReader(payload))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.GetBody = replay
+		req.Header.Set("X-API-Key", "secret")
+		resp := &http.Response{StatusCode: http.StatusBadRequest, Body: io.NopCloser(strings.NewReader(payload))}
+		apiErr := &Error{Request: req, Response: resp}
+		for _, includeBody := range []bool{true, false} {
+			for _, dump := range [][]byte{apiErr.DumpRequest(includeBody), apiErr.DumpResponse(includeBody)} {
+				if len(dump) == 0 || strings.Contains(string(dump), payload) || strings.Contains(string(dump), "secret") {
+					t.Fatalf("expected headers only, got %q", dump)
+				}
+			}
+		}
+		for _, live := range []io.Reader{req.Body, resp.Body} {
+			if data, err := io.ReadAll(live); err != nil || string(data) != payload {
+				t.Fatalf("dump consumed the live body, got %q, %v", data, err)
+			}
+		}
+	}
+}

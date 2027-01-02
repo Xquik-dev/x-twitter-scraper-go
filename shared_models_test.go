@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/Xquik-dev/x-twitter-scraper-go"
+	"github.com/Xquik-dev/x-twitter-scraper-go/option"
 	"github.com/Xquik-dev/x-twitter-scraper-go/packages/respjson"
 	"github.com/Xquik-dev/x-twitter-scraper-go/shared"
 )
@@ -537,6 +538,21 @@ func TestXTweetGetFixture(t *testing.T) {
 	expectDecoded(t, res)
 	expectValues(t, res.Tweet, tweetFields)
 	expectValues(t, res, []fieldValue{{"Author.Followers", int64(92376233)}, {"Author.Verified", true}})
+}
+
+func TestReadOptionsWithoutParams(t *testing.T) {
+	client, lookup := fixtureClient(t, "lookupTweet.json")
+	if _, err := client.X.Tweets.Get(context.Background(), "2102761519985332442",
+		option.WithFields("id", "text", "author.username"), option.WithOmit("entities", "media")); err != nil {
+		t.Fatal(err)
+	}
+	lookup.expect(t, http.MethodGet, "/api/v1/x/tweets/2102761519985332442", "fields=id%2Ctext%2Cauthor.username&omit=entities%2Cmedia")
+
+	client, list := fixtureClient(t, "listMonitors.json")
+	if _, err := client.Monitors.List(context.Background(), option.WithCursor("a+b/="), option.WithLimit(25)); err != nil {
+		t.Fatal(err)
+	}
+	list.expect(t, http.MethodGet, "/api/v1/monitors", "cursor=a%2Bb%2F%3D&limit=25")
 }
 
 func TestReadsSendFieldsAndOmit(t *testing.T) {

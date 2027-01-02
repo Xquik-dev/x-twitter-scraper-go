@@ -4,7 +4,7 @@ Read [GOVERNANCE.md](GOVERNANCE.md) before proposing major changes.
 
 Follow the shared [Xquik contribution policy][contribution-policy].
 
-## Set Up
+## Set up
 
 Install Go 1.27.5, Bun, jq and uv.
 
@@ -45,7 +45,7 @@ Each request sends `X-Xquik-SDK: go`, which Xquik reads to count SDK requests.
 
 Publish each release from a local Mac, as [Release](#release) describes.
 
-## Verify Changes
+## Verify changes
 
 Run focused tests while editing.
 
@@ -228,7 +228,7 @@ Its attestations identify that signer.
 It verifies signatures before uploading and rejects conflicting existing artifacts.
 Retry the same command after partial publication. Matching artifacts are retained.
 
-## Report Security Issues
+## Report security issues
 
 Never disclose suspected vulnerabilities in public issues.
 

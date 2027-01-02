@@ -483,12 +483,26 @@ type XCommunityNewResponseTarget struct {
 	ID string `json:"id" api:"required"`
 	// Any of "tweet", "user", "community".
 	Type string `json:"type" api:"required"`
+	// Organization affiliation label shown on an X profile.
+	AffiliatesHighlightedLabel shared.UserProfileAffiliatesHighlightedLabel `json:"affiliatesHighlightedLabel"`
+	// Whether X shows a blue verification badge
+	IsBlueVerified bool   `json:"isBlueVerified"`
+	Name           string `json:"name"`
+	ProfilePicture string `json:"profilePicture"`
+	Username       string `json:"username"`
+	VerifiedType   string `json:"verifiedType"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID          respjson.Field
-		Type        respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		ID                         respjson.Field
+		Type                       respjson.Field
+		AffiliatesHighlightedLabel respjson.Field
+		IsBlueVerified             respjson.Field
+		Name                       respjson.Field
+		ProfilePicture             respjson.Field
+		Username                   respjson.Field
+		VerifiedType               respjson.Field
+		ExtraFields                map[string]respjson.Field
+		raw                        string
 	} `json:"-"`
 }
 
@@ -786,12 +800,26 @@ type XCommunityDeleteResponseTarget struct {
 	ID string `json:"id" api:"required"`
 	// Any of "tweet", "user", "community".
 	Type string `json:"type" api:"required"`
+	// Organization affiliation label shown on an X profile.
+	AffiliatesHighlightedLabel shared.UserProfileAffiliatesHighlightedLabel `json:"affiliatesHighlightedLabel"`
+	// Whether X shows a blue verification badge
+	IsBlueVerified bool   `json:"isBlueVerified"`
+	Name           string `json:"name"`
+	ProfilePicture string `json:"profilePicture"`
+	Username       string `json:"username"`
+	VerifiedType   string `json:"verifiedType"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID          respjson.Field
-		Type        respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		ID                         respjson.Field
+		Type                       respjson.Field
+		AffiliatesHighlightedLabel respjson.Field
+		IsBlueVerified             respjson.Field
+		Name                       respjson.Field
+		ProfilePicture             respjson.Field
+		Username                   respjson.Field
+		VerifiedType               respjson.Field
+		ExtraFields                map[string]respjson.Field
+		raw                        string
 	} `json:"-"`
 }
 
@@ -935,7 +963,8 @@ type XCommunityGetInfoResponseCommunityCreator struct {
 	Description         string `json:"description"`
 	// First email the account publishes on its profile, lowercased. Omitted when it
 	// publishes none.
-	Email string `json:"email"`
+	Email        string   `json:"email"`
+	FailedFields []string `json:"failedFields"`
 	// Followers X counts as fast followers.
 	FastFollowersCount int64 `json:"fastFollowersCount"`
 	FavouritesCount    int64 `json:"favouritesCount"`
@@ -1050,6 +1079,7 @@ type XCommunityGetInfoResponseCommunityCreator struct {
 		DefaultProfileImage             respjson.Field
 		Description                     respjson.Field
 		Email                           respjson.Field
+		FailedFields                    respjson.Field
 		FastFollowersCount              respjson.Field
 		FavouritesCount                 respjson.Field
 		Followers                       respjson.Field

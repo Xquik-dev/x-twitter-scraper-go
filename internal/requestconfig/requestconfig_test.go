@@ -250,6 +250,8 @@ func TestNewRequestConfigRejectsInvalidInput(t *testing.T) {
 		{"unsupported JSON body", http.MethodPost, "/tweets", map[string]any{"unsupported": make(chan int)}, nil, nil},
 		{"invalid method", "bad\nmethod", "/tweets", nil, nil, nil},
 		{"invalid query URL", http.MethodGet, "/%zz", queryBody{values: url.Values{"limit": {"1"}}}, nil, url.EscapeError("%zz")},
+		{"parent segment", http.MethodGet, "x/tweets/../replies", nil, nil, nil},
+		{"current segment", http.MethodGet, "draws/.", nil, nil, nil},
 		{"option failure", http.MethodGet, "/tweets", nil, RequestOptionFunc(func(*RequestConfig) error { return wantErr }), wantErr},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -265,7 +267,7 @@ func TestNewRequestConfigRejectsInvalidInput(t *testing.T) {
 	}
 }
 
-func TestNewRequestConfigAppliesTimeoutAndSecurity(t *testing.T) {
+func TestRequestConfigAppliesTimeoutAndSecurity(t *testing.T) {
 	for _, override := range []bool{false, true} {
 		name := "configured headers"
 		want := map[string]string{
@@ -279,6 +281,7 @@ func TestNewRequestConfigAppliesTimeoutAndSecurity(t *testing.T) {
 		}
 		t.Run(name, func(t *testing.T) {
 			cfg, err := NewRequestConfig(context.Background(), http.MethodGet, "/tweets", nil, nil,
+				WithDefaultBaseURL("https://api.example.test/"),
 				RequestOptionFunc(func(cfg *RequestConfig) error {
 					cfg.RequestTimeout = 3 * time.Second
 					cfg.APIKey = "api-key"
@@ -293,10 +296,19 @@ func TestNewRequestConfigAppliesTimeoutAndSecurity(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			for key, value := range want {
-				if got := cfg.Request.Header.Get(key); got != value {
-					t.Errorf("%s = %q, want %q", key, got, value)
+			if !override && (cfg.Request.Header.Get("X-API-Key") != "" || cfg.Request.Header.Get("Authorization") != "") {
+				t.Fatal("credentials set before URL resolution")
+			}
+			cfg.CustomHTTPDoer = testHTTPDoer(func(req *http.Request) (*http.Response, error) {
+				for key, value := range want {
+					if got := req.Header.Get(key); got != value {
+						t.Errorf("%s = %q, want %q", key, got, value)
+					}
 				}
+				return &http.Response{StatusCode: http.StatusNoContent, Body: http.NoBody}, nil
+			})
+			if err := cfg.Execute(); err != nil {
+				t.Fatal(err)
 			}
 		})
 	}

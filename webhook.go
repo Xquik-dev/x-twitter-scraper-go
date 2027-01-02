@@ -107,6 +107,26 @@ func (r *WebhookService) NewTelegramLink(ctx context.Context, body WebhookNewTel
 	return res, err
 }
 
+// Replay events for an active signed HTTPS webhook. Choose a window within the last
+// 30 days. Xquik matches the original `occurredAt` time, including `from` and
+// excluding `to`. Choose `exhausted` for deliveries that ended without success.
+// Choose `delivered` for accepted deliveries or `all` for both. Omit `eventTypes`
+// to include every type. Pending deliveries and scheduled retries stay unchanged.
+// Replays use the same delivery ID and restart its attempt count. Xquik sends them
+// oldest first at the usual rate. The signed body includes `replay: true` and the
+// original `occurredAt`, even on retries. Check this marker before repeating an
+// action. Replay does not extend the event's 30 days.
+func (r *WebhookService) Replay(ctx context.Context, id string, body WebhookReplayParams, opts ...option.RequestOption) (res *WebhookReplayResponse, err error) {
+	opts = slices.Concat(r.options, opts)
+	if id == "" {
+		err = errors.New("missing required id parameter")
+		return nil, err
+	}
+	path := fmt.Sprintf("webhooks/%s/replay", url.PathEscape(id))
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
+	return res, err
+}
+
 // Tests the endpoint before resuming a manually paused webhook.
 func (r *WebhookService) Resume(ctx context.Context, id string, opts ...option.RequestOption) (res *WebhookResumeResponse, err error) {
 	opts = slices.Concat(r.options, opts)
@@ -296,6 +316,22 @@ func (r *WebhookListDeliveriesResponse) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
+type WebhookReplayResponse struct {
+	Queued int64 `json:"queued" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Queued      respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r WebhookReplayResponse) RawJSON() string { return r.JSON.raw }
+func (r *WebhookReplayResponse) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
 type WebhookResumeResponse struct {
 	StatusCode int64 `json:"statusCode" api:"required"`
 	Success    bool  `json:"success" api:"required"`
@@ -402,3 +438,29 @@ func (r WebhookNewTelegramLinkParams) MarshalJSON() (data []byte, err error) {
 func (r *WebhookNewTelegramLinkParams) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
+
+type WebhookReplayParams struct {
+	From time.Time `json:"from,omitzero" api:"required" format:"date-time"`
+	To   time.Time `json:"to,omitzero" api:"required" format:"date-time"`
+	// Any of "exhausted", "delivered", "all".
+	Status WebhookReplayParamsStatus `json:"status,omitzero" api:"required"`
+	// Array of event types to subscribe to.
+	EventTypes []shared.EventType `json:"eventTypes,omitzero"`
+	paramObj
+}
+
+func (r WebhookReplayParams) MarshalJSON() (data []byte, err error) {
+	type shadow WebhookReplayParams
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+func (r *WebhookReplayParams) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type WebhookReplayParamsStatus string
+
+const (
+	WebhookReplayParamsStatusExhausted WebhookReplayParamsStatus = "exhausted"
+	WebhookReplayParamsStatusDelivered WebhookReplayParamsStatus = "delivered"
+	WebhookReplayParamsStatusAll       WebhookReplayParamsStatus = "all"
+)

@@ -74,6 +74,10 @@ type XAccountConnectionAttemptGetResponseUnion struct {
 	Retryable bool `json:"retryable"`
 	// This field is from variant [XAccountConnectionAttemptGetResponseFailed].
 	Reason string `json:"reason"`
+	// This field is from variant [XAccountConnectionAttemptGetResponseFailed].
+	RetryAfterMs int64 `json:"retryAfterMs"`
+	// This field is from variant [XAccountConnectionAttemptGetResponseRequiresEmailCode].
+	ChallengeID string `json:"challengeId"`
 	// This field is from variant
 	// [XAccountConnectionAttemptGetResponseRequiresEmailCode].
 	ExpiresAt time.Time `json:"expiresAt"`
@@ -84,18 +88,20 @@ type XAccountConnectionAttemptGetResponseUnion struct {
 	// [XAccountConnectionAttemptGetResponseRequiresEmailCode].
 	Username string `json:"username"`
 	JSON     struct {
-		ID          respjson.Field
-		AccountID   respjson.Field
-		Object      respjson.Field
-		PollAfterMs respjson.Field
-		Status      respjson.Field
-		Error       respjson.Field
-		Retryable   respjson.Field
-		Reason      respjson.Field
-		ExpiresAt   respjson.Field
-		Message     respjson.Field
-		Username    respjson.Field
-		raw         string
+		ID           respjson.Field
+		AccountID    respjson.Field
+		Object       respjson.Field
+		PollAfterMs  respjson.Field
+		Status       respjson.Field
+		Error        respjson.Field
+		Retryable    respjson.Field
+		Reason       respjson.Field
+		RetryAfterMs respjson.Field
+		ChallengeID  respjson.Field
+		ExpiresAt    respjson.Field
+		Message      respjson.Field
+		Username     respjson.Field
+		raw          string
 	} `json:"-"`
 }
 
@@ -215,16 +221,19 @@ type XAccountConnectionAttemptGetResponseFailed struct {
 	Retryable bool                               `json:"retryable" api:"required"`
 	Status    constant.Failed                    `json:"status" default:"failed"`
 	Reason    string                             `json:"reason"`
+	// Remaining wait in milliseconds before retrying.
+	RetryAfterMs int64 `json:"retryAfterMs"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ID          respjson.Field
-		Error       respjson.Field
-		Object      respjson.Field
-		Retryable   respjson.Field
-		Status      respjson.Field
-		Reason      respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
+		ID           respjson.Field
+		Error        respjson.Field
+		Object       respjson.Field
+		Retryable    respjson.Field
+		Status       respjson.Field
+		Reason       respjson.Field
+		RetryAfterMs respjson.Field
+		ExtraFields  map[string]respjson.Field
+		raw          string
 	} `json:"-"`
 }
 
@@ -237,15 +246,17 @@ func (r *XAccountConnectionAttemptGetResponseFailed) UnmarshalJSON(data []byte) 
 // Resumable account connection challenge. Submit the email code to finish the same
 // connection attempt.
 type XAccountConnectionAttemptGetResponseRequiresEmailCode struct {
-	ID        string                               `json:"id" api:"required"`
-	ExpiresAt time.Time                            `json:"expiresAt" api:"required" format:"date-time"`
-	Message   string                               `json:"message" api:"required"`
-	Object    constant.XAccountConnectionChallenge `json:"object" default:"x_account_connection_challenge"`
-	Status    constant.RequiresEmailCode           `json:"status" default:"requires_email_code"`
-	Username  string                               `json:"username" api:"required"`
+	ID          string                               `json:"id" api:"required"`
+	ChallengeID string                               `json:"challengeId" api:"required"`
+	ExpiresAt   time.Time                            `json:"expiresAt" api:"required" format:"date-time"`
+	Message     string                               `json:"message" api:"required"`
+	Object      constant.XAccountConnectionChallenge `json:"object" default:"x_account_connection_challenge"`
+	Status      constant.RequiresEmailCode           `json:"status" default:"requires_email_code"`
+	Username    string                               `json:"username" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID          respjson.Field
+		ChallengeID respjson.Field
 		ExpiresAt   respjson.Field
 		Message     respjson.Field
 		Object      respjson.Field
