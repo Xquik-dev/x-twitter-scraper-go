@@ -114,7 +114,7 @@ Compare X (Twitter) API pricing in the [billing guide](https://docs.xquik.com/gu
 
 Report bugs or request features through MCP or `POST /api/v1/support/tickets` (`client.Support.Tickets.New` and `client.Support.Tickets.Reply`) using 1 random UUID v4 `Idempotency-Key` per ticket or reply, reused only on identical retries. Check replies with `GET /api/v1/support/tickets/{id}` and follow up with `POST /api/v1/support/tickets/{id}/messages`.
 
-Standard X (Twitter) API rate limits allow 500 reads per second and 6,000 changes per minute per account, including connected X write actions.
+Standard X (Twitter) API read rate limits allow 500 GET, HEAD, and OPTIONS requests per second per account across all API keys.
 Responses return `RateLimit-Policy`, `RateLimit`, and `Retry-After` on HTTP 429.
 Read the [rate limit guide](https://docs.xquik.com/guides/rate-limits) for recovery details.
 
