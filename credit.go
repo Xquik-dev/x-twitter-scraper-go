@@ -127,6 +127,16 @@ type CreditGetTopupStatusResponse struct {
 	ChargedMinorUnits int64 `json:"chargedMinorUnits"`
 	// Bigint string credit amount granted or pending.
 	Credits string `json:"credits"`
+	// True only when the paid credit grant for the authenticated account is visible.
+	GrantVisible bool `json:"grantVisible"`
+	// Maximum number of status_url poll attempts while processing, or 0 when
+	// terminal.
+	MaxPollAttempts int64 `json:"maxPollAttempts"`
+	// Seconds to wait before polling status_url again while processing, or null when
+	// terminal.
+	//
+	// Any of 2.
+	PollAfterSeconds int64 `json:"poll_after_seconds" api:"nullable"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Status            respjson.Field
@@ -134,6 +144,9 @@ type CreditGetTopupStatusResponse struct {
 		ChargedCurrency   respjson.Field
 		ChargedMinorUnits respjson.Field
 		Credits           respjson.Field
+		GrantVisible      respjson.Field
+		MaxPollAttempts   respjson.Field
+		PollAfterSeconds  respjson.Field
 		ExtraFields       map[string]respjson.Field
 		raw               string
 	} `json:"-"`
@@ -169,12 +182,33 @@ type CreditTopupBalanceResponse struct {
 	// Same stable Xquik redirect URL as redirect_url. The response never exposes the
 	// hosted checkout URL.
 	URL string `json:"url" api:"required" format:"uri"`
+	// True only when the paid credit grant for the authenticated account is visible.
+	GrantVisible bool `json:"grantVisible"`
+	// Maximum number of status_url poll attempts while processing, or 0 when
+	// terminal.
+	MaxPollAttempts int64 `json:"maxPollAttempts"`
+	// Seconds to wait before polling status_url again while processing, or null when
+	// terminal.
+	//
+	// Any of 2.
+	PollAfterSeconds int64 `json:"poll_after_seconds" api:"nullable"`
+	// Current checkout session status.
+	//
+	// Any of "paid", "processing", "failed", "expired".
+	Status CreditTopupBalanceResponseStatus `json:"status"`
+	// Authenticated URL to poll for checkout session status.
+	StatusURL string `json:"status_url" format:"uri"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ChargedCurrency   respjson.Field
 		ChargedMinorUnits respjson.Field
 		RedirectURL       respjson.Field
 		URL               respjson.Field
+		GrantVisible      respjson.Field
+		MaxPollAttempts   respjson.Field
+		PollAfterSeconds  respjson.Field
+		Status            respjson.Field
+		StatusURL         respjson.Field
 		ExtraFields       map[string]respjson.Field
 		raw               string
 	} `json:"-"`
@@ -185,6 +219,16 @@ func (r CreditTopupBalanceResponse) RawJSON() string { return r.JSON.raw }
 func (r *CreditTopupBalanceResponse) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
+
+// Current checkout session status.
+type CreditTopupBalanceResponseStatus string
+
+const (
+	CreditTopupBalanceResponseStatusPaid       CreditTopupBalanceResponseStatus = "paid"
+	CreditTopupBalanceResponseStatusProcessing CreditTopupBalanceResponseStatus = "processing"
+	CreditTopupBalanceResponseStatusFailed     CreditTopupBalanceResponseStatus = "failed"
+	CreditTopupBalanceResponseStatusExpired    CreditTopupBalanceResponseStatus = "expired"
+)
 
 type CreditRedirectTopupCheckoutParams struct {
 	// Billing session ID returned by the top-up billing flow.
