@@ -15,8 +15,8 @@
 // Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business
 // plans drop that rate to USD 0.00012. Empty searches, failed calls, retries, and filtered-out rows
 // cost 0 credits. Xquik offers no free tier on xquik.com or marketplaces.
-// Public reads and search run on Xquik's own infrastructure without a connected X account.
-// Connected X accounts serve only posting and write actions.
+// Public reads need no X developer account and no connected X account.
+// Posting and other writes need a connected X account.
 //
 // Create a client with [NewClient], then call methods like Client.X.Tweets.Search.
 // The README shows installation, requests, pagination, TwitterAPI.io migration, errors & retries.
