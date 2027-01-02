@@ -1,14 +1,25 @@
 # Changelog
 
-## Unreleased
+## 0.27.0 (2027-01-02)
 
-- `ExtractionGetResponse.Job` is now `ExtractionJobDetail`, adding `SearchQuery`, `TargetCommunityID`, `TargetTweetID`, `TargetUserID` and `TargetUsername` on an extraction read by ID.
+[Compare v0.26.0...v0.27.0](https://github.com/Xquik-dev/x-twitter-scraper-go/compare/v0.26.0...v0.27.0).
+
+This release stops retried write requests from sending duplicate actions, checks request URL origins before adding credentials, makes `TweetAuthor` `Followers` and `Verified` optional, and adds the latest X (Twitter) API fields and HTML exports.
+
+### Bug fixes
+
+- Write requests did not send an `Idempotency-Key` header by default, so automatic retries after a network error or timeout could repeat the same write action. Non-GET, non-HEAD, non-OPTIONS, and non-TRACE requests now send a plain 36-character lowercase UUID v4 `Idempotency-Key` header by default and reuse that key across automatic retries. Caller-supplied keys are kept as given.
+- Request URLs that resolve to another scheme, host, or effective port return an error before authentication headers are added or the request is sent. Same-origin protocol-relative URLs resolve with the configured base URL scheme, while relative paths under the configured base prefix and same-origin absolute URLs continue working as before.
+- `TweetAuthor.Followers` and `TweetAuthor.Verified` are now optional when X omits them.
+
+### Features
+
+- `ExtractionGetResponse.Job` is now `ExtractionJobDetail`, adding `SearchQuery`, `TargetCommunityID`, `TargetTweetID`, `TargetUserID`, and `TargetUsername` on an extraction read by ID.
 - `CreditTopupBalanceResponse` adds optional `GrantVisible`, `MaxPollAttempts`, `PollAfterSeconds`, `Status`, and `StatusURL` fields, and `CreditGetTopupStatusResponse` adds optional `GrantVisible`, `MaxPollAttempts`, and `PollAfterSeconds` fields. Call `Valid()` and `Raw()` on the matching `JSON` field metadata to distinguish present values, `null`, and omitted fields.
-- Automatically generate a plain 36-character lowercase UUID v4 `Idempotency-Key` header on non-GET/HEAD/OPTIONS/TRACE requests when omitted, reused across automatic retries while preserving any caller-supplied key.
-- Request URLs that resolve to another scheme, host, or effective port return an error before authentication headers are added or the request is sent. Same-origin protocol-relative URLs now resolve with the configured base URL scheme, while relative paths under the configured base prefix and same-origin absolute URLs continue working as before.
 - To export an offline HTML table, set `Format` to `DrawExportParamsFormatHtml` for draws, `ExtractionExportResultsParamsFormatHtml` for extraction results, or `ActivityExportParamsFormatHtml` for activity logs.
-- `client.X.Tweets.Translate` now returns a null `Translation` when X has no translation or the post is already in that language. The new `Message` says which, and both cost nothing. Existing code still compiles, with `Translation` empty and `res.JSON.Translation.Valid()` false.
+- `client.X.Tweets.Translate` returns a null `Translation` when X has no translation or the post is already in that language. The new `Message` field says which, and both cost nothing. Existing code still compiles, with `Translation` empty and `res.JSON.Translation.Valid()` false.
 - Added optional `ManualUnlockConfirmed` (`manual_unlock_confirmed`) to `XAccountReauthParams` for `client.X.Accounts.Reauth`, set with `xtwitterscraper.Bool(true)`. Send it on each attempt after resolving a `locked` or `challenge` hold on x.com. Reconnects still observe the 1-hour minimum cooldown (`429` with `retryAfterMs`), suspended accounts are unaffected, and omitting the field keeps existing behavior.
+- Added `CreditsPerMonitorHour` on account monitor billing, `Complete` on pages of posts, `IsCopy` on post models and monitor events, `FailedFields` on posts, profiles, community profiles, and articles, and `SignInCredits` plus target profile fields on write action responses.
 
 ## 0.26.0 (2026-12-24)
 
