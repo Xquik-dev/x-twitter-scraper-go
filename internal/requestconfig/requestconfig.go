@@ -7,6 +7,7 @@ package requestconfig
 import (
 	"bytes"
 	"context"
+	cryptorand "crypto/rand"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -208,8 +209,6 @@ func NewRequestConfig(ctx context.Context, method string, u string, body any, ds
 		return nil, err
 	}
 
-	ApplySecurity(cfg)
-
 	if req.Header.Get("X-Stainless-Timeout") == "0" {
 		if cfg.RequestTimeout == time.Duration(0) {
 			req.Header.Del("X-Stainless-Timeout")
@@ -251,6 +250,28 @@ func applyMiddleware(middleware middleware, next middlewareNext) middlewareNext 
 	return func(req *http.Request) (res *http.Response, err error) {
 		return middleware(req, next)
 	}
+}
+
+var randRead = cryptorand.Read
+
+func isIdempotentSafeMethod(method string) bool {
+	switch strings.ToUpper(method) {
+	case http.MethodGet, http.MethodHead, http.MethodOptions, http.MethodTrace:
+		return true
+	default:
+		return false
+	}
+}
+
+func generateIdempotencyKey() (string, error) {
+	var b [16]byte
+	if _, err := randRead(b[:]); err != nil {
+		return "", fmt.Errorf("requestconfig: failed to generate idempotency key: %w", err)
+	}
+	b[6] = (b[6] & 0x0f) | 0x40
+	b[8] = (b[8] & 0x3f) | 0x80
+	return fmt.Sprintf("%08x-%04x-%04x-%04x-%012x",
+		b[0:4], b[4:6], b[6:8], b[8:10], b[10:16]), nil
 }
 
 func shouldRetry(req *http.Request, res *http.Response) bool {
@@ -331,10 +352,20 @@ func (cfg *RequestConfig) Execute() (err error) {
 		}
 	}
 
-	cfg.Request.URL, err = cfg.BaseURL.Parse(strings.TrimLeft(cfg.Request.URL.String(), "/"))
+	target := cfg.Request.URL.String()
+	if cfg.Request.URL.Host == "" {
+		target = strings.TrimLeft(target, "/")
+	}
+	resolved, err := cfg.BaseURL.Parse(target)
 	if err != nil {
 		return err
 	}
+	if !sameOrigin(cfg.BaseURL, resolved) {
+		return fmt.Errorf("request URL must match the configured base URL origin")
+	}
+	cfg.Request.URL = resolved
+	cfg.Request.Host = resolved.Host
+	ApplySecurity(*cfg)
 
 	if cfg.Body != nil && cfg.Request.Body == nil {
 		bodyRequest, err := http.NewRequestWithContext(cfg.Request.Context(), cfg.Request.Method, cfg.Request.URL.String(), cfg.Body)
@@ -354,6 +385,14 @@ func (cfg *RequestConfig) Execute() (err error) {
 	}
 	for i := len(cfg.Middlewares) - 1; i >= 0; i -= 1 {
 		handler = applyMiddleware(cfg.Middlewares[i], handler)
+	}
+
+	if !isIdempotentSafeMethod(cfg.Request.Method) && cfg.Request.Header.Get("Idempotency-Key") == "" {
+		key, err := generateIdempotencyKey()
+		if err != nil {
+			return err
+		}
+		cfg.Request.Header.Set("Idempotency-Key", key)
 	}
 
 	shouldSendRetryCount := cfg.Request.Header.Get("X-Stainless-Retry-Count") == "0"
