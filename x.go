@@ -239,8 +239,9 @@ type XGetArticleResponseArticle struct {
 	Contents      []XGetArticleResponseArticleContent `json:"contents"`
 	CoverImageURL string                              `json:"coverImageUrl"`
 	// Public metadata whose fields X defines.
-	CoverMedia map[string]any `json:"coverMedia"`
-	CreatedAt  string         `json:"createdAt"`
+	CoverMedia   map[string]any `json:"coverMedia"`
+	CreatedAt    string         `json:"createdAt"`
+	FailedFields []string       `json:"failedFields"`
 	// Public metadata whose fields X defines.
 	LifecycleState map[string]any `json:"lifecycleState"`
 	LikeCount      int64          `json:"likeCount"`
@@ -267,6 +268,7 @@ type XGetArticleResponseArticle struct {
 		CoverImageURL  respjson.Field
 		CoverMedia     respjson.Field
 		CreatedAt      respjson.Field
+		FailedFields   respjson.Field
 		LifecycleState respjson.Field
 		LikeCount      respjson.Field
 		Metadata       respjson.Field

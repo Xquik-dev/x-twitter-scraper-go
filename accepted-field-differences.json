@@ -455,6 +455,12 @@
     ]
   },
   {
+    "reason": "Live GET /api/v1/x/articles/{tweetId} serves optional article.failedFields, which the pinned .spec-sha predates. Temporary until .spec-sha advances; cmd/api-fields will require removing this entry once .spec-sha updates.",
+    "differences": [
+      "GET /api/v1/x/articles/{tweetId} response extra article.failedFields"
+    ]
+  },
+  {
     "reason": "Live write action endpoints serve optional billing.signInCredits, which the pinned .spec-sha predates. Temporary until .spec-sha advances; cmd/api-fields will require removing these entries once .spec-sha updates.",
     "differences": [
       "DELETE /api/v1/x/communities/{id} response extra billing.signInCredits",
