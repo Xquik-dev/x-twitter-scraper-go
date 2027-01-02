@@ -44,6 +44,7 @@ On 2026-12-24, the `Message` field of a post translation and a bio translation c
 On 2026-12-24, the `ManualUnlockConfirmed` field moved 6 findings in `xaccount.go` to its new file hash. Their code & reasons are unchanged.
 Updated SHA-256 checksums and line numbers for unchanged reviewed excerpts in internal/requestconfig/requestconfig.go and internal/requestconfig/requestconfig_test.go after moving authentication header assignment into Execute past request validation.
 The temp cleanup tests have 6 reviewed findings for test-controlled script runners, executable fixtures, retained coverage files and restoring owner access to isolated module caches. Their records match the current source hashes and line numbers.
+On 2027-01-02, automatic UUID v4 `Idempotency-Key` generation moved 5 findings in `internal/requestconfig/requestconfig.go` to its new file hash and line numbers. Their code and reasons are unchanged.
 The checker retains every report and rejects new or changed findings.
 The index contains SHA-256 digests of Go `%q` formatting for 8 strings.
 Their order is rule, file, line, code, source hash, severity, confidence, details.
@@ -91,18 +92,18 @@ Finding: integer overflow conversion int -> uint8
 161: 	return nil
 ```
 
-## G404 in internal/requestconfig/requestconfig.go:320
+## G404 in internal/requestconfig/requestconfig.go:343
 
 Bounded retry jitter, not a credential, key, authentication value, or security token. The arithmetic overflow was repaired and verified on ARM64 and AMD64. Cryptographic unpredictability is not a requirement for jitter.
 
-Source SHA-256: `f89b7d456ea9d0501e7dd30784a7257c2f95878c9ad327e9fdce53e309aba7af`
+Source SHA-256: `da21a66edc55f28a73f5b209e97f83a6e35bac386c2a37cc7f3ffdb4c2119166`
 Severity: HIGH. Confidence: MEDIUM.
 Finding: Use of weak random number generator (math/rand or math/rand/v2 instead of crypto/rand)
 
 ```go
-319: 	delay := 500 * time.Millisecond << min(max(retryCount, 0), 4)
-320: 	return delay - time.Duration(rand.Int63n(int64(delay/4)))
-321: }
+342: 	delay := 500 * time.Millisecond << min(max(retryCount, 0), 4)
+343: 	return delay - time.Duration(rand.Int63n(int64(delay/4)))
+344: }
 ```
 
 ## G404 in internal/encoding/json/scanner_upstream_test.go:292
@@ -1421,60 +1422,60 @@ Finding: Errors unhandled
 101: 	cfg.MaxRetries = 0
 ```
 
-## G104 in internal/requestconfig/requestconfig.go:461
+## G104 in internal/requestconfig/requestconfig.go:492
 
 Media type classification intentionally ignores parameter parse errors. A valid media type remains usable when parameters fail; invalid types fall through to typed plaintext handling rather than accepting arbitrary structured data.
 
-Source SHA-256: `f89b7d456ea9d0501e7dd30784a7257c2f95878c9ad327e9fdce53e309aba7af`
+Source SHA-256: `da21a66edc55f28a73f5b209e97f83a6e35bac386c2a37cc7f3ffdb4c2119166`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-460: 	contentType := res.Header.Get("content-type")
-461: 	mediaType, _, _ := mime.ParseMediaType(contentType)
-462: 	isJSON := strings.Contains(mediaType, "application/json") || strings.HasSuffix(mediaType, "+json")
+491: 	contentType := res.Header.Get("content-type")
+492: 	mediaType, _, _ := mime.ParseMediaType(contentType)
+493: 	isJSON := strings.Contains(mediaType, "application/json") || strings.HasSuffix(mediaType, "+json")
 ```
 
-## G104 in internal/requestconfig/requestconfig.go:455
+## G104 in internal/requestconfig/requestconfig.go:486
 
 Response cleanup after read or before retry. Read/request errors are handled separately; cleanup error does not replace the primary request result. Close is still invoked, and raw-response ownership is transferred explicitly elsewhere.
 
-Source SHA-256: `f89b7d456ea9d0501e7dd30784a7257c2f95878c9ad327e9fdce53e309aba7af`
+Source SHA-256: `da21a66edc55f28a73f5b209e97f83a6e35bac386c2a37cc7f3ffdb4c2119166`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-454: 	contents, err := io.ReadAll(res.Body)
-455: 	_ = res.Body.Close()
-456: 	if err != nil {
+485: 	contents, err := io.ReadAll(res.Body)
+486: 	_ = res.Body.Close()
+487: 	if err != nil {
 ```
 
-## G104 in internal/requestconfig/requestconfig.go:430
+## G104 in internal/requestconfig/requestconfig.go:461
 
 Response cleanup after read or before retry. Read/request errors are handled separately; cleanup error does not replace the primary request result. Close is still invoked, and raw-response ownership is transferred explicitly elsewhere.
 
-Source SHA-256: `f89b7d456ea9d0501e7dd30784a7257c2f95878c9ad327e9fdce53e309aba7af`
+Source SHA-256: `da21a66edc55f28a73f5b209e97f83a6e35bac386c2a37cc7f3ffdb4c2119166`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-429: 		contents, err := io.ReadAll(res.Body)
-430: 		_ = res.Body.Close()
-431: 		if err != nil {
+460: 		contents, err := io.ReadAll(res.Body)
+461: 		_ = res.Body.Close()
+462: 		if err != nil {
 ```
 
-## G104 in internal/requestconfig/requestconfig.go:407
+## G104 in internal/requestconfig/requestconfig.go:438
 
 Response cleanup after read or before retry. Read/request errors are handled separately; cleanup error does not replace the primary request result. Close is still invoked, and raw-response ownership is transferred explicitly elsewhere.
 
-Source SHA-256: `f89b7d456ea9d0501e7dd30784a7257c2f95878c9ad327e9fdce53e309aba7af`
+Source SHA-256: `da21a66edc55f28a73f5b209e97f83a6e35bac386c2a37cc7f3ffdb4c2119166`
 Severity: LOW. Confidence: HIGH.
 Finding: Errors unhandled
 
 ```go
-406: 		if res != nil && res.Body != nil {
-407: 			_ = res.Body.Close()
-408: 		}
+437: 		if res != nil && res.Body != nil {
+438: 			_ = res.Body.Close()
+439: 		}
 ```
 
 ## G104 in internal/requestconfig/helpers_test.go:229
