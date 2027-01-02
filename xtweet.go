@@ -2355,6 +2355,9 @@ const (
 	XTweetNewResponseActionUnretweet       XTweetNewResponseAction = "unretweet"
 	XTweetNewResponseActionBookmark        XTweetNewResponseAction = "bookmark"
 	XTweetNewResponseActionUnbookmark      XTweetNewResponseAction = "unbookmark"
+	XTweetNewResponseActionCreateThread    XTweetNewResponseAction = "create_thread"
+	XTweetNewResponseActionPin             XTweetNewResponseAction = "pin"
+	XTweetNewResponseActionUnpin           XTweetNewResponseAction = "unpin"
 	XTweetNewResponseActionFollow          XTweetNewResponseAction = "follow"
 	XTweetNewResponseActionUnfollow        XTweetNewResponseAction = "unfollow"
 	XTweetNewResponseActionBlock           XTweetNewResponseAction = "block"
@@ -2694,6 +2697,9 @@ const (
 	XTweetDeleteResponseActionUnretweet       XTweetDeleteResponseAction = "unretweet"
 	XTweetDeleteResponseActionBookmark        XTweetDeleteResponseAction = "bookmark"
 	XTweetDeleteResponseActionUnbookmark      XTweetDeleteResponseAction = "unbookmark"
+	XTweetDeleteResponseActionCreateThread    XTweetDeleteResponseAction = "create_thread"
+	XTweetDeleteResponseActionPin             XTweetDeleteResponseAction = "pin"
+	XTweetDeleteResponseActionUnpin           XTweetDeleteResponseAction = "unpin"
 	XTweetDeleteResponseActionFollow          XTweetDeleteResponseAction = "follow"
 	XTweetDeleteResponseActionUnfollow        XTweetDeleteResponseAction = "unfollow"
 	XTweetDeleteResponseActionBlock           XTweetDeleteResponseAction = "block"
@@ -4126,8 +4132,10 @@ type XTweetNewParams struct {
 	// running then, the API answers 202 with Location. Poll Location until terminal
 	// is true, and don't send the write again.
 	Prefer         param.Opt[string] `header:"Prefer,omitzero" json:"-"`
+	AttachmentURL  param.Opt[string] `json:"attachment_url,omitzero"`
 	CommunityID    param.Opt[string] `json:"community_id,omitzero"`
 	IsNoteTweet    param.Opt[bool]   `json:"is_note_tweet,omitzero"`
+	QuoteTweetID   param.Opt[string] `json:"quote_tweet_id,omitzero"`
 	ReplyToTweetID param.Opt[string] `json:"reply_to_tweet_id,omitzero"`
 	// Tweet text. Optional with Media or MediaIDs.
 	Text param.Opt[string] `json:"text,omitzero"`
